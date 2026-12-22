@@ -1,332 +1,1009 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ & Guidance — ScholarBridge</title>
-  <meta name="description" content="Get answers to all your questions about scholarship applications, eligibility, documents, and the ScholarBridge platform." />
-  <link rel="stylesheet" href="css/style.css" />
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ &amp; Scholarship Guide — ScholarBridge</title>
+  <meta name="description" content="Everything you need to know about scholarships on ScholarBridge — from eligibility and documents to application tracking and disbursement.">
+
+  <!-- Tailwind + Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy-sky': '#060818',
+        'violet': '#7C5CFF',
+        'cyan': '#22D3EE',
+        'warm-gold': '#FFC857',
+        'surface': '#060818',
+        'on-surface': '#F0EFFF',
+        'surface-container-low': '#0D1026',
+        'surface-container': '#181A2B',
+        'surface-container-high': '#2D2F41',
+        'on-surface-variant': '#C4C5DC',
+        'primary': '#7C5CFF',
+        'on-primary': '#060818',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'secondary-container': '#004E5A',
+        'on-secondary-container': '#D4F7FF',
+        'tertiary': '#FFC857',
+        'on-tertiary': '#261900',
+        'tertiary-container': '#5D4200',
+        'on-tertiary-container': '#FFEFD6',
+        'outline': '#74768A',
+        'outline-variant': '#2D2F41',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FFC857',
+        'on-warning': '#261900',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'comet-sweep': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'comet-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'comet-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts: Schibsted Grotesk, Commissioner, Spline Sans Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
-    .faq-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 40px;
-      padding: 56px 0;
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Celestial Canvas & Cursor Glow */
+    #celestialCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #cursorGlow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.16) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .faq-nav {
-      position: sticky;
-      top: calc(var(--nav-height) + 20px);
-      align-self: start;
-      background: white;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(24, 26, 43, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 239, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(6, 8, 24, 0.55);
+    }
+
+    /* Announcement Light Sweep */
+    .announcement-pill {
+      position: relative;
       overflow: hidden;
     }
-
-    .faq-nav-header { padding: 16px 20px; background: var(--surface-2); border-bottom: 1px solid var(--border-light); font-weight: 700; font-size: 0.88rem; }
-
-    .faq-nav-links { padding: 12px; }
-    .faq-nav-links a {
-      display: flex; align-items: center; gap: 8px;
-      padding: 10px 12px; border-radius: var(--radius-sm);
-      font-size: 0.85rem; font-weight: 500; color: var(--text-secondary);
-      transition: var(--transition-fast);
-      margin-bottom: 2px;
+    .announcement-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+      animation: lightSweep 4.2s ease-in-out infinite;
     }
-    .faq-nav-links a:hover, .faq-nav-links a.active { color: var(--primary); background: var(--surface-3); }
-
-    .faq-section { margin-bottom: 48px; }
-    .faq-section-title {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 20px; padding-bottom: 14px;
-      border-bottom: 2px solid var(--border-light);
+    @keyframes lightSweep {
+      0%, 60% { left: -60%; }
+      100% { left: 130%; }
     }
-    .faq-section-title h3 { font-size: 1.1rem; }
-    .faq-section-title .icon { font-size: 1.3rem; }
 
-    /* Steps Guide */
-    .guide-card {
-      background: var(--gradient-dark);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      color: white;
-      margin-bottom: 40px;
-    }
-    .guide-card h3 { color: white; margin-bottom: 8px; }
-    .guide-card p  { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
-    .guide-steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .guide-step {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
+    /* Luminous Rotating Orbital Celestial Emblems */
+    .celestial-emblem {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 14px;
-      padding: 18px;
-      text-align: center;
+      background: radial-gradient(circle at 28% 25%, rgba(124, 92, 255, 0.38), rgba(13, 16, 38, 0.96) 72%);
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
     }
-    .guide-step .g-num { width: 32px; height: 32px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: white; margin: 0 auto 10px; }
-    .guide-step .g-icon { font-size: 1.5rem; margin-bottom: 6px; }
-    .guide-step h5 { color: white; font-size: 0.85rem; margin-bottom: 4px; }
-    .guide-step p  { color: rgba(255,255,255,0.6); font-size: 0.75rem; }
-
-    /* Document checklist */
-    .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .doc-item { display: flex; align-items: center; gap: 10px; padding: 14px; background: white; border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 0.85rem; font-weight: 500; }
-    .doc-item .doc-icon { font-size: 1.2rem; }
-
-    @media (max-width: 1024px) {
-      .faq-layout { grid-template-columns: 1fr; }
-      .faq-nav { position: static; }
-      .guide-steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .doc-grid { grid-template-columns: repeat(2, 1fr); }
+    .celestial-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7C5CFF, #22D3EE, #FFC857, #7C5CFF);
+      animation: orbitSpin 5s linear infinite;
+      z-index: -2;
     }
-    @media (max-width: 600px) {
-      .guide-steps-grid { grid-template-columns: 1fr 1fr; }
-      .doc-grid { grid-template-columns: 1fr; }
+    .celestial-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 30% 25%, rgba(124, 92, 255, 0.32), rgba(6, 8, 24, 0.94) 75%);
+      z-index: -1;
+    }
+    .celestial-emblem.emblem-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-cyan::after {
+      background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .celestial-emblem.emblem-gold {
+      box-shadow: 0 0 22px rgba(255, 200, 87, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-gold::after {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 200, 87, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    a:hover > .celestial-emblem {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55), 0 0 14px rgba(255, 200, 87, 0.35);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Accordion */
+    .faq-item {
+      border: 1px solid rgba(240, 239, 255, 0.12);
+      background: rgba(13, 16, 38, 0.62);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-item.open {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: #FFC857;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #cursorGlow { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<div class="page-loader" id="pageLoader">
-  <div class="loader-logo text-gradient">🎓 ScholarBridge</div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-</div>
-<div class="toast-container"></div>
+  <!-- 3-Layer Starfield & Golden Comets Canvas -->
+  <canvas id="celestialCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
 
-<!-- Navbar -->
-<nav class="navbar scrolled" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-logo"><div class="logo-icon">🎓</div>Scholar<span>Bridge</span></a>
-    <ul class="navbar-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="scholarships.html">Scholarships</a></li>
-      <li><a href="eligibility.html">Eligibility</a></li>
-      <li><a href="faq.html" class="active">FAQ</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="navbar-actions">
-      <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginBtn">Login</a>
-      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
-      <a href="dashboard.html" class="btn btn-outline btn-sm" id="navDashBtn" style="display:none;">Dashboard</a>
-      <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" onclick="logout()">Logout</button>
-    </div>
-    <button class="nav-mobile-btn" id="navMobileBtn">☰</button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">🏠 Home</a>
-  <a href="scholarships.html">🏅 Scholarships</a>
-  <a href="faq.html">❓ FAQ</a>
-  <a href="contact.html">📞 Contact</a>
-  <a href="login.html" class="btn btn-outline btn-sm">Login</a>
-</div>
+  <!-- Toast Container (preserved for existing JS) -->
+  <div class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm"></div>
 
-<!-- Hero -->
-<div class="page-hero">
-  <div class="container">
-    <h1>FAQ & Scholarship Guide ❓</h1>
-    <p>Everything you need to know about scholarships — from eligibility to application and beyond.</p>
-  </div>
-</div>
+  <!-- ─── NAVBAR (Shared App Shell) ─── -->
+  <header class="sticky top-0 z-40 border-b border-on-surface/10 bg-surface/80 backdrop-blur-xl">
+    <nav class="navbar max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md" id="navbar">
+      <a href="index.html" class="navbar-logo inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface shrink-0">
+        <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+          <span class="material-symbols-outlined">school</span>
+        </span>
+        <span>Scholar<span class="text-primary">Bridge</span></span>
+      </a>
 
-<div class="container">
-  <div class="faq-layout">
+      <ul class="navbar-links hidden lg:flex items-center gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+        <li><a href="index.html" class="hover:text-on-surface transition-colors duration-state-change">Home</a></li>
+        <li><a href="scholarships.html" class="hover:text-on-surface transition-colors duration-state-change">Scholarships</a></li>
+        <li><a href="eligibility.html" class="hover:text-on-surface transition-colors duration-state-change">Check Eligibility</a></li>
+        <li><a href="faq.html" class="text-on-surface border-b-2 border-secondary pb-1">FAQ</a></li>
+        <li><a href="contact.html" class="hover:text-on-surface transition-colors duration-state-change">Contact</a></li>
+      </ul>
 
-    <!-- Sidebar Nav -->
-    <div class="faq-nav">
-      <div class="faq-nav-header">📚 Quick Links</div>
-      <div class="faq-nav-links">
-        <a href="#guide" class="active">📋 Step-by-Step Guide</a>
-        <a href="#documents">📄 Documents Needed</a>
-        <a href="#eligibility-faq">✅ Eligibility</a>
-        <a href="#application-faq">📝 Application Process</a>
-        <a href="#payment-faq">💰 Payment & Renewal</a>
-        <a href="#tech-faq">💻 Technical Help</a>
-      </div>
-    </div>
-
-    <!-- Content -->
-    <div>
-
-      <!-- Guide -->
-      <div id="guide" class="guide-card fade-in">
-        <h3>📋 How to Apply for a Scholarship — Step by Step</h3>
-        <p>Follow these 4 simple steps to successfully apply for any scholarship on ScholarBridge.</p>
-        <div class="guide-steps-grid">
-          <div class="guide-step">
-            <div class="g-num">1</div>
-            <div class="g-icon">📝</div>
-            <h5>Register</h5>
-            <p>Create your free account with basic details</p>
-          </div>
-          <div class="guide-step">
-            <div class="g-num">2</div>
-            <div class="g-icon">👤</div>
-            <h5>Complete Profile</h5>
-            <p>Add academic info and upload documents</p>
-          </div>
-          <div class="guide-step">
-            <div class="g-num">3</div>
-            <div class="g-icon">🔍</div>
-            <h5>Find & Apply</h5>
-            <p>Search scholarships and submit applications</p>
-          </div>
-          <div class="guide-step">
-            <div class="g-num">4</div>
-            <div class="g-icon">📊</div>
-            <h5>Track Status</h5>
-            <p>Monitor your applications from the dashboard</p>
+      <div class="navbar-actions hidden md:flex items-center gap-gutter-sm">
+        <div class="lang-switcher relative" id="langSwitcher">
+          <button type="button" class="lang-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container/70 border border-on-surface/15 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" id="langDropdownBtn" aria-label="Select Language" aria-expanded="false">
+            <span class="material-symbols-outlined text-body-md text-secondary">language</span>
+            <span class="lang-text">English</span>
+            <span class="material-symbols-outlined text-body-md">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden absolute right-0 mt-2 w-52 rounded-md glass-card p-gutter-sm z-50" id="langDropdownMenu" role="menu">
+            <div class="font-label text-label-sm text-on-surface-variant px-gutter-sm py-gutter-xs">Select Language</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm bg-primary/20 text-on-surface font-body text-body-sm" data-lang="en">English</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="hi">हिन्दी (Hindi)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="ta">தமிழ் (Tamil)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="te">తెలుగు (Telugu)</button>
+            </div>
           </div>
         </div>
+
+        <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-surface-container/70 border border-on-surface/15 text-tertiary flex items-center justify-center hover:border-tertiary/50 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span class="material-symbols-outlined text-title-md">dark_mode</span>
+        </button>
+
+        <a href="login.html" id="navLoginBtn" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60 transition-colors">Login</a>
+        <a href="register.html" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-[0_0_20px_rgba(124,92,255,0.45)] hover:shadow-[0_0_28px_rgba(124,92,255,0.7)] transition-shadow">Get Started</a>
+        <a href="dashboard.html" id="navDashBtn" class="hidden px-gutter-md py-gutter-xs rounded-full border border-secondary/50 text-secondary font-label text-label-sm">My Dashboard</a>
+        <button id="navLogoutBtn" type="button" class="hidden px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface-variant font-label text-label-sm" onclick="if(typeof logout===&#39;function&#39;)logout()">Logout</button>
       </div>
 
-      <!-- Documents -->
-      <div class="faq-section fade-in" id="documents">
-        <div class="faq-section-title">
-          <span class="icon">📄</span>
-          <h3>Documents You'll Typically Need</h3>
-        </div>
-        <div class="doc-grid">
-          <div class="doc-item"><span class="doc-icon">🎓</span> Marksheet / Grade Card</div>
-          <div class="doc-item"><span class="doc-icon">💳</span> Aadhaar Card</div>
-          <div class="doc-item"><span class="doc-icon">📊</span> Income Certificate</div>
-          <div class="doc-item"><span class="doc-icon">🏘️</span> Domicile Certificate</div>
-          <div class="doc-item"><span class="doc-icon">🏷️</span> Caste Certificate (if applicable)</div>
-          <div class="doc-item"><span class="doc-icon">🏦</span> Bank Passbook / Account</div>
-          <div class="doc-item"><span class="doc-icon">🖼️</span> Passport Size Photo</div>
-          <div class="doc-item"><span class="doc-icon">📜</span> Bonafide Certificate</div>
-          <div class="doc-item"><span class="doc-icon">🧾</span> Fee Receipt (current year)</div>
-        </div>
-        <div class="alert alert-info" style="margin-top:16px;">
-          ℹ️ Document requirements vary by scholarship. Always check the specific scholarship's eligibility page before applying.
-        </div>
-      </div>
+      <button class="nav-mobile-btn md:hidden w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface" id="navMobileBtn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </nav>
 
-      <!-- Eligibility FAQ -->
-      <div class="faq-section fade-in" id="eligibility-faq">
-        <div class="faq-section-title">
-          <span class="icon">✅</span>
-          <h3>Eligibility Questions</h3>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Who can apply for scholarships on ScholarBridge? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Any Indian student studying from Class 8 to PhD level can register and apply. We have scholarships for students from all categories — General, OBC, SC, ST — and special scholarships for girls, students with disabilities, and students from economically weaker sections.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Is there an income limit to apply? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Income limits vary by scholarship. Most government scholarships have income criteria ranging from ₹1 LPA to ₹8 LPA. Some merit-based scholarships have no income limit. Use our Eligibility Checker to find scholarships that match your family income.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">How many scholarships can I apply for? Can I apply for multiple at once? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>You can apply for <strong>up to 5 scholarships only</strong> on ScholarBridge. This 5-scholarship quota helps students focus on their best-matched opportunities and ensures fair review by awarding institutions. You can track your remaining application slots in real-time on your <a href="dashboard.html" style="color:var(--primary);text-decoration:underline;">Dashboard</a>.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">What is the minimum percentage required? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>The minimum percentage varies: Merit-based scholarships typically require 75–85%. Need-based scholarships may only require a passing grade. Some like INSPIRE require top 1% in board exams. Check each scholarship's specific criteria.</p></div>
-        </div>
-      </div>
-
-      <!-- Application FAQ -->
-      <div class="faq-section fade-in" id="application-faq">
-        <div class="faq-section-title">
-          <span class="icon">📝</span>
-          <h3>Application Process</h3>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">How do I track my application status? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Log in to your ScholarBridge account and visit the Dashboard. Under "My Applications," you can see the real-time status of each application: Pending → Under Review → Approved or Rejected. You'll also receive notifications for status updates.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Can I edit my application after submission? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>You cannot edit a submitted application for most scholarships. If you need to make corrections, contact our support team immediately via the Contact page. If the scholarship is still in "Pending" status, we may be able to assist.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">What file formats are accepted for document upload? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>We accept PDF, JPG, and PNG files. Each file must be under 5MB. Make sure documents are clearly scanned/photographed and all text is legible. Low-quality documents may lead to application rejection.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">How long does the approval process take? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Processing times vary: Government scholarships typically take 2–3 months. Private scholarships may take 3–6 weeks. You can track your status in the Dashboard. Contact support if there's no update for more than 90 days.</p></div>
-        </div>
-      </div>
-
-      <!-- Payment FAQ -->
-      <div class="faq-section fade-in" id="payment-faq">
-        <div class="faq-section-title">
-          <span class="icon">💰</span>
-          <h3>Payment & Renewal</h3>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">How is the scholarship amount disbursed? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Most scholarships are disbursed directly to your registered bank account via Direct Benefit Transfer (DBT). Some are paid to your educational institution directly. Always ensure your bank account is linked to your Aadhaar.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Do I need to renew my scholarship every year? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Yes, most multi-year scholarships require annual renewal. You need to submit proof of enrollment, updated marksheets, and confirm your income details each year. We'll send you renewal reminders 60 days before the deadline.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">Is ScholarBridge free to use? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Absolutely! ScholarBridge is 100% free for students. We charge no registration fees, no application fees, and no commission. Our mission is to ensure every deserving student gets access to financial support for education.</p></div>
-        </div>
-      </div>
-
-      <!-- Technical FAQ -->
-      <div class="faq-section fade-in" id="tech-faq">
-        <div class="faq-section-title">
-          <span class="icon">💻</span>
-          <h3>Technical Help</h3>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">I forgot my password. How do I reset it? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Click on "Forgot Password" on the login page and enter your registered email address. You'll receive a password reset link within a few minutes. If you don't receive it, check your spam folder or contact our support team.</p></div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question">The website is slow or not loading. What should I do? <span class="faq-icon">+</span></div>
-          <div class="faq-answer"><p>Try refreshing the page (Ctrl+R / Cmd+R), clearing your browser cache, or using a different browser (Chrome or Firefox recommended). If problems persist, check our status page or contact support.</p></div>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="card" style="padding:36px;text-align:center;background:var(--surface-3);border:1px solid var(--border);" id="contact-cta">
-        <div style="font-size:2.5rem;margin-bottom:12px;">🙋</div>
-        <h3 style="margin-bottom:8px;">Still have questions?</h3>
-        <p style="margin-bottom:20px;">Our support team is available Monday–Saturday, 9AM–6PM IST.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a href="contact.html" class="btn btn-primary">Contact Support</a>
-          <a href="eligibility.html" class="btn btn-outline">Check Eligibility</a>
-        </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden border-t border-on-surface/10 bg-surface-container-low/95 backdrop-blur-xl px-gutter-lg py-gutter-md flex-col gap-gutter-sm" id="mobileMenu">
+      <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Home</a>
+      <a href="scholarships.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Scholarships</a>
+      <a href="eligibility.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Check Eligibility</a>
+      <a href="faq.html" class="py-gutter-xs font-label text-label-lg text-on-surface">FAQ</a>
+      <a href="contact.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Contact</a>
+      <a href="dashboard.html" class="py-gutter-xs font-label text-label-lg text-secondary">Dashboard</a>
+      <div class="flex gap-gutter-sm pt-gutter-sm">
+        <a href="login.html" class="flex-1 text-center py-gutter-sm rounded-full border border-on-surface/20 font-label text-label-lg text-on-surface">Login</a>
+        <a href="register.html" class="flex-1 text-center py-gutter-sm rounded-full bg-primary font-label text-label-lg text-on-primary">Get Started</a>
       </div>
     </div>
-  </div>
-</div>
+  </header>
 
-<!-- Footer -->
-<footer class="footer" style="margin-top:0;">
-  <div class="container">
-    <div class="footer-bottom" style="border-top:none;padding-top:0;">
-      <p>© 2026 ScholarBridge — Scholarship Assistance Community Project</p>
+  <!-- Glowing Comet Scroll-Progress Beam -->
+  <div id="scrollCometBar" class="fixed top-16 left-0 right-0 z-40 h-1 pointer-events-none bg-on-surface/5" aria-hidden="true">
+    <div id="scrollCometFill" class="relative h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.75)]">
+      <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_14px_4px_rgba(255,200,87,0.9)]"></span>
     </div>
   </div>
-</footer>
 
-<script src="js/firebase-config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/language.js"></script>
-<script src="js/chatbot.js"></script>
-<script>
-  // Highlight active sidebar link on scroll
-  const sections = document.querySelectorAll('[id]');
-  const navLinks = document.querySelectorAll('.faq-nav-links a');
+  <main class="relative z-10 flex flex-col gap-gutter-xl pb-16">
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 100) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-    });
-  }, { passive: true });
-</script>
-</body>
-</html>
+    <!-- ─── PAGE HERO ─── -->
+    <section class="page-hero pt-12 pb-2 px-gutter-lg">
+      <div class="max-w-6xl mx-auto flex flex-col items-start gap-gutter-md">
+        <div class="announcement-pill inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full glass-card border border-secondary/40 text-secondary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">help</span>
+          <span class="font-label text-label-sm">Help &amp; Scholarship Guide</span>
+        </div>
+        <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+          FAQ &amp; Scholarship Guide
+        </h1>
+        <p class="text-body-lg text-on-surface-variant max-w-2xl text-balance">
+          Everything you need to know about scholarships — from eligibility to application and beyond.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── MAIN LAYOUT: STICKY QUICK LINKS + GUIDE SECTIONS ─── -->
+    <section class="px-gutter-lg">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-[260px_1fr] gap-gutter-xl items-start">
+
+        <!-- Quick Links Sidebar -->
+        <aside class="glass-card rounded-xl p-gutter-lg lg:sticky lg:top-24 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs font-title text-title-md text-on-surface pb-gutter-sm border-b border-on-surface/10">
+            <span class="material-symbols-outlined text-tertiary">menu_book</span>
+            <span>Quick Links</span>
+          </div>
+          <nav class="flex flex-wrap lg:flex-col gap-gutter-xs" aria-label="FAQ sections">
+            <a href="#guide" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">format_list_numbered</span>
+              <span>Step-by-Step Guide</span>
+            </a>
+            <a href="#documents" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">description</span>
+              <span>Documents Needed</span>
+            </a>
+            <a href="#eligibility" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">verified</span>
+              <span>Eligibility</span>
+            </a>
+            <a href="#application" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">edit_document</span>
+              <span>Application Process</span>
+            </a>
+            <a href="#payment" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">payments</span>
+              <span>Payment &amp; Renewal</span>
+            </a>
+            <a href="#technical" class="px-gutter-sm py-gutter-xs rounded-md text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-secondary">support_agent</span>
+              <span>Technical Help</span>
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Content Column -->
+        <div class="flex flex-col gap-gutter-xl min-w-0">
+
+          <!-- 1. Step-by-Step Guide -->
+          <section id="guide" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="celestial-emblem emblem-gold w-11 h-11 text-tertiary shrink-0">
+                <span class="material-symbols-outlined">route</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">How to Apply for a Scholarship — Step by Step</h2>
+                <p class="text-body-md text-on-surface-variant mt-1">Follow these 4 simple steps to successfully apply for any scholarship on ScholarBridge.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-tertiary">01</span>
+                <h3 class="font-title text-title-md text-on-surface">Register</h3>
+                <p class="text-body-sm text-on-surface-variant">Create your free account with basic details</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-secondary">02</span>
+                <h3 class="font-title text-title-md text-on-surface">Complete Profile</h3>
+                <p class="text-body-sm text-on-surface-variant">Add academic info and upload documents</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-on-primary-container">03</span>
+                <h3 class="font-title text-title-md text-on-surface">Find &amp; Apply</h3>
+                <p class="text-body-sm text-on-surface-variant">Search scholarships and submit applications</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-tertiary">04</span>
+                <h3 class="font-title text-title-md text-on-surface">Track Status</h3>
+                <p class="text-body-sm text-on-surface-variant">Monitor your applications from the dashboard</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Documents Needed -->
+          <section id="documents" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="celestial-emblem emblem-cyan w-11 h-11 text-secondary shrink-0">
+                <span class="material-symbols-outlined">folder_open</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Documents You&#39;ll Typically Need</h2>
+                <p class="text-body-md text-on-surface-variant mt-1">Keep clear digital copies ready before starting your application.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">school</span>
+                <span class="text-body-sm text-on-surface">Marksheet / Grade Card</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">badge</span>
+                <span class="text-body-sm text-on-surface">Aadhaar Card</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">payments</span>
+                <span class="text-body-sm text-on-surface">Income Certificate</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">home_pin</span>
+                <span class="text-body-sm text-on-surface">Domicile Certificate</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">verified_user</span>
+                <span class="text-body-sm text-on-surface">Caste Certificate (if applicable)</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">account_balance</span>
+                <span class="text-body-sm text-on-surface">Bank Passbook / Account</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">portrait</span>
+                <span class="text-body-sm text-on-surface">Passport Size Photo</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">workspace_premium</span>
+                <span class="text-body-sm text-on-surface">Bonafide Certificate</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-surface-container-low/70 border border-on-surface/10 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary">receipt_long</span>
+                <span class="text-body-sm text-on-surface">Fee Receipt (current year)</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-secondary/10 border border-secondary/30 flex items-start gap-gutter-sm text-body-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-secondary shrink-0">info</span>
+              <span>Document requirements vary by scholarship. Always check the specific scholarship&#39;s eligibility page before applying.</span>
+            </div>
+          </section>
+
+          <!-- 3. Eligibility Questions -->
+          <section id="eligibility" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+              <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+                <span class="material-symbols-outlined">verified</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Eligibility Questions</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="faq-item open rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="true">
+                  <span>Who can apply for scholarships on ScholarBridge?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Any Indian student studying from Class 8 to PhD level can register and apply. We have scholarships for students from all categories — General, OBC, SC, ST — and special scholarships for girls, students with disabilities, and students from economically weaker sections.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>Is there an income limit to apply?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Income limits vary by scholarship. Most government scholarships have income criteria ranging from ₹1 LPA to ₹8 LPA. Some merit-based scholarships have no income limit. Use our Eligibility Checker to find scholarships that match your family income.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>How many scholarships can I apply for? Can I apply for multiple at once?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  You can apply for up to 5 scholarships only on ScholarBridge. This 5-scholarship quota helps students focus on their best-matched opportunities and ensures fair review by awarding institutions. You can track your remaining application slots in real-time on your Dashboard.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>What is the minimum percentage required?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  The minimum percentage varies: Merit-based scholarships typically require 75–85%. Need-based scholarships may only require a passing grade. Some like INSPIRE require top 1% in board exams. Check each scholarship&#39;s specific criteria.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Application Process -->
+          <section id="application" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+              <span class="celestial-emblem w-10 h-10 text-primary shrink-0">
+                <span class="material-symbols-outlined">edit_document</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Application Process</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>How do I track my application status?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Log in to your ScholarBridge account and visit the Dashboard. Under &#34;My Applications,&#34; you can see the real-time status of each application: Pending → Under Review → Approved or Rejected. You&#39;ll also receive notifications for status updates.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>Can I edit my application after submission?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  You cannot edit a submitted application for most scholarships. If you need to make corrections, contact our support team immediately via the Contact page. If the scholarship is still in &#34;Pending&#34; status, we may be able to assist.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>What file formats are accepted for document upload?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  We accept PDF, JPG, and PNG files. Each file must be under 5MB. Make sure documents are clearly scanned/photographed and all text is legible. Low-quality documents may lead to application rejection.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>How long does the approval process take?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Processing times vary: Government scholarships typically take 2–3 months. Private scholarships may take 3–6 weeks. You can track your status in the Dashboard. Contact support if there&#39;s no update for more than 90 days.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Payment & Renewal -->
+          <section id="payment" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+              <span class="celestial-emblem emblem-gold w-10 h-10 text-tertiary shrink-0">
+                <span class="material-symbols-outlined">payments</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Payment &amp; Renewal</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>How is the scholarship amount disbursed?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Most scholarships are disbursed directly to your registered bank account via Direct Benefit Transfer (DBT). Some are paid to your educational institution directly. Always ensure your bank account is linked to your Aadhaar.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>Do I need to renew my scholarship every year?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Yes, most multi-year scholarships require annual renewal. You need to submit proof of enrollment, updated marksheets, and confirm your income details each year. We&#39;ll send you renewal reminders 60 days before the deadline.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>Is ScholarBridge free to use?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Absolutely! ScholarBridge is 100% free for students. We charge no registration fees, no application fees, and no commission. Our mission is to ensure every deserving student gets access to financial support for education.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Technical Help -->
+          <section id="technical" class="faq-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+              <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+                <span class="material-symbols-outlined">support_agent</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Technical Help</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>I forgot my password. How do I reset it?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Click on &#34;Forgot Password&#34; on the login page and enter your registered email address. You&#39;ll receive a password reset link within a few minutes. If you don&#39;t receive it, check your spam folder or contact our support team.
+                </div>
+              </div>
+
+              <div class="faq-item rounded-lg overflow-hidden">
+                <button type="button" class="faq-trigger w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left font-title text-title-md text-on-surface" aria-expanded="false">
+                  <span>The website is slow or not loading. What should I do?</span>
+                  <span class="faq-icon material-symbols-outlined transition-transform duration-200">add</span>
+                </button>
+                <div class="faq-panel hidden px-gutter-lg pb-gutter-md text-body-md text-on-surface-variant">
+                  Try refreshing the page (Ctrl+R / Cmd+R), clearing your browser cache, or using a different browser (Chrome or Firefox recommended). If problems persist, check our status page or contact support.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Still Have Questions CTA -->
+          <section class="faq-reveal glass-card rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md border border-tertiary/30">
+            <span class="celestial-emblem emblem-gold w-12 h-12 text-tertiary">
+              <span class="material-symbols-outlined">support</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-on-surface">Still have questions?</h2>
+            <p class="text-body-md text-on-surface-variant">Our support team is available Monday–Saturday, 9AM–6PM IST.</p>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+              <a href="contact.html" class="px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(124,92,255,0.5)] hover:shadow-[0_0_32px_rgba(124,92,255,0.75)] transition-shadow">
+                Contact Support
+              </a>
+              <a href="eligibility.html" class="px-gutter-xl py-gutter-sm rounded-full border border-on-surface/20 text-on-surface font-label text-label-lg hover:border-secondary/60 transition-colors">
+                Check Eligibility
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER (Shared App Shell) ─── -->
+  <footer class="relative z-10 border-t border-on-surface/10 bg-surface-container-low/80 backdrop-blur-xl pt-12 pb-24 px-gutter-lg">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl mb-10">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface">
+          <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+            <span class="material-symbols-outlined">school</span>
+          </span>
+          <span>ScholarBridge</span>
+        </a>
+        <p class="text-body-sm text-on-surface-variant">
+          Empowering students from all backgrounds to access education funding and achieve their academic dreams.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Scholarships</h3>
+        <a href="scholarships.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Browse All</a>
+        <a href="scholarships.html?cat=merit" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Merit-Based</a>
+        <a href="scholarships.html?cat=women" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">For Girls</a>
+        <a href="scholarships.html?cat=reserved" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">SC/ST/OBC</a>
+        <a href="scholarships.html?cat=science" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Science</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Platform</h3>
+        <a href="eligibility.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Check Eligibility</a>
+        <a href="dashboard.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Applications</a>
+        <a href="profile.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Profile</a>
+        <a href="faq.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Get Help</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Community</h3>
+        <a href="index.html#how-it-works" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a>
+        <a href="index.html#testimonials" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Success Stories</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Support</a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-gutter-lg border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+      <p class="text-balance">© 2026 ScholarBridge. Empowering students across India.</p>
+      <p>Every student has a star to reach</p>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING CHATBOT (Preserved IDs) ─── -->
+  <button id="scholarChatLauncher" type="button" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_28px_rgba(124,92,255,0.6)] flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open ScholarBridge Assistant">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <div id="scholarChatbot" class="hidden fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-xl glass-card overflow-hidden">
+    <div class="px-gutter-md py-gutter-sm bg-surface-container-high/80 border-b border-on-surface/10 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+        <span class="font-title text-title-md text-on-surface">ScholarBridge Guide</span>
+      </div>
+      <button id="chatCloseBtn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chatMessages" class="p-gutter-md h-64 overflow-y-auto flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+      <div class="p-gutter-sm rounded-md bg-surface-container/70 border border-on-surface/10">
+        Ask me about eligibility, deadlines, or documents needed for any scholarship.
+      </div>
+    </div>
+    <div class="p-gutter-sm border-t border-on-surface/10 flex items-center gap-gutter-xs">
+      <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 bg-surface-container-low/80 border border-on-surface/15 rounded-full px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+      <button id="chatSendBtn" type="button" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Send message">
+        <span class="material-symbols-outlined text-title-md">send</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── FAQ ACCORDION + CELESTIAL COMETS + SCROLL EFFECTS ─── -->
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // FAQ Accordion
+        document.querySelectorAll('.faq-trigger').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const panel = item.querySelector('.faq-panel');
+            const isOpen = item.classList.contains('open');
+            item.classList.toggle('open', !isOpen);
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+
+        // Mobile nav toggle
+        document.getElementById('navMobileBtn')?.addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
+
+        // Language dropdown toggle
+        const langBtn = document.getElementById('langDropdownBtn');
+        const langMenu = document.getElementById('langDropdownMenu');
+        langBtn?.addEventListener('click', () => {
+          const open = !langMenu.classList.contains('hidden');
+          langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!open));
+        });
+
+        // Chatbot toggle
+        const chatLauncher = document.getElementById('scholarChatLauncher');
+        const chatWindow = document.getElementById('scholarChatbot');
+        const chatClose = document.getElementById('chatCloseBtn');
+        chatLauncher?.addEventListener('click', () => chatWindow?.classList.toggle('hidden'));
+        chatClose?.addEventListener('click', () => chatWindow?.classList.add('hidden'));
+
+        // Cursor glow
+        const glow = document.getElementById('cursorGlow');
+        if (glow && !reducedMotion && !isMobile) {
+          window.addEventListener('pointermove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }, { passive: true });
+        }
+
+        // Scroll Comet Progress Bar
+        const scrollCometFill = document.getElementById('scrollCometFill');
+        function updateScrollProgress() {
+          if (!scrollCometFill) return;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          scrollCometFill.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        // GSAP ScrollTrigger Choreography
+        if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.utils.toArray('.faq-reveal').forEach((sec) => {
+            gsap.from(sec, {
+              y: 22,
+              scale: 0.985,
+              duration: 0.55,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: sec, start: 'top 90%', once: true }
+            });
+          });
+        }
+      });
+
+      // Canvas 3-Layer Starfield Parallax + Scroll-Warp Streaks + Frequent Golden Comets
+      const canvas = document.getElementById('celestialCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [], comets = [], sparks = [], animId = null;
+        let starAlpha = reducedMotion ? 1 : 0;
+        let currentScrollY = window.scrollY || 0;
+        let lastScrollY = currentScrollY;
+        let scrollVelocity = 0;
+        let lastMilestone = 0;
+
+        window.addEventListener('scroll', () => {
+          currentScrollY = window.scrollY || 0;
+          const delta = currentScrollY - lastScrollY;
+          scrollVelocity = Math.max(-28, Math.min(28, scrollVelocity + delta * 0.35));
+          lastScrollY = currentScrollY;
+
+          const milestone = Math.floor(currentScrollY / 650);
+          if (!reducedMotion && milestone > lastMilestone) {
+            lastMilestone = milestone;
+            if (!document.hidden) spawnComet(true);
+          }
+        }, { passive: true });
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = isMobile ? 75 : 170;
+          stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (i % 3 === 0) ? 1.7 : (i % 2 === 0 ? 1.1 : 0.7),
+            layer: (i % 3) + 1,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function spawnComet(fromTop) {
+          const startX = fromTop ? Math.random() * w * 0.85 : Math.random() * w * 0.55;
+          const startY = fromTop ? -25 : Math.random() * h * 0.25 - 20;
+          comets.push({
+            x: startX,
+            y: startY,
+            vx: Math.random() * 3.0 + 3.6,
+            vy: Math.random() * 2.4 + 3.0,
+            tail: Math.random() * 14 + 22,
+            life: 1
+          });
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          if (starAlpha < 1) starAlpha = Math.min(1, starAlpha + 0.025);
+          scrollVelocity *= 0.88;
+
+          const now = Date.now() * 0.0015;
+          for (const s of stars) {
+            const twinkle = 0.55 + 0.45 * Math.sin(now + s.phase);
+            const parallaxY = ((s.y - currentScrollY * s.layer * 0.12) % h + h) % h;
+            const color = s.layer === 3
+              ? `rgba(255, 200, 87, ${0.75 * twinkle * starAlpha})`
+              : `rgba(240, 239, 255, ${0.65 * twinkle * starAlpha})`;
+
+            if (!reducedMotion && Math.abs(scrollVelocity) > 1.2) {
+              const streak = scrollVelocity * s.layer * 0.9;
+              ctx.strokeStyle = color;
+              ctx.lineWidth = s.r * 1.1;
+              ctx.beginPath();
+              ctx.moveTo(s.x, parallaxY);
+              ctx.lineTo(s.x, parallaxY + streak);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, parallaxY, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reducedMotion) {
+            for (let i = comets.length - 1; i >= 0; i--) {
+              const c = comets[i];
+              c.x += c.vx;
+              c.y += c.vy;
+              c.life -= 0.0055;
+
+              if (Math.random() < 0.45 && sparks.length < (isMobile ? 40 : 90)) {
+                sparks.push({
+                  x: c.x,
+                  y: c.y,
+                  vx: (Math.random() - 0.5) * 1.4 - c.vx * 0.15,
+                  vy: (Math.random() - 0.5) * 1.4 - c.vy * 0.15,
+                  life: 0.9,
+                  r: Math.random() * 1.4 + 0.7
+                });
+              }
+
+              const tx = c.x - c.vx * c.tail;
+              const ty = c.y - c.vy * c.tail;
+              const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+              grad.addColorStop(0, `rgba(255, 243, 209, ${c.life})`);
+              grad.addColorStop(0.25, `rgba(255, 200, 87, ${c.life * 0.85})`);
+              grad.addColorStop(0.6, `rgba(34, 211, 238, ${c.life * 0.45})`);
+              grad.addColorStop(1, 'rgba(124, 92, 255, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.moveTo(c.x, c.y);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+
+              ctx.fillStyle = `rgba(255, 243, 209, ${c.life})`;
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (c.life <= 0 || c.x > w + 140 || c.y > h + 140) {
+                comets.splice(i, 1);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.03;
+              ctx.fillStyle = `rgba(255, 200, 87, ${Math.max(0, p.life)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              if (p.life <= 0) sparks.splice(i, 1);
+            }
+          }
+
+          if (!reducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (!reducedMotion) {
+          const burst = isMobile ? 3 : 6;
+          for (let i = 0; i < burst; i++) {
+            setTimeout(() => { if (!document.hidden) spawnComet(i % 2 === 0); }, i * 240);
+          }
+          setInterval(() => {
+            if (!document.hidden) spawnComet(true);
+          }, isMobile ? 1400 : 850);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !animId) draw();
+            else if (document.hidden && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+        }
+        draw();
+      }
+    })();
+  </script>
+
+
+</body></html>

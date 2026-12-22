@@ -1,423 +1,1144 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Browse Scholarships — ScholarBridge</title>
-  <meta name="description" content="Browse 200+ government and private scholarships. Filter by category, level, amount, and deadline to find the right scholarship for you." />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="Browse 200+ government and private scholarships. Filter by category, level, amount, and deadline to find the right scholarship for you.">
+
+  <!-- Tailwind + Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy-sky': '#060818',
+        'violet': '#7C5CFF',
+        'cyan': '#22D3EE',
+        'warm-gold': '#FFC857',
+        'surface': '#060818',
+        'on-surface': '#F0EFFF',
+        'surface-container-low': '#0D1026',
+        'surface-container': '#181A2B',
+        'surface-container-high': '#2D2F41',
+        'on-surface-variant': '#C4C5DC',
+        'primary': '#7C5CFF',
+        'on-primary': '#060818',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'secondary-container': '#004E5A',
+        'on-secondary-container': '#D4F7FF',
+        'tertiary': '#FFC857',
+        'on-tertiary': '#261900',
+        'tertiary-container': '#5D4200',
+        'on-tertiary-container': '#FFEFD6',
+        'outline': '#74768A',
+        'outline-variant': '#2D2F41',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FFC857',
+        'on-warning': '#261900',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'comet-sweep': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'comet-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'comet-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts: Schibsted Grotesk, Commissioner, Spline Sans Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
-    .sch-layout {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 28px;
-      padding: 40px 0;
-    }
-
-    /* Filter Sidebar */
-    .filter-sidebar {
-      position: sticky;
-      top: calc(var(--nav-height) + 20px);
-      background: white;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
       overflow: hidden;
-      align-self: start;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Celestial Canvas & Cursor Glow */
+    #celestialCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #cursorGlow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.14) 0%, rgba(34, 211, 238, 0.06) 35%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .filter-sidebar-header {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
+    /* Frosted Glass Surface */
+    .glass-card {
+      background: rgba(24, 26, 43, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 239, 255, 0.12);
+      box-shadow: 0 12px 40px rgba(6, 8, 24, 0.55);
+    }
+
+    /* Cursor-reactive border light on scholarship cards */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out, border-color 0.2s ease;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(34, 211, 238, 0.65),
+        rgba(124, 92, 255, 0.35) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Announcement Light Sweep */
+    .announcement-pill {
+      position: relative;
+      overflow: hidden;
+    }
+    .announcement-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 200, 87, 0.28), rgba(34, 211, 238, 0.22), transparent);
+      animation: lightSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes lightSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    /* Amber Glow for Urgent Deadlines (<7 days) */
+    .deadline-urgent {
+      color: #FFC857;
+      border-color: rgba(255, 200, 87, 0.45);
+      background: rgba(255, 200, 87, 0.12);
+      box-shadow: 0 0 16px rgba(255, 200, 87, 0.28);
+    }
+
+    /* Search Focus Glow */
+    .search-shell:focus-within {
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 42px rgba(124, 92, 255, 0.25);
+    }
+
+    /* Filter Chip States */
+    .filter-chip.active {
+      background: rgba(124, 92, 255, 0.22);
+      border-color: rgba(124, 92, 255, 0.75);
+      color: #F0EFFF;
+      box-shadow: 0 0 16px rgba(124, 92, 255, 0.3);
+    }
+
+    /* Range Slider Styling */
+    input[type="range"].celestial-range {
+      accent-color: #22D3EE;
+      cursor: pointer;
+    }
+
+    /* Celestial Glowing Emblem Logos */
+    .celestial-emblem {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
+      justify-content: center;
+      border-radius: 14px;
+      background: radial-gradient(circle at 28% 25%, rgba(124, 92, 255, 0.38), rgba(13, 16, 38, 0.96) 72%);
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
+    }
+    .celestial-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7C5CFF, #22D3EE, #FFC857, #7C5CFF);
+      animation: orbitSpin 5s linear infinite;
+      z-index: -2;
+    }
+    .celestial-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 30% 25%, rgba(124, 92, 255, 0.32), rgba(6, 8, 24, 0.94) 75%);
+      z-index: -1;
+    }
+    .celestial-emblem.emblem-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-cyan::after {
+      background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .celestial-emblem.emblem-gold {
+      box-shadow: 0 0 22px rgba(255, 200, 87, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-gold::after {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 200, 87, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .tilt-card:hover .celestial-emblem,
+    a:hover > .celestial-emblem {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55), 0 0 14px rgba(255, 200, 87, 0.35);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
     }
 
-    .filter-sidebar-header h4 { font-size: 0.95rem; }
-
-    .filter-section { padding: 20px; border-bottom: 1px solid var(--border-light); }
-    .filter-section:last-child { border-bottom: none; }
-    .filter-section h5 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 14px; }
-
-    .filter-chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-chip {
-      padding: 5px 12px; border-radius: 50px; border: 1.5px solid var(--border-light);
-      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
-      cursor: pointer; transition: var(--transition-fast);
+    /* Smooth Card Entrance */
+    .card-enter {
+      animation: cardFadeUp 0.25s cubic-bezier(0.2, 0, 0, 1) both;
     }
-    .filter-chip:hover, .filter-chip.active {
-      border-color: var(--primary); color: var(--primary);
-      background: rgba(255,107,0,0.07);
+    @keyframes cardFadeUp {
+      from { transform: translateY(6px); }
+      to { transform: translateY(0); }
     }
 
-    .range-display { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
-
-    input[type="range"] {
-      width: 100%; accent-color: var(--primary);
-      margin: 6px 0;
-    }
-
-    /* Results Area */
-    .sch-results-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .sch-search-bar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .sch-search-bar .input-group { flex: 1; min-width: 220px; }
-
-    .sch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    /* Active Filters */
-    .active-filters {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      margin-bottom: 16px;
-    }
-    .active-filters .filter-tag {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(255,107,0,0.1); border: 1px solid rgba(255,107,0,0.2);
-      color: var(--primary); font-size: 0.78rem; font-weight: 600;
-      padding: 4px 12px; border-radius: 50px;
-    }
-    .active-filters .filter-tag button {
-      background: none; border: none; cursor: pointer;
-      color: var(--primary); font-size: 0.9rem; line-height: 1;
-    }
-
-    @media (max-width: 1024px) {
-      .sch-layout { grid-template-columns: 1fr; }
-      .filter-sidebar { position: static; display: none; }
-      .filter-sidebar.mobile-open { display: block; }
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #cursorGlow { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<div class="page-loader" id="pageLoader">
-  <div class="loader-logo text-gradient">🎓 ScholarBridge</div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-</div>
-<div class="toast-container"></div>
+  <!-- 3-Layer Starfield & Golden Comets Canvas -->
+  <canvas id="celestialCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
 
-<!-- Navbar -->
-<nav class="navbar scrolled" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-logo">
-      <div class="logo-icon">🎓</div>
-      Scholar<span>Bridge</span>
-    </a>
-    <ul class="navbar-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="scholarships.html" class="active">Scholarships</a></li>
-      <li><a href="eligibility.html">Check Eligibility</a></li>
-      <li><a href="faq.html">FAQ</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="navbar-actions">
-      <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginBtn">Login</a>
-      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
-      <a href="dashboard.html" class="btn btn-outline btn-sm" id="navDashBtn" style="display:none;">My Dashboard</a>
-      <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" onclick="logout()">Logout</button>
-    </div>
-    <button class="nav-mobile-btn" id="navMobileBtn">☰</button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">🏠 Home</a>
-  <a href="scholarships.html">🏅 Scholarships</a>
-  <a href="eligibility.html">✅ Eligibility</a>
-  <a href="dashboard.html">📊 Dashboard</a>
-  <a href="login.html" class="btn btn-outline btn-sm">Login</a>
-</div>
+  <!-- Toast Container (preserved for existing JS) -->
+  <div class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm"></div>
 
-<!-- Hero -->
-<div class="page-hero">
-  <div class="container">
-    <h1>Browse All Scholarships 🏅</h1>
-    <p>Explore 200+ scholarships from government bodies, NGOs, and private institutions — filtered just for you.</p>
-  </div>
-</div>
+  <!-- ─── NAVBAR (Shared App Shell) ─── -->
+  <header class="sticky top-0 z-40 border-b border-on-surface/10 bg-surface/80 backdrop-blur-xl">
+    <nav class="navbar max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md" id="navbar">
+      <a href="index.html" class="navbar-logo inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface shrink-0">
+        <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+          <span class="material-symbols-outlined">school</span>
+        </span>
+        <span>Scholar<span class="text-primary">Bridge</span></span>
+      </a>
 
-<!-- Main Content -->
-<div class="container">
-  <div class="sch-layout">
+      <ul class="navbar-links hidden lg:flex items-center gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+        <li><a href="index.html" class="hover:text-on-surface transition-colors duration-state-change">Home</a></li>
+        <li><a href="scholarships.html" class="text-on-surface border-b-2 border-secondary pb-1">Scholarships</a></li>
+        <li><a href="eligibility.html" class="hover:text-on-surface transition-colors duration-state-change">Check Eligibility</a></li>
+        <li><a href="faq.html" class="hover:text-on-surface transition-colors duration-state-change">FAQ</a></li>
+        <li><a href="contact.html" class="hover:text-on-surface transition-colors duration-state-change">Contact</a></li>
+      </ul>
 
-    <!-- Filter Sidebar -->
-    <aside class="filter-sidebar" id="filterSidebar">
-      <div class="filter-sidebar-header">
-        <h4>🎛️ Filters</h4>
-        <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset All</button>
-      </div>
-
-      <div class="filter-section">
-        <h5>Category</h5>
-        <div class="filter-chip-group">
-          <div class="filter-chip active" data-filter="category" data-val="">All</div>
-          <div class="filter-chip" data-filter="category" data-val="Merit">Merit</div>
-          <div class="filter-chip" data-filter="category" data-val="Reserved">SC/ST/OBC</div>
-          <div class="filter-chip" data-filter="category" data-val="Girls">Girls</div>
-          <div class="filter-chip" data-filter="category" data-val="Science">Science</div>
-          <div class="filter-chip" data-filter="category" data-val="Defence">Defence</div>
-          <div class="filter-chip" data-filter="category" data-val="Regional">Regional</div>
-          <div class="filter-chip" data-filter="category" data-val="Sports">Sports</div>
-        </div>
-      </div>
-
-      <div class="filter-section">
-        <h5>Education Level</h5>
-        <div class="filter-chip-group">
-          <div class="filter-chip active" data-filter="level" data-val="">All</div>
-          <div class="filter-chip" data-filter="level" data-val="school">School</div>
-          <div class="filter-chip" data-filter="level" data-val="undergraduate">UG</div>
-          <div class="filter-chip" data-filter="level" data-val="postgraduate">PG</div>
-        </div>
-      </div>
-
-      <div class="filter-section">
-        <h5>Minimum Amount (₹/year)</h5>
-        <input type="range" id="amountRange" min="0" max="100000" step="5000" value="0" oninput="updateAmountDisplay(this.value)" />
-        <div class="range-display">
-          <span>₹0</span>
-          <span id="amountDisplay" style="color:var(--primary);font-weight:600;">Any Amount</span>
-          <span>₹1L+</span>
-        </div>
-      </div>
-
-      <div class="filter-section">
-        <h5>Sort By</h5>
-        <select class="form-control form-control-sm" id="schSort" style="font-size:0.85rem;padding:8px 12px;">
-          <option value="deadline">Deadline (Soonest)</option>
-          <option value="amount_desc">Amount (High to Low)</option>
-          <option value="amount_asc">Amount (Low to High)</option>
-        </select>
-      </div>
-    </aside>
-
-    <!-- Results -->
-    <div>
-      <!-- Application Limit Policy & Quota Banner -->
-      <div class="alert alert-info" id="schPolicyBanner" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-radius:var(--radius-md);border-left:4px solid var(--primary);padding:14px 18px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span style="font-size:1.6rem;">📌</span>
-          <div>
-            <strong style="font-size:0.92rem;display:block;">Application Policy: You can apply for up to 5 scholarships only</strong>
-            <span style="font-size:0.8rem;color:var(--text-secondary);">Select the opportunities that best match your profile. Track your applied scholarships in the dashboard.</span>
+      <div class="navbar-actions hidden md:flex items-center gap-gutter-sm">
+        <div class="lang-switcher relative" id="langSwitcher">
+          <button type="button" class="lang-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container/70 border border-on-surface/15 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" id="langDropdownBtn" aria-label="Select Language" aria-expanded="false">
+            <span class="material-symbols-outlined text-body-md text-secondary">language</span>
+            <span class="lang-text">English</span>
+            <span class="material-symbols-outlined text-body-md">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden absolute right-0 mt-2 w-52 rounded-md glass-card p-gutter-sm z-50" id="langDropdownMenu" role="menu">
+            <div class="font-label text-label-sm text-on-surface-variant px-gutter-sm py-gutter-xs">Select Language</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm bg-primary/20 text-on-surface font-body text-body-sm" data-lang="en">English</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="hi">हिन्दी (Hindi)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="ta">தமிழ் (Tamil)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="te">తెలుగు (Telugu)</button>
+            </div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="badge badge-gold" id="schBannerQuotaBadge" style="font-size:0.8rem;padding:5px 12px;">3 / 5 Applied</span>
-          <a href="dashboard.html" class="btn btn-outline btn-sm" style="font-size:0.78rem;padding:4px 10px;">Dashboard →</a>
-        </div>
+
+        <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-surface-container/70 border border-on-surface/15 text-tertiary flex items-center justify-center hover:border-tertiary/50 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span class="material-symbols-outlined text-title-md">dark_mode</span>
+        </button>
+
+        <a href="login.html" id="navLoginBtn" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60 transition-colors">Login</a>
+        <a href="register.html" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-[0_0_20px_rgba(124,92,255,0.45)] hover:shadow-[0_0_28px_rgba(124,92,255,0.7)] transition-shadow">Get Started</a>
+        <a href="dashboard.html" id="navDashBtn" class="hidden px-gutter-md py-gutter-xs rounded-full border border-secondary/50 text-secondary font-label text-label-sm">My Dashboard</a>
+        <button id="navLogoutBtn" type="button" class="hidden px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface-variant font-label text-label-sm" onclick="if(typeof logout===&#39;function&#39;)logout()">Logout</button>
       </div>
 
-      <div class="sch-search-bar">
-        <div class="input-group" style="flex:1;">
-          <span class="input-icon">🔍</span>
-          <input type="text" class="form-control" id="schSearch" placeholder="Search scholarships, organizations..." />
-        </div>
-        <select class="form-control" id="schCategory" style="display:none;"></select>
-        <select class="form-control" id="schLevel" style="display:none;"></select>
-        <button class="btn btn-ghost btn-sm" id="mobileFilterBtn" style="display:none;" onclick="toggleMobileFilter()">⚙️ Filters</button>
-      </div>
+      <button class="nav-mobile-btn md:hidden w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface" id="navMobileBtn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </nav>
 
-      <div class="active-filters" id="activeFilters"></div>
-
-      <div class="sch-results-header">
-        <span id="schCount" style="font-weight:600;color:var(--text-primary);"></span>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span style="font-size:0.82rem;color:var(--text-muted);">Sort:</span>
-          <select class="form-control" id="schSortMobile" style="font-size:0.82rem;padding:7px 12px;width:auto;" onchange="document.getElementById('schSort').value=this.value;applyFiltersManual()">
-            <option value="deadline">Deadline</option>
-            <option value="amount_desc">Amount ↓</option>
-            <option value="amount_asc">Amount ↑</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="sch-grid" id="schGrid">
-        <!-- Rendered by JS -->
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden border-t border-on-surface/10 bg-surface-container-low/95 backdrop-blur-xl px-gutter-lg py-gutter-md flex-col gap-gutter-sm" id="mobileMenu">
+      <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Home</a>
+      <a href="scholarships.html" class="py-gutter-xs font-label text-label-lg text-on-surface">Scholarships</a>
+      <a href="eligibility.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Check Eligibility</a>
+      <a href="faq.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">FAQ</a>
+      <a href="contact.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Contact</a>
+      <a href="dashboard.html" class="py-gutter-xs font-label text-label-lg text-secondary">Dashboard</a>
+      <div class="flex gap-gutter-sm pt-gutter-sm">
+        <a href="login.html" class="flex-1 text-center py-gutter-sm rounded-full border border-on-surface/20 font-label text-label-lg text-on-surface">Login</a>
+        <a href="register.html" class="flex-1 text-center py-gutter-sm rounded-full bg-primary font-label text-label-lg text-on-primary">Get Started</a>
       </div>
     </div>
-  </div>
-</div>
+  </header>
 
-<!-- Footer -->
-<footer class="footer" style="margin-top:60px;">
-  <div class="container">
-    <div class="footer-bottom" style="border-top:none;padding-top:0;">
-      <p>© 2026 ScholarBridge — Scholarship Assistance Community Project</p>
-      <div style="display:flex;gap:20px;">
-        <a href="index.html" style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Home</a>
-        <a href="faq.html" style="color:rgba(255,255,255,0.6);font-size:0.85rem;">FAQ</a>
-        <a href="contact.html" style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Contact</a>
-      </div>
+  <!-- Glowing Comet Scroll-Progress Beam -->
+  <div id="scrollCometBar" class="fixed top-16 left-0 right-0 z-40 h-1 pointer-events-none bg-on-surface/5" aria-hidden="true">
+    <div id="scrollCometFill" class="relative h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.75)]">
+      <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_14px_4px_rgba(255,200,87,0.9)]"></span>
     </div>
   </div>
-</footer>
 
-<script src="js/firebase-config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/language.js"></script>
-<script src="js/chatbot.js"></script>
-<script>
-  // Chip filters
-  let activeChipFilters = { category: '', level: '' };
+  <main class="relative z-10 flex flex-col gap-gutter-xl pb-16">
 
-  document.querySelectorAll('.filter-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const filter = chip.dataset.filter;
-      const val    = chip.dataset.val;
-      activeChipFilters[filter] = val;
-      document.querySelectorAll(`.filter-chip[data-filter="${filter}"]`).forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
+    <!-- ─── PAGE HERO ─── -->
+    <section class="page-hero pt-12 pb-4 px-gutter-lg">
+      <div class="max-w-6xl mx-auto flex flex-col items-start gap-gutter-md">
+        <div class="announcement-pill inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full glass-card border border-secondary/40 text-secondary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified Opportunities • Government, NGOs &amp; Private</span>
+        </div>
+        <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+          Browse All Scholarships
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          Explore 200+ scholarships from government bodies, NGOs, and private institutions — filtered just for you.
+        </p>
+      </div>
+    </section>
 
-      // Sync hidden selects
-      if (filter === 'category') {
-        const sel = document.getElementById('schCategory');
-        if (sel) sel.value = val;
+    <!-- ─── MAIN SEARCH & FILTER WORKSPACE ─── -->
+    <section class="px-gutter-lg">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar lg:col-span-3 glass-card rounded-xl overflow-hidden hidden lg:block lg:sticky lg:top-24" id="filterSidebar" aria-label="Scholarship Filters">
+          <div class="px-gutter-lg py-gutter-md border-b border-on-surface/10 flex items-center justify-between bg-surface-container-low/70">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">tune</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filters</h2>
+            </div>
+            <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-secondary hover:text-tertiary transition-colors">Reset All</button>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="p-gutter-lg border-b border-on-surface/10 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Category</h3>
+            <div class="filter-chip-group flex flex-wrap gap-gutter-sm">
+              <button type="button" class="filter-chip active px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val>All</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Merit">Merit</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Reserved">SC/ST/OBC</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Girls">Girls</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Science">Science</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Defence">Defence</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Regional">Regional</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="category" data-val="Sports">Sports</button>
+            </div>
+          </div>
+
+          <!-- Education Level Filter -->
+          <div class="p-gutter-lg border-b border-on-surface/10 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Education Level</h3>
+            <div class="filter-chip-group flex flex-wrap gap-gutter-sm">
+              <button type="button" class="filter-chip active px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="level" data-val>All</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="level" data-val="school">School</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="level" data-val="undergraduate">UG</button>
+              <button type="button" class="filter-chip px-gutter-md py-gutter-xs rounded-full border border-on-surface/15 bg-surface-container-low/80 font-label text-label-sm text-on-surface-variant hover:border-primary/60 transition-colors" data-filter="level" data-val="postgraduate">PG</button>
+            </div>
+          </div>
+
+          <!-- Minimum Amount Slider -->
+          <div class="p-gutter-lg border-b border-on-surface/10 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Minimum Amount (₹/year)</h3>
+            <input type="range" id="amountRange" class="celestial-range w-full" min="0" max="100000" step="5000" value="0" aria-label="Minimum annual scholarship amount" oninput="updateAmountDisplay(this.value)">
+            <div class="flex items-center justify-between font-mono text-label-sm text-on-surface-variant tabular-nums">
+              <span>₹0</span>
+              <span id="amountDisplay" class="text-tertiary font-semibold">Any Amount</span>
+              <span>₹1L+</span>
+            </div>
+          </div>
+
+          <!-- Sort By -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <label for="schSort" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Sort By</label>
+            <select id="schSort" class="w-full rounded bg-surface-container-low/90 border border-on-surface/15 text-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/30 focus:outline-none">
+              <option value="deadline">Deadline (Soonest)</option>
+              <option value="amount_desc">Amount (High to Low)</option>
+              <option value="amount_asc">Amount (Low to High)</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Results Column -->
+        <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+          <!-- Application Limit Policy & Quota Banner -->
+          <div id="schPolicyBanner" class="glass-card rounded-xl p-gutter-lg border border-primary/40 flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-start sm:items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 text-tertiary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">push_pin</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <strong data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Application Policy: You can apply for up to 5 scholarships only</strong>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select the opportunities that best match your profile. Track your applied scholarships in the dashboard.</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="schBannerQuotaBadge" class="px-gutter-md py-gutter-xs rounded-full bg-tertiary/15 border border-tertiary/40 text-tertiary font-mono text-label-sm tabular-nums">3 / 5 Applied</span>
+              <a href="dashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-secondary/50 text-secondary font-label text-label-sm hover:bg-secondary/10 transition-colors">
+                <span>Dashboard</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Search Bar + Mobile Filter Toggle -->
+          <div class="search-shell glass-card rounded-xl p-gutter-md flex flex-wrap items-center gap-gutter-sm transition-shadow">
+            <div class="relative flex-1 min-w-[220px] flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-secondary pointer-events-none" aria-hidden="true">search</span>
+              <input type="text" id="schSearch" class="w-full rounded bg-surface-container-low/90 border border-on-surface/15 text-on-surface placeholder-on-surface-variant/60 pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/30 focus:outline-none" placeholder="Search scholarships, organizations...">
+            </div>
+            <select id="schCategory" class="hidden" aria-hidden="true"></select>
+            <select id="schLevel" class="hidden" aria-hidden="true"></select>
+            <button type="button" id="mobileFilterBtn" onclick="toggleMobileFilter()" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-on-surface/20 bg-surface-container/80 text-on-surface font-label text-label-sm hover:border-secondary/60 transition-colors">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">tune</span>
+              <span>Filters</span>
+            </button>
+          </div>
+
+          <!-- Active Filter Tags -->
+          <div id="activeFilters" class="flex flex-wrap items-center gap-gutter-sm empty:hidden"></div>
+
+          <!-- Results Count + Sort -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <span id="schCount" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">16 Scholarships Found</span>
+            <div class="flex items-center gap-gutter-sm lg:hidden">
+              <label for="schSortMobile" class="font-label text-label-sm text-on-surface-variant">Sort:</label>
+              <select id="schSortMobile" class="rounded bg-surface-container-low/90 border border-on-surface/15 text-on-surface px-gutter-md py-gutter-xs font-body text-body-sm focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" onchange="document.getElementById(&#39;schSort&#39;).value=this.value;applyFiltersManual()">
+                <option value="deadline">Deadline</option>
+                <option value="amount_desc">Amount ↓</option>
+                <option value="amount_asc">Amount ↑</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Scholarship Cards Grid -->
+          <div id="schGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER (Shared App Shell) ─── -->
+  <footer class="relative z-10 border-t border-on-surface/10 bg-surface-container-low/80 backdrop-blur-xl py-12 pb-24 px-gutter-lg">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface">
+          <span class="material-symbols-outlined text-tertiary">school</span>
+          <span>ScholarBridge</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant">Empowering students from all backgrounds to access education funding and achieve their academic dreams.</p>
+      </div>
+
+      <div>
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-md">Scholarships</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="scholarships.html" class="hover:text-on-surface">Browse All</a></li>
+          <li><a href="scholarships.html?cat=Merit" class="hover:text-on-surface">Merit-Based</a></li>
+          <li><a href="scholarships.html?cat=Girls" class="hover:text-on-surface">For Girls</a></li>
+          <li><a href="scholarships.html?cat=Reserved" class="hover:text-on-surface">SC/ST/OBC</a></li>
+          <li><a href="scholarships.html?cat=Science" class="hover:text-on-surface">Science</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-md">Platform</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="eligibility.html" class="hover:text-on-surface">Check Eligibility</a></li>
+          <li><a href="dashboard.html" class="hover:text-on-surface">My Applications</a></li>
+          <li><a href="profile.html" class="hover:text-on-surface">My Profile</a></li>
+          <li><a href="faq.html" class="hover:text-on-surface">FAQ</a></li>
+          <li><a href="contact.html" class="hover:text-on-surface">Get Help</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-label text-label-lg text-on-surface mb-gutter-md">Community</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+          <li><a href="faq.html" class="hover:text-on-surface">About Us</a></li>
+          <li><a href="index.html#testimonialsGrid" class="hover:text-on-surface">Success Stories</a></li>
+          <li><a href="contact.html" class="hover:text-on-surface">Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto mt-10 pt-gutter-lg border-t border-on-surface/10 flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+      <p class="text-balance">© 2026 ScholarBridge. Empowering students across India.</p>
+      <p>Every student has a star to reach</p>
+    </div>
+  </footer>
+
+  <!-- Existing Chatbot Launcher (preserved IDs) -->
+  <button id="scholarChatLauncher" type="button" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_28px_rgba(124,92,255,0.6)] flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open Support Chat">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <div id="scholarChatbot" class="hidden fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-xl glass-card border border-primary/40 overflow-hidden">
+    <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-container-low/90 border-b border-on-surface/10">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-secondary">smart_toy</span>
+        <div>
+          <h4 class="font-title text-title-md text-on-surface">ScholarBridge Assistant</h4>
+          <span class="font-body text-body-sm text-success">Online • Instant Replies</span>
+        </div>
+      </div>
+      <button type="button" class="text-on-surface-variant hover:text-on-surface" id="chatCloseBtn" title="Close chat" aria-label="Close chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-gutter-md max-h-64 overflow-y-auto font-body text-body-sm text-on-surface-variant" id="chatMessages">
+      Hello! I am the ScholarBridge virtual advisor. How can I help you find and apply for scholarships today?
+    </div>
+    <div class="flex items-center gap-gutter-xs p-gutter-sm border-t border-on-surface/10 bg-surface-container-low/80">
+      <input type="text" id="chatInput" class="flex-1 rounded bg-surface-container border border-on-surface/15 text-on-surface px-gutter-sm py-gutter-xs font-body text-body-sm focus:border-secondary focus:ring-2 focus:ring-primary focus:outline-none" placeholder="Ask a question...">
+      <button type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm" id="chatSendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- ─── INTERACTIVE CELESTIAL ENGINE + EXISTING FILTER LOGIC ─── -->
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      // Real 16 Scholarships Dataset (fallback when external AppState is not loaded)
+      const SCHOLARSHIPS_DATA = [
+        { id: 'sch002', title: 'Pre-Matric Scholarship for SC/ST Students', organization: 'Ministry of Social Justice', amount: 25000, amountLabel: '₹25,000/year', level: ['school'], levelLabel: 'School', category: 'Reserved', seats: 280, deadline: '2026-09-30', deadlineLabel: 'Sep 30, 2026', applied: false, favorite: false, icon: 'balance' },
+        { id: 'sch013', title: 'Begum Hazrat Mahal National Scholarship for Girls', organization: 'Maulana Azad Education Foundation', amount: 12000, amountLabel: '₹12,000/year', level: ['school'], levelLabel: 'School', category: 'Girls', seats: 2880, deadline: '2026-10-10', deadlineLabel: 'Oct 10, 2026', applied: false, favorite: false, icon: 'school' },
+        { id: 'sch004', title: 'Pragati Scholarship for Girls', organization: 'AICTE India', amount: 30000, amountLabel: '₹30,000/year', level: ['undergraduate'], levelLabel: 'UG', category: 'Girls', seats: 2800, deadline: '2026-10-15', deadlineLabel: 'Oct 15, 2026', applied: true, favorite: false, icon: 'engineering' },
+        { id: 'sch010', title: 'ONGC Foundation Meritorious Scholarship', organization: 'ONGC Foundation', amount: 48000, amountLabel: '₹48,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Reserved', seats: 550, deadline: '2026-10-18', deadlineLabel: 'Oct 18, 2026', applied: false, favorite: false, icon: 'bolt' },
+        { id: 'sch007', title: 'Tata Trusts Medical & Healthcare Scholarship', organization: 'Sir Ratan Tata Trusts', amount: 120000, amountLabel: '₹1,20,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Science', seats: 560, deadline: '2026-10-25', deadlineLabel: 'Oct 25, 2026', applied: false, favorite: false, icon: 'medical_services' },
+        { id: 'sch016', title: 'Aditya Birla Capital Covid & Merit Support', organization: 'Aditya Birla Capital Foundation', amount: 60000, amountLabel: '₹60,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Merit', seats: 1180, deadline: '2026-10-28', deadlineLabel: 'Oct 28, 2026', applied: false, favorite: false, icon: 'star' },
+        { id: 'sch001', title: 'National Merit Scholarship', organization: 'Government of India', amount: 75000, amountLabel: '₹75,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Merit', seats: 158, deadline: '2026-10-31', deadlineLabel: 'Oct 31, 2026', applied: true, favorite: true, icon: 'account_balance' },
+        { id: 'sch011', title: 'KVPY - IISc Young Scientist Research Fellowship', organization: 'Indian Institute of Science & DST', amount: 84000, amountLabel: '₹84,000/year + ₹28K Grant', level: ['postgraduate'], levelLabel: 'PG', category: 'Science', seats: 580, deadline: '2026-11-05', deadlineLabel: 'Nov 5, 2026', applied: false, favorite: false, icon: 'biotech' },
+        { id: 'sch015', title: 'National Overseas Scholarship for SC/ST Candidates', organization: 'Ministry of Social Justice & Empowerment', amount: 1500000, amountLabel: '₹15,00,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Reserved', seats: 27, deadline: '2026-11-12', deadlineLabel: 'Nov 12, 2026', applied: false, favorite: false, icon: 'public' },
+        { id: 'sch003', title: 'Inspire Scholarship for Higher Education', organization: 'Dept. of Science & Technology', amount: 60000, amountLabel: '₹60,000/year', level: ['undergraduate'], levelLabel: 'UG', category: 'Science', seats: 5500, deadline: '2026-11-15', deadlineLabel: 'Nov 15, 2026', applied: true, favorite: false, icon: 'science' },
+        { id: 'sch008', title: 'Reliance Foundation Undergraduate Scholarship', organization: 'Reliance Foundation', amount: 200000, amountLabel: '₹2,00,000 grant', level: ['undergraduate'], levelLabel: 'UG', category: 'Merit', seats: 1110, deadline: '2026-11-20', deadlineLabel: 'Nov 20, 2026', applied: false, favorite: false, icon: 'diamond' },
+        { id: 'sch014', title: 'Infosys Foundation STEM Stars Scholarship', organization: 'Infosys Foundation', amount: 100000, amountLabel: '₹1,00,000/year', level: ['undergraduate'], levelLabel: 'UG', category: 'Girls', seats: 260, deadline: '2026-11-25', deadlineLabel: 'Nov 25, 2026', applied: false, favorite: false, icon: 'computer' },
+        { id: 'sch006', title: 'Ishan Uday Scholarship for NE Students', organization: 'University Grants Commission', amount: 54000, amountLabel: '₹54,000/year', level: ['undergraduate'], levelLabel: 'UG', category: 'Regional', seats: 6800, deadline: '2026-11-30', deadlineLabel: 'Nov 30, 2026', applied: false, favorite: false, icon: 'landscape' },
+        { id: 'sch005', title: 'PM Scholarship for Central Armed Police Forces', organization: 'Ministry of Home Affairs', amount: 36000, amountLabel: '₹36,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Defence', seats: 1020, deadline: '2026-12-01', deadlineLabel: 'Dec 1, 2026', applied: false, favorite: true, icon: 'military_tech' },
+        { id: 'sch012', title: 'Dr. APJ Abdul Kalam International Studies Scholarship', organization: 'Directorate of Higher Education', amount: 400000, amountLabel: '₹4,00,000/year', level: ['postgraduate'], levelLabel: 'PG', category: 'Regional', seats: 85, deadline: '2026-12-10', deadlineLabel: 'Dec 10, 2026', applied: false, favorite: false, icon: 'flight' },
+        { id: 'sch009', title: 'Sports Authority of India (SAI) National Talent Scholarship', organization: 'Ministry of Youth Affairs & Sports', amount: 150000, amountLabel: '₹1,50,000/year', level: ['undergraduate'], levelLabel: 'UG', category: 'Sports', seats: 1380, deadline: '2026-12-27', deadlineLabel: 'Dec 27, 2026', applied: false, favorite: false, icon: 'emoji_events' }
+      ];
+
+      let activeChipFilters = { category: '', level: '' };
+      let favoritesSet = new Set(SCHOLARSHIPS_DATA.filter(s => s.favorite).map(s => s.id));
+
+      function getDaysRemaining(dateStr) {
+        const target = new Date(dateStr + 'T23:59:59');
+        return Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
       }
-      if (filter === 'level') {
-        const sel = document.getElementById('schLevel');
-        if (sel) sel.value = val;
+
+      function renderScholarshipCard(s, idx) {
+        const daysLeft = getDaysRemaining(s.deadline);
+        const isUrgent = daysLeft >= 0 && daysLeft < 7;
+        const statusLabel = daysLeft < 0 ? 'Closed' : (isUrgent ? `Urgent • ${daysLeft}d left` : s.deadlineLabel);
+        const statusClass = isUrgent
+          ? 'deadline-urgent'
+          : (daysLeft < 0 ? 'bg-error/15 text-error border-error/30' : 'bg-surface-container-high/70 text-on-surface-variant border-on-surface/15');
+        const isFav = favoritesSet.has(s.id);
+        const emblemClass = s.category === 'Science'
+          ? 'emblem-cyan text-secondary'
+          : (s.category === 'Girls' || s.category === 'Reserved' ? 'emblem-gold text-tertiary' : 'text-primary');
+
+        return `
+          <article class="tilt-card glass-card card-enter rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md cursor-pointer h-full"
+            style="animation-delay: ${Math.min(idx * 35, 280)}ms;"
+            data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            onclick="if(typeof viewScholarship==='function'){viewScholarship('${s.id}')}else{window.location.href='scholarships.html?id=${s.id}'}">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full border font-mono text-label-sm tabular-nums ${statusClass}">
+                    ${statusLabel}
+                  </span>
+                  ${s.applied ? '<span class="px-gutter-sm py-gutter-xs rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">Applied</span>' : ''}
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" class="fav-btn w-8 h-8 rounded-full border border-on-surface/15 flex items-center justify-center ${isFav ? 'text-error border-error/40 bg-error/10' : 'text-on-surface-variant'} hover:text-error transition-colors"
+                    data-sch-id="${s.id}" aria-label="${isFav ? 'Remove from Favorites' : 'Save to Favorites'}"
+                    onclick="event.stopPropagation(); toggleFavoriteLocal('${s.id}')">
+                    <span class="material-symbols-outlined text-title-md" ${isFav ? 'style="font-variation-settings: \'FILL\' 1;"' : ''}>favorite</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-on-surface/15 text-on-surface-variant hover:border-secondary/60 hover:text-secondary font-label text-label-sm transition-colors"
+                    onclick="event.stopPropagation(); if(typeof toggleCompareScholarship==='function')toggleCompareScholarship('${s.id}')" title="Compare this scholarship">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">balance</span>
+                    <span>Compare</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md pt-gutter-xs">
+                <span class="celestial-emblem ${emblemClass} w-12 h-12 shrink-0">
+                  <span class="material-symbols-outlined">${s.icon || 'school'}</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-lg text-on-surface leading-snug">${s.title}</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">${s.organization}</p>
+                </div>
+              </div>
+
+              <div class="font-mono text-title-lg text-tertiary tabular-nums">${s.amountLabel}</div>
+
+              <div class="flex flex-wrap gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low/80 border border-on-surface/10">${s.levelLabel}</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low/80 border border-on-surface/10">${s.category}</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low/80 border border-on-surface/10 tabular-nums">${s.seats} seats left</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-gutter-xs font-body text-body-sm text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">calendar_today</span>
+                  <span>${s.deadlineLabel}</span>
+                </span>
+                <button type="button" class="inline-flex items-center gap-gutter-xs text-secondary hover:text-tertiary font-label text-label-sm transition-colors"
+                  title="Add to Google Calendar"
+                  onclick="event.stopPropagation(); if(typeof addToGoogleCalendar==='function')addToGoogleCalendar('${s.id}')">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications_active</span>
+                  <span>Remind</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pt-gutter-md border-t border-on-surface/10">
+              ${s.applied
+                ? `<a href="dashboard.html" onclick="event.stopPropagation();" class="flex-1 text-center py-gutter-sm rounded-full border border-success/50 text-success font-label text-label-sm">View in Dashboard</a>`
+                : `<button type="button" onclick="event.stopPropagation(); if(typeof applyScholarship==='function'){applyScholarship('${s.id}')}else{window.location.href='scholarships.html?apply=${s.id}'}" class="flex-1 py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm hover:shadow-[0_0_20px_rgba(124,92,255,0.6)] transition-shadow">Apply Now</button>`
+              }
+              <button type="button" onclick="event.stopPropagation(); if(typeof viewScholarship==='function'){viewScholarship('${s.id}')}else{window.location.href='scholarships.html?id=${s.id}'}" class="px-gutter-md py-gutter-sm rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60 transition-colors">Details</button>
+            </div>
+          </article>
+        `;
       }
-      applyFiltersManual();
-      updateActiveFilterTags();
-    });
-  });
 
-  document.getElementById('schSort').addEventListener('change', applyFiltersManual);
-  document.getElementById('amountRange').addEventListener('input', applyFiltersManual);
+      window.toggleFavoriteLocal = function (id) {
+        if (typeof toggleFavoriteScholarship === 'function') {
+          toggleFavoriteScholarship(id);
+        } else {
+          if (favoritesSet.has(id)) favoritesSet.delete(id);
+          else favoritesSet.add(id);
+          applyFiltersManual();
+        }
+      };
 
-  function updateAmountDisplay(val) {
-    const el = document.getElementById('amountDisplay');
-    el.textContent = val == 0 ? 'Any Amount' : '₹' + Number(val).toLocaleString('en-IN') + '+';
-  }
+      window.updateAmountDisplay = function (val) {
+        const el = document.getElementById('amountDisplay');
+        if (!el) return;
+        el.textContent = val == 0 ? 'Any Amount' : '₹' + Number(val).toLocaleString('en-IN') + '+';
+      };
 
-  function applyFiltersManual() {
-    const q     = document.getElementById('schSearch').value.toLowerCase();
-    const cat   = activeChipFilters.category;
-    const lev   = activeChipFilters.level;
-    const sort  = document.getElementById('schSort').value;
-    const minAmt = parseInt(document.getElementById('amountRange').value) || 0;
-    const grid  = document.getElementById('schGrid');
-    const countEl = document.getElementById('schCount');
+      window.applyFiltersManual = function () {
+        const q = (document.getElementById('schSearch')?.value || '').toLowerCase();
+        const cat = activeChipFilters.category;
+        const lev = activeChipFilters.level;
+        const sort = document.getElementById('schSort')?.value || 'deadline';
+        const minAmt = parseInt(document.getElementById('amountRange')?.value || '0', 10) || 0;
+        const grid = document.getElementById('schGrid');
+        const countEl = document.getElementById('schCount');
+        if (!grid) return;
 
-    let data = AppState.scholarships.filter(s => {
-      return (!q   || s.title.toLowerCase().includes(q) || s.organization.toLowerCase().includes(q)) &&
-             (!cat || s.category === cat) &&
-             (!lev || s.level.includes(lev)) &&
-             (s.amount >= minAmt);
-    });
+        const source = (window.AppState && Array.isArray(window.AppState.scholarships))
+          ? window.AppState.scholarships
+          : SCHOLARSHIPS_DATA;
 
-    if (sort === 'amount_desc') data.sort((a,b) => b.amount - a.amount);
-    else if (sort === 'amount_asc') data.sort((a,b) => a.amount - b.amount);
-    else data.sort((a,b) => new Date(a.deadline) - new Date(b.deadline));
+        let data = source.filter(s => {
+          const matchQ = !q || s.title.toLowerCase().includes(q) || s.organization.toLowerCase().includes(q);
+          const matchCat = !cat || s.category === cat;
+          const matchLev = !lev || (Array.isArray(s.level) ? s.level.includes(lev) : String(s.level).toLowerCase().includes(lev));
+          const matchAmt = (Number(s.amount) || 0) >= minAmt;
+          return matchQ && matchCat && matchLev && matchAmt;
+        });
 
-    if (countEl) countEl.textContent = `${data.length} Scholarships Found`;
+        if (sort === 'amount_desc') data.sort((a, b) => b.amount - a.amount);
+        else if (sort === 'amount_asc') data.sort((a, b) => a.amount - b.amount);
+        else data.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
 
-    if (data.length === 0) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-        <div class="empty-icon">🔍</div>
-        <h3>No Scholarships Found</h3>
-        <p>Try adjusting your filters or search term.</p>
-        <button class="btn btn-outline" onclick="clearAll()">Clear All Filters</button>
-      </div>`;
-      return;
-    }
+        if (countEl) countEl.textContent = `${data.length} Scholarships Found`;
 
-    grid.innerHTML = data.map(s => createScholarshipCard(s)).join('');
-    initScrollAnimations();
-  }
+        if (data.length === 0) {
+          grid.innerHTML = `
+            <div class="glass-card rounded-xl p-12 text-center md:col-span-2 flex flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-display-lg text-secondary" aria-hidden="true">search_off</span>
+              <h3 class="font-headline text-headline-md text-on-surface">No Scholarships Found</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Try adjusting your filters or search term.</p>
+              <button type="button" onclick="clearAll()" class="px-gutter-lg py-gutter-sm rounded-full border border-secondary/50 text-secondary font-label text-label-lg hover:bg-secondary/10 transition-colors">Clear All Filters</button>
+            </div>
+          `;
+          return;
+        }
 
-  function clearAll() {
-    document.getElementById('schSearch').value = '';
-    document.getElementById('amountRange').value = 0;
-    updateAmountDisplay(0);
-    activeChipFilters = { category: '', level: '' };
-    document.querySelectorAll('.filter-chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.val === '');
-    });
-    applyFiltersManual();
-    updateActiveFilterTags();
-  }
+        if (window.AppState && Array.isArray(window.AppState.scholarships) && typeof window.createScholarshipCard === 'function') {
+          grid.innerHTML = data.map(s => window.createScholarshipCard(s)).join('');
+        } else {
+          grid.innerHTML = data.map((s, idx) => renderScholarshipCard(s, idx)).join('');
+        }
 
-  window.resetFilters = clearAll;
+        attachTiltAndGlow();
+      };
 
-  function updateActiveFilterTags() {
-    const container = document.getElementById('activeFilters');
-    const tags = [];
-    if (activeChipFilters.category) tags.push({ label: activeChipFilters.category, key: 'category' });
-    if (activeChipFilters.level)    tags.push({ label: activeChipFilters.level,    key: 'level' });
-    container.innerHTML = tags.map(t => `
-      <div class="filter-tag">${t.label}
-        <button onclick="removeFilter('${t.key}')">✕</button>
-      </div>`).join('');
-  }
+      window.clearAll = function () {
+        const searchEl = document.getElementById('schSearch');
+        const rangeEl = document.getElementById('amountRange');
+        if (searchEl) searchEl.value = '';
+        if (rangeEl) rangeEl.value = 0;
+        updateAmountDisplay(0);
+        activeChipFilters = { category: '', level: '' };
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.val === '');
+        });
+        applyFiltersManual();
+        updateActiveFilterTags();
+      };
 
-  window.removeFilter = (key) => {
-    activeChipFilters[key] = '';
-    document.querySelectorAll(`.filter-chip[data-filter="${key}"]`).forEach(c => {
-      c.classList.toggle('active', c.dataset.val === '');
-    });
-    applyFiltersManual();
-    updateActiveFilterTags();
-  };
+      window.resetFilters = window.clearAll;
 
-  function toggleMobileFilter() {
-    document.getElementById('filterSidebar').classList.toggle('mobile-open');
-  }
+      function updateActiveFilterTags() {
+        const container = document.getElementById('activeFilters');
+        if (!container) return;
+        const tags = [];
+        if (activeChipFilters.category) tags.push({ label: activeChipFilters.category, key: 'category' });
+        if (activeChipFilters.level) tags.push({ label: activeChipFilters.level, key: 'level' });
+        container.innerHTML = tags.map(t => `
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary/15 border border-primary/40 text-on-primary-container font-label text-label-sm">
+            <span>${t.label}</span>
+            <button type="button" onclick="removeFilter('${t.key}')" aria-label="Remove ${t.label} filter" class="hover:text-tertiary">
+              <span class="material-symbols-outlined text-body-md">close</span>
+            </button>
+          </span>
+        `).join('');
+      }
 
-  // Check URL params
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('q'))   document.getElementById('schSearch').value = params.get('q');
-  if (params.get('cat')) {
-    activeChipFilters.category = params.get('cat');
-    document.querySelectorAll(`.filter-chip[data-filter="category"]`).forEach(c => {
-      c.classList.toggle('active', c.dataset.val === params.get('cat'));
-    });
-  }
-  if (params.get('level')) {
-    activeChipFilters.level = params.get('level');
-    document.querySelectorAll(`.filter-chip[data-filter="level"]`).forEach(c => {
-      c.classList.toggle('active', c.dataset.val === params.get('level'));
-    });
-  }
+      window.removeFilter = function (key) {
+        activeChipFilters[key] = '';
+        document.querySelectorAll(`.filter-chip[data-filter="${key}"]`).forEach(c => {
+          c.classList.toggle('active', c.dataset.val === '');
+        });
+        applyFiltersManual();
+        updateActiveFilterTags();
+      };
 
-  // Mobile filter btn
-  if (window.innerWidth < 1024) {
-    document.getElementById('mobileFilterBtn').style.display = 'inline-flex';
-  }
+      window.toggleMobileFilter = function () {
+        const sidebar = document.getElementById('filterSidebar');
+        if (!sidebar) return;
+        sidebar.classList.toggle('hidden');
+      };
 
-  document.getElementById('schSearch').addEventListener('input', applyFiltersManual);
+      // 3D Tilt + Cursor Border Light
+      function attachTiltAndGlow() {
+        if (reducedMotion || isMobile) return;
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const rx = ((y / rect.height) - 0.5) * -6;
+            const ry = ((x / rect.width) - 0.5) * 6;
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
 
-  function updatePageQuotaBanner() {
-    const apps = getUserApplications();
-    const max = window.MAX_SCHOLARSHIP_APPLICATIONS || 5;
-    const badge = document.getElementById('schBannerQuotaBadge');
-    if (badge) {
-      badge.textContent = `${apps.length} / ${max} Applied`;
-      badge.className = apps.length >= max ? 'badge badge-red' : 'badge badge-gold';
-    }
-  }
+      document.addEventListener('DOMContentLoaded', () => {
+        // Wire filter chips
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const filter = chip.dataset.filter;
+            const val = chip.dataset.val;
+            activeChipFilters[filter] = val;
+            document.querySelectorAll(`.filter-chip[data-filter="${filter}"]`).forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
 
-  // Initial render
-  updatePageQuotaBanner();
-  applyFiltersManual();
-</script>
-</body>
-</html>
+            if (filter === 'category') {
+              const sel = document.getElementById('schCategory');
+              if (sel) sel.value = val;
+            }
+            if (filter === 'level') {
+              const sel = document.getElementById('schLevel');
+              if (sel) sel.value = val;
+            }
+            applyFiltersManual();
+            updateActiveFilterTags();
+          });
+        });
+
+        document.getElementById('schSort')?.addEventListener('change', applyFiltersManual);
+        document.getElementById('amountRange')?.addEventListener('input', applyFiltersManual);
+        document.getElementById('schSearch')?.addEventListener('input', applyFiltersManual);
+
+        // Read URL params
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('q')) {
+          const s = document.getElementById('schSearch');
+          if (s) s.value = params.get('q');
+        }
+        if (params.get('cat')) {
+          activeChipFilters.category = params.get('cat');
+          document.querySelectorAll('.filter-chip[data-filter="category"]').forEach(c => {
+            c.classList.toggle('active', c.dataset.val === params.get('cat'));
+          });
+        }
+        if (params.get('level')) {
+          activeChipFilters.level = params.get('level');
+          document.querySelectorAll('.filter-chip[data-filter="level"]').forEach(c => {
+            c.classList.toggle('active', c.dataset.val === params.get('level'));
+          });
+        }
+        updateActiveFilterTags();
+
+        // Update quota badge if external helper exists
+        if (typeof getUserApplications === 'function') {
+          const apps = getUserApplications();
+          const max = window.MAX_SCHOLARSHIP_APPLICATIONS || 5;
+          const badge = document.getElementById('schBannerQuotaBadge');
+          if (badge) badge.textContent = `${apps.length} / ${max} Applied`;
+        }
+
+        applyFiltersManual();
+
+        // Mobile nav toggle
+        document.getElementById('navMobileBtn')?.addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
+
+        // Language dropdown toggle
+        const langBtn = document.getElementById('langDropdownBtn');
+        const langMenu = document.getElementById('langDropdownMenu');
+        langBtn?.addEventListener('click', () => {
+          const open = !langMenu.classList.contains('hidden');
+          langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!open));
+        });
+
+        // Chatbot toggle
+        const chatLauncher = document.getElementById('scholarChatLauncher');
+        const chatWindow = document.getElementById('scholarChatbot');
+        const chatClose = document.getElementById('chatCloseBtn');
+        chatLauncher?.addEventListener('click', () => chatWindow?.classList.toggle('hidden'));
+        chatClose?.addEventListener('click', () => chatWindow?.classList.add('hidden'));
+
+        // Cursor glow
+        const glow = document.getElementById('cursorGlow');
+        if (glow && !reducedMotion && !isMobile) {
+          window.addEventListener('pointermove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }, { passive: true });
+        }
+
+        // Scroll Comet Progress Bar + GSAP ScrollTrigger Section Choreography
+        const scrollCometFill = document.getElementById('scrollCometFill');
+        function updateScrollProgress() {
+          if (!scrollCometFill) return;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          scrollCometFill.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.from('#schPolicyBanner', {
+            y: 18,
+            scale: 0.98,
+            duration: 0.55,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#schPolicyBanner', start: 'top 90%', once: true }
+          });
+          gsap.from('.search-shell', {
+            y: 18,
+            scale: 0.98,
+            duration: 0.55,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.search-shell', start: 'top 90%', once: true }
+          });
+        }
+      });
+
+      // Canvas 3-Layer Starfield Parallax + Scroll-Warp Streaks + Frequent Golden Comets
+      const canvas = document.getElementById('celestialCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [], comets = [], sparks = [], animId = null;
+        let starAlpha = reducedMotion ? 1 : 0;
+        let currentScrollY = window.scrollY || 0;
+        let lastScrollY = currentScrollY;
+        let scrollVelocity = 0;
+        let lastMilestone = 0;
+
+        window.addEventListener('scroll', () => {
+          currentScrollY = window.scrollY || 0;
+          const delta = currentScrollY - lastScrollY;
+          scrollVelocity = Math.max(-28, Math.min(28, scrollVelocity + delta * 0.35));
+          lastScrollY = currentScrollY;
+
+          const milestone = Math.floor(currentScrollY / 650);
+          if (!reducedMotion && milestone > lastMilestone) {
+            lastMilestone = milestone;
+            if (!document.hidden) spawnComet(true);
+          }
+        }, { passive: true });
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = isMobile ? 75 : 170;
+          stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (i % 3 === 0) ? 1.7 : (i % 2 === 0 ? 1.1 : 0.7),
+            layer: (i % 3) + 1,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function spawnComet(fromTop) {
+          const startX = fromTop ? Math.random() * w * 0.85 : Math.random() * w * 0.55;
+          const startY = fromTop ? -25 : Math.random() * h * 0.25 - 20;
+          comets.push({
+            x: startX,
+            y: startY,
+            vx: Math.random() * 3.0 + 3.6,
+            vy: Math.random() * 2.4 + 3.0,
+            tail: Math.random() * 14 + 22,
+            life: 1
+          });
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          if (starAlpha < 1) starAlpha = Math.min(1, starAlpha + 0.025);
+          scrollVelocity *= 0.88;
+
+          const now = Date.now() * 0.0015;
+          for (const s of stars) {
+            const twinkle = 0.55 + 0.45 * Math.sin(now + s.phase);
+            const parallaxY = ((s.y - currentScrollY * s.layer * 0.12) % h + h) % h;
+            const color = s.layer === 3
+              ? `rgba(255, 200, 87, ${0.75 * twinkle * starAlpha})`
+              : `rgba(240, 239, 255, ${0.65 * twinkle * starAlpha})`;
+
+            if (!reducedMotion && Math.abs(scrollVelocity) > 1.2) {
+              const streak = scrollVelocity * s.layer * 0.9;
+              ctx.strokeStyle = color;
+              ctx.lineWidth = s.r * 1.1;
+              ctx.beginPath();
+              ctx.moveTo(s.x, parallaxY);
+              ctx.lineTo(s.x, parallaxY + streak);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, parallaxY, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reducedMotion) {
+            for (let i = comets.length - 1; i >= 0; i--) {
+              const c = comets[i];
+              c.x += c.vx;
+              c.y += c.vy;
+              c.life -= 0.0055;
+
+              if (Math.random() < 0.45 && sparks.length < (isMobile ? 40 : 90)) {
+                sparks.push({
+                  x: c.x,
+                  y: c.y,
+                  vx: (Math.random() - 0.5) * 1.4 - c.vx * 0.15,
+                  vy: (Math.random() - 0.5) * 1.4 - c.vy * 0.15,
+                  life: 0.9,
+                  r: Math.random() * 1.4 + 0.7
+                });
+              }
+
+              const tx = c.x - c.vx * c.tail;
+              const ty = c.y - c.vy * c.tail;
+              const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+              grad.addColorStop(0, `rgba(255, 243, 209, ${c.life})`);
+              grad.addColorStop(0.25, `rgba(255, 200, 87, ${c.life * 0.85})`);
+              grad.addColorStop(0.6, `rgba(34, 211, 238, ${c.life * 0.45})`);
+              grad.addColorStop(1, 'rgba(124, 92, 255, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.moveTo(c.x, c.y);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+
+              ctx.fillStyle = `rgba(255, 243, 209, ${c.life})`;
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (c.life <= 0 || c.x > w + 140 || c.y > h + 140) {
+                comets.splice(i, 1);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.03;
+              ctx.fillStyle = `rgba(255, 200, 87, ${Math.max(0, p.life)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              if (p.life <= 0) sparks.splice(i, 1);
+            }
+          }
+
+          if (!reducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (!reducedMotion) {
+          const burst = isMobile ? 3 : 6;
+          for (let i = 0; i < burst; i++) {
+            setTimeout(() => { if (!document.hidden) spawnComet(i % 2 === 0); }, i * 240);
+          }
+          setInterval(() => {
+            if (!document.hidden) spawnComet(true);
+          }, isMobile ? 1400 : 850);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !animId) draw();
+            else if (document.hidden && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+        }
+        draw();
+      }
+    })();
+  </script>
+
+
+</body></html>

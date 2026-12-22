@@ -63,6 +63,7 @@
       .apply-cta-card { position: static; order: -1; }
     }
   </style>
+  <link rel="stylesheet" href="css/ui-refresh.css" />
 </head>
 <body>
 
@@ -204,7 +205,7 @@
                 📥 iCal (.ics)
               </button>
             </div>
-            <button class="btn btn-ghost btn-full" onclick="showToast('Scholarship bookmarked! 🔖','success')">
+            <button class="btn btn-ghost btn-full" id="detailBookmarkBtn" onclick="toggleDetailBookmark()">
               🔖 Bookmark
             </button>
 
@@ -239,7 +240,9 @@
 let currentSchId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  const schId = localStorage.getItem('selectedScholarship') || 'sch001';
+  const urlId = new URLSearchParams(window.location.search).get('id');
+  const schId = urlId || localStorage.getItem('selectedScholarship') || 'sch001';
+  localStorage.setItem('selectedScholarship', schId);
   currentSchId = schId;
   const sch = AppState.scholarships.find(s => s.id === schId) || AppState.scholarships[0];
 
@@ -316,7 +319,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initScrollAnimations();
   document.title = `${sch.title} — ScholarBridge`;
+  syncDetailBookmarkBtn();
 });
+
+function syncDetailBookmarkBtn() {
+  const btn = document.getElementById('detailBookmarkBtn');
+  if (!btn || !currentSchId) return;
+  const saved = isFavoriteScholarship(currentSchId);
+  btn.innerHTML = saved ? '❤️ Saved to Favorites' : '🔖 Bookmark';
+}
+
+window.toggleDetailBookmark = () => {
+  if (!currentSchId) return;
+  toggleFavoriteScholarship(currentSchId);
+  syncDetailBookmarkBtn();
+};
 
 window.shareScholarship = (type) => {
   if (type === 'copy') {

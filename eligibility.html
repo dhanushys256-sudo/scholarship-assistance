@@ -1,436 +1,1068 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eligibility Checker — ScholarBridge</title>
-  <meta name="description" content="Answer a few questions and find out which scholarships you're eligible for — personalized just for you." />
-  <link rel="stylesheet" href="css/style.css" />
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Eligibility — ScholarBridge</title>
+  <meta name="description" content="Answer 8 simple questions and get a personalized list of scholarships you qualify for across India.">
+
+  <!-- Tailwind + Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy-sky': '#060818',
+        'violet': '#7C5CFF',
+        'cyan': '#22D3EE',
+        'warm-gold': '#FFC857',
+        'surface': '#060818',
+        'on-surface': '#F0EFFF',
+        'surface-container-low': '#0D1026',
+        'surface-container': '#181A2B',
+        'surface-container-high': '#2D2F41',
+        'on-surface-variant': '#C4C5DC',
+        'primary': '#7C5CFF',
+        'on-primary': '#060818',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'secondary-container': '#004E5A',
+        'on-secondary-container': '#D4F7FF',
+        'tertiary': '#FFC857',
+        'on-tertiary': '#261900',
+        'tertiary-container': '#5D4200',
+        'on-tertiary-container': '#FFEFD6',
+        'outline': '#74768A',
+        'outline-variant': '#2D2F41',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FFC857',
+        'on-warning': '#261900',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'comet-sweep': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'comet-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'comet-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts: Schibsted Grotesk, Commissioner, Spline Sans Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
-    body { background: var(--surface-2); }
-
-    .quiz-page { padding: calc(var(--nav-height) + 40px) 0 80px; }
-
-    .quiz-container {
-      max-width: 700px;
-      margin: 0 auto;
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
+    [hidden] { display: none !important; }
 
-    /* Progress */
-    .quiz-progress {
-      margin-bottom: 36px;
-    }
-    .quiz-progress-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px;
-    }
-    .quiz-progress-header span { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
-    .quiz-progress-header .step-counter { color: var(--primary); font-weight: 800; }
-
-    /* Question Card */
-    .question-card {
-      background: white;
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-light);
-      animation: questionIn 0.4s ease;
-    }
-
-    @keyframes questionIn {
-      from { opacity: 0; transform: translateX(20px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-
-    .question-emoji { font-size: 2.8rem; margin-bottom: 16px; }
-    .question-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
-    .question-sub   { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 28px; }
-
-    /* Options */
-    .options-grid { display: grid; gap: 12px; }
-    .options-grid.two-col { grid-template-columns: 1fr 1fr; }
-
-    .option-btn {
-      display: flex; align-items: center; gap: 14px;
-      padding: 16px 20px;
-      border: 2px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      background: white;
-      cursor: pointer;
-      transition: var(--transition-fast);
-      text-align: left;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-primary);
+    /* Celestial Canvas & Cursor Glow */
+    #celestialCanvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
-    .option-btn:hover { border-color: var(--primary); background: rgba(255,107,0,0.04); }
-    .option-btn.selected { border-color: var(--primary); background: rgba(255,107,0,0.08); color: var(--primary); }
-    .option-btn .opt-icon { font-size: 1.3rem; flex-shrink: 0; }
-    .option-btn .opt-check { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-light); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: var(--transition-fast); }
-    .option-btn.selected .opt-check { background: var(--primary); border-color: var(--primary); color: white; font-size: 0.65rem; }
-
-    /* Nav Buttons */
-    .quiz-nav {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 28px;
+    #cursorGlow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.16) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    /* Results */
-    .results-section { animation: questionIn 0.5s ease; }
-    .results-header {
-      background: var(--gradient-dark);
-      border-radius: var(--radius-lg);
-      padding: 36px 40px;
-      color: white;
-      margin-bottom: 28px;
-      text-align: center;
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(24, 26, 43, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 239, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(6, 8, 24, 0.55);
     }
-    .results-header h2 { color: white; margin-bottom: 8px; }
-    .results-header p  { color: rgba(255,255,255,0.7); }
-    .results-score { font-size: 4rem; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 12px 0; }
 
-    .result-card {
-      background: white;
-      border-radius: var(--radius-md);
-      padding: 24px;
-      border: 1px solid var(--border-light);
-      margin-bottom: 14px;
-      display: flex; align-items: center; gap: 16px;
-      transition: var(--transition);
+    /* Quiz Option Card */
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(13, 16, 38, 0.72);
+      border: 1px solid rgba(240, 239, 255, 0.14);
+      color: #F0EFFF;
+      transition: transform 0.18s ease-out, border-color 0.18s ease-out, background-color 0.18s ease-out, box-shadow 0.25s ease-out;
     }
-    .result-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--primary); }
-    .result-card .match-score { padding: 6px 14px; background: rgba(34,197,94,0.12); color: #15803D; border-radius: 50px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+    .option-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(24, 26, 43, 0.9);
+      box-shadow: 0 10px 26px rgba(34, 211, 238, 0.16);
+    }
+    .option-btn.selected {
+      border-color: rgba(255, 200, 87, 0.85);
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.24), rgba(34, 211, 238, 0.12));
+      box-shadow: 0 0 24px rgba(255, 200, 87, 0.28), inset 0 0 12px rgba(124, 92, 255, 0.2);
+    }
+    .option-btn .opt-check {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(240, 239, 255, 0.2);
+      color: #060818;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-check {
+      background: #FFC857;
+      border-color: #FFC857;
+      box-shadow: 0 0 12px rgba(255, 200, 87, 0.75);
+    }
 
-    @media (max-width: 600px) {
-      .question-card { padding: 28px 24px; }
-      .options-grid.two-col { grid-template-columns: 1fr; }
+    /* Comet Trail Progress Bar */
+    .comet-track {
+      position: relative;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(240, 239, 255, 0.08);
+      overflow: visible;
+    }
+    .comet-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #7C5CFF 0%, #22D3EE 62%, #FFC857 100%);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .comet-fill::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #FFF3D1;
+      box-shadow: 0 0 18px 6px rgba(255, 200, 87, 0.9), 0 0 32px rgba(34, 211, 238, 0.65);
+    }
+
+    /* Announcement Light Sweep */
+    .announcement-pill {
+      position: relative;
+      overflow: hidden;
+    }
+    .announcement-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+      animation: lightSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes lightSweep {
+      0%, 60% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    /* Luminous Rotating Orbital Celestial Emblems */
+    .celestial-emblem {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: radial-gradient(circle at 28% 25%, rgba(124, 92, 255, 0.38), rgba(13, 16, 38, 0.96) 72%);
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
+    }
+    .celestial-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7C5CFF, #22D3EE, #FFC857, #7C5CFF);
+      animation: orbitSpin 5s linear infinite;
+      z-index: -2;
+    }
+    .celestial-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 30% 25%, rgba(124, 92, 255, 0.32), rgba(6, 8, 24, 0.94) 75%);
+      z-index: -1;
+    }
+    .celestial-emblem.emblem-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-cyan::after {
+      background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .celestial-emblem.emblem-gold {
+      box-shadow: 0 0 22px rgba(255, 200, 87, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-gold::after {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 200, 87, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    a:hover > .celestial-emblem {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55), 0 0 14px rgba(255, 200, 87, 0.35);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Star Burst Particles on Results */
+    .star-burst-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: starBurstFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes starBurstFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.1); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #cursorGlow { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<div class="page-loader" id="pageLoader">
-  <div class="loader-logo text-gradient">🎓 ScholarBridge</div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-</div>
-<div class="toast-container"></div>
+  <!-- 3-Layer Starfield & Golden Comets Canvas -->
+  <canvas id="celestialCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
 
-<!-- Navbar -->
-<nav class="navbar scrolled" id="navbar">
-  <div class="navbar-inner">
-    <a href="index.html" class="navbar-logo"><div class="logo-icon">🎓</div>Scholar<span>Bridge</span></a>
-    <ul class="navbar-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="scholarships.html">Scholarships</a></li>
-      <li><a href="eligibility.html" class="active">Eligibility</a></li>
-      <li><a href="faq.html">FAQ</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <div class="navbar-actions">
-      <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginBtn">Login</a>
-      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
-      <a href="dashboard.html" class="btn btn-outline btn-sm" id="navDashBtn" style="display:none;">Dashboard</a>
-      <button class="btn btn-ghost btn-sm" id="navLogoutBtn" style="display:none;" onclick="logout()">Logout</button>
-    </div>
-    <button class="nav-mobile-btn" id="navMobileBtn">☰</button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">🏠 Home</a>
-  <a href="scholarships.html">🏅 Scholarships</a>
-  <a href="eligibility.html">✅ Eligibility</a>
-  <a href="login.html" class="btn btn-outline btn-sm">Login</a>
-</div>
+  <!-- Toast Container (preserved for existing JS) -->
+  <div class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm"></div>
 
-<div class="quiz-page">
-  <div class="container">
-    <div class="quiz-container">
+  <!-- ─── NAVBAR (Shared App Shell) ─── -->
+  <header class="sticky top-0 z-40 border-b border-on-surface/10 bg-surface/80 backdrop-blur-xl">
+    <nav class="navbar max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md" id="navbar">
+      <a href="index.html" class="navbar-logo inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface shrink-0">
+        <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+          <span class="material-symbols-outlined">school</span>
+        </span>
+        <span>Scholar<span class="text-primary">Bridge</span></span>
+      </a>
 
-      <!-- Header -->
-      <div class="text-center" style="margin-bottom:36px;">
-        <div class="tag" style="display:inline-block;background:var(--surface-3);color:var(--primary);font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:14px;border:1px solid var(--border);">✅ Eligibility Checker</div>
-        <h1 style="font-size:2rem;margin-bottom:10px;">Find Your Matching Scholarships</h1>
-        <p style="color:var(--text-muted);">Answer 8 simple questions and get a personalized list of scholarships you qualify for.</p>
-      </div>
+      <ul class="navbar-links hidden lg:flex items-center gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+        <li><a href="index.html" class="hover:text-on-surface transition-colors duration-state-change">Home</a></li>
+        <li><a href="scholarships.html" class="hover:text-on-surface transition-colors duration-state-change">Scholarships</a></li>
+        <li><a href="eligibility.html" class="text-on-surface border-b-2 border-secondary pb-1">Check Eligibility</a></li>
+        <li><a href="faq.html" class="hover:text-on-surface transition-colors duration-state-change">FAQ</a></li>
+        <li><a href="contact.html" class="hover:text-on-surface transition-colors duration-state-change">Contact</a></li>
+      </ul>
 
-      <!-- Quiz Body -->
-      <div id="quizBody">
-
-        <!-- Progress -->
-        <div class="quiz-progress" id="quizProgress">
-          <div class="quiz-progress-header">
-            <span>Question <span class="step-counter" id="stepCounter">1</span> of 8</span>
-            <span id="progressPercent">12% complete</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill" style="width:12.5%;"></div>
+      <div class="navbar-actions hidden md:flex items-center gap-gutter-sm">
+        <div class="lang-switcher relative" id="langSwitcher">
+          <button type="button" class="lang-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container/70 border border-on-surface/15 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" id="langDropdownBtn" aria-label="Select Language" aria-expanded="false">
+            <span class="material-symbols-outlined text-body-md text-secondary">language</span>
+            <span class="lang-text">English</span>
+            <span class="material-symbols-outlined text-body-md">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden absolute right-0 mt-2 w-52 rounded-md glass-card p-gutter-sm z-50" id="langDropdownMenu" role="menu">
+            <div class="font-label text-label-sm text-on-surface-variant px-gutter-sm py-gutter-xs">Select Language</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm bg-primary/20 text-on-surface font-body text-body-sm" data-lang="en">English</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="hi">हिन्दी (Hindi)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="ta">தமிழ் (Tamil)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="te">తెలుగు (Telugu)</button>
+            </div>
           </div>
         </div>
 
-        <!-- Question Card -->
-        <div class="question-card" id="questionCard"></div>
+        <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-surface-container/70 border border-on-surface/15 text-tertiary flex items-center justify-center hover:border-tertiary/50 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span class="material-symbols-outlined text-title-md">dark_mode</span>
+        </button>
 
-        <!-- Navigation -->
-        <div class="quiz-nav">
-          <button class="btn btn-ghost" id="prevBtn" onclick="prevQuestion()" style="display:none;">← Previous</button>
-          <div></div>
-          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
-        </div>
+        <a href="login.html" id="navLoginBtn" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60 transition-colors">Login</a>
+        <a href="register.html" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-[0_0_20px_rgba(124,92,255,0.45)] hover:shadow-[0_0_28px_rgba(124,92,255,0.7)] transition-shadow">Get Started</a>
+        <a href="dashboard.html" id="navDashBtn" class="hidden px-gutter-md py-gutter-xs rounded-full border border-secondary/50 text-secondary font-label text-label-sm">My Dashboard</a>
+        <button id="navLogoutBtn" type="button" class="hidden px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface-variant font-label text-label-sm" onclick="if(typeof logout===&#39;function&#39;)logout()">Logout</button>
       </div>
 
-      <!-- Results (hidden initially) -->
-      <div id="resultsSection" class="results-section" style="display:none;"></div>
+      <button class="nav-mobile-btn md:hidden w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface" id="navMobileBtn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden border-t border-on-surface/10 bg-surface-container-low/95 backdrop-blur-xl px-gutter-lg py-gutter-md flex-col gap-gutter-sm" id="mobileMenu">
+      <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Home</a>
+      <a href="scholarships.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Scholarships</a>
+      <a href="eligibility.html" class="py-gutter-xs font-label text-label-lg text-on-surface">Check Eligibility</a>
+      <a href="faq.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">FAQ</a>
+      <a href="contact.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Contact</a>
+      <a href="dashboard.html" class="py-gutter-xs font-label text-label-lg text-secondary">Dashboard</a>
+      <div class="flex gap-gutter-sm pt-gutter-sm">
+        <a href="login.html" class="flex-1 text-center py-gutter-sm rounded-full border border-on-surface/20 font-label text-label-lg text-on-surface">Login</a>
+        <a href="register.html" class="flex-1 text-center py-gutter-sm rounded-full bg-primary font-label text-label-lg text-on-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Glowing Comet Scroll-Progress Beam -->
+  <div id="scrollCometBar" class="fixed top-16 left-0 right-0 z-40 h-1 pointer-events-none bg-on-surface/5" aria-hidden="true">
+    <div id="scrollCometFill" class="relative h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.75)]">
+      <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_14px_4px_rgba(255,200,87,0.9)]"></span>
     </div>
   </div>
-</div>
 
-<script src="js/firebase-config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/language.js"></script>
-<script src="js/chatbot.js"></script>
-<script>
-const questions = [
-  {
-    id: 'level',
-    emoji: '📚',
-    title: 'What is your current education level?',
-    sub: 'Select the level at which you are currently studying.',
-    options: [
-      { icon: '🏫', label: 'School (Class 8–12)', value: 'school' },
-      { icon: '🎓', label: 'Undergraduate (UG)', value: 'undergraduate' },
-      { icon: '📖', label: 'Postgraduate (PG)', value: 'postgraduate' },
-      { icon: '🔬', label: 'PhD / Research', value: 'phd' }
-    ]
-  },
-  {
-    id: 'gender',
-    emoji: '👤',
-    title: 'What is your gender?',
-    sub: 'Some scholarships are specifically for women students.',
-    options: [
-      { icon: '👦', label: 'Male', value: 'male' },
-      { icon: '👧', label: 'Female', value: 'female' },
-      { icon: '🌈', label: 'Other / Prefer not to say', value: 'other' }
-    ],
-    cols: 3
-  },
-  {
-    id: 'category',
-    emoji: '📋',
-    title: 'What is your caste / reservation category?',
-    sub: 'Many scholarships are reserved for specific categories.',
-    options: [
-      { icon: '⚪', label: 'General / EWS', value: 'general' },
-      { icon: '🟡', label: 'OBC', value: 'obc' },
-      { icon: '🔵', label: 'SC (Scheduled Caste)', value: 'sc' },
-      { icon: '🟢', label: 'ST (Scheduled Tribe)', value: 'st' }
-    ],
-    cols: 2
-  },
-  {
-    id: 'income',
-    emoji: '💰',
-    title: 'What is your family\'s annual income?',
-    sub: 'Most need-based scholarships have income limits.',
-    options: [
-      { icon: '💵', label: 'Below ₹1 LPA', value: 'below_1' },
-      { icon: '💵', label: '₹1 – 2.5 LPA', value: '1_25' },
-      { icon: '💵', label: '₹2.5 – 6 LPA', value: '25_6' },
-      { icon: '💵', label: 'Above ₹6 LPA', value: 'above_6' }
-    ],
-    cols: 2
-  },
-  {
-    id: 'percentage',
-    emoji: '📊',
-    title: 'What was your last exam percentage / CGPA?',
-    sub: 'Merit-based scholarships require a minimum percentage.',
-    options: [
-      { icon: '⭐', label: 'Above 90%', value: 'above_90' },
-      { icon: '🌟', label: '80% – 90%', value: '80_90' },
-      { icon: '✨', label: '70% – 80%', value: '70_80' },
-      { icon: '📈', label: 'Below 70%', value: 'below_70' }
-    ],
-    cols: 2
-  },
-  {
-    id: 'stream',
-    emoji: '🎯',
-    title: 'Which stream / field are you studying?',
-    sub: 'Some scholarships target specific academic disciplines.',
-    options: [
-      { icon: '🔬', label: 'Science / Technology', value: 'science' },
-      { icon: '🏗️', label: 'Engineering / Tech (B.Tech)', value: 'engineering' },
-      { icon: '⚕️', label: 'Medical / Health Sciences', value: 'medical' },
-      { icon: '📈', label: 'Commerce / Management', value: 'commerce' },
-      { icon: '📜', label: 'Arts / Humanities', value: 'arts' },
-      { icon: '⚖️', label: 'Law', value: 'law' }
-    ]
-  },
-  {
-    id: 'state',
-    emoji: '🗺️',
-    title: 'Which region are you from?',
-    sub: 'Regional scholarships are available for specific states.',
-    options: [
-      { icon: '🌄', label: 'North-East India', value: 'northeast' },
-      { icon: '🏔️', label: 'J&K / Ladakh / Himachal', value: 'north' },
-      { icon: '🌾', label: 'Central India (MP, CG, UP)', value: 'central' },
-      { icon: '🌊', label: 'South India', value: 'south' },
-      { icon: '🏙️', label: 'West India', value: 'west' },
-      { icon: '🌿', label: 'East India', value: 'east' }
-    ]
-  },
-  {
-    id: 'disability',
-    emoji: '♿',
-    title: 'Do you have any disability?',
-    sub: 'Special scholarships exist for differently-abled students.',
-    options: [
-      { icon: '✅', label: 'Yes, I have a disability certificate', value: 'yes' },
-      { icon: '❌', label: 'No', value: 'no' }
-    ],
-    cols: 2
-  }
-];
+  <main class="relative z-10 flex flex-col gap-gutter-xl pb-16">
 
-let currentQ = 0;
-let answers  = {};
-
-function renderQuestion(index) {
-  const q = questions[index];
-  const card = document.getElementById('questionCard');
-
-  const colsClass = q.cols === 2 ? 'two-col' : q.cols === 3 ? 'two-col' : '';
-  const gridStyle = q.cols === 3 ? 'grid-template-columns:repeat(3,1fr)' : '';
-
-  card.innerHTML = `
-    <div class="question-emoji">${q.emoji}</div>
-    <div class="question-title">${q.title}</div>
-    <div class="question-sub">${q.sub}</div>
-    <div class="options-grid ${colsClass}" style="${gridStyle}">
-      ${q.options.map(opt => `
-        <button class="option-btn ${answers[q.id] === opt.value ? 'selected' : ''}"
-                onclick="selectOption('${q.id}', '${opt.value}', this)">
-          <span class="opt-icon">${opt.icon}</span>
-          <span>${opt.label}</span>
-          <span class="opt-check">${answers[q.id] === opt.value ? '✓' : ''}</span>
-        </button>`).join('')}
-    </div>`;
-
-  // Progress
-  const step = index + 1;
-  const pct  = Math.round((step / questions.length) * 100);
-  document.getElementById('stepCounter').textContent = step;
-  document.getElementById('progressPercent').textContent = `${pct}% complete`;
-  document.getElementById('progressFill').style.width = `${pct}%`;
-
-  // Buttons
-  document.getElementById('prevBtn').style.display = index > 0 ? 'inline-flex' : 'none';
-  document.getElementById('nextBtn').textContent = index === questions.length - 1 ? 'Get Results 🎯' : 'Next →';
-}
-
-function selectOption(qId, val, btn) {
-  answers[qId] = val;
-  btn.closest('.options-grid').querySelectorAll('.option-btn').forEach(b => {
-    b.classList.remove('selected');
-    b.querySelector('.opt-check').textContent = '';
-  });
-  btn.classList.add('selected');
-  btn.querySelector('.opt-check').textContent = '✓';
-
-  // Auto-advance after short delay
-  if (currentQ < questions.length - 1) {
-    setTimeout(() => nextQuestion(), 500);
-  }
-}
-
-function nextQuestion() {
-  if (!answers[questions[currentQ].id]) {
-    showToast('Please select an option to continue', 'warning');
-    return;
-  }
-  if (currentQ < questions.length - 1) {
-    currentQ++;
-    renderQuestion(currentQ);
-  } else {
-    showResults();
-  }
-}
-
-function prevQuestion() {
-  if (currentQ > 0) {
-    currentQ--;
-    renderQuestion(currentQ);
-  }
-}
-
-function showResults() {
-  document.getElementById('quizBody').style.display = 'none';
-  const results = document.getElementById('resultsSection');
-  results.style.display = 'block';
-
-  // Match scholarships based on answers
-  let matched = AppState.scholarships.filter(s => {
-    const levelMatch = !answers.level || s.level.includes(answers.level);
-    const genderMatch = answers.gender !== 'female' || s.category === 'Girls' || s.category !== 'Girls';
-    return levelMatch && genderMatch;
-  });
-
-  const matchScores = {
-    above_90: 100, '80_90': 90, '70_80': 75, below_70: 60
-  };
-  const matchPct = matchScores[answers.percentage] || 80;
-
-  results.innerHTML = `
-    <div class="results-header">
-      <div style="font-size:1.5rem;margin-bottom:6px;">🎉 Results Ready!</div>
-      <div class="results-score">${matched.length}</div>
-      <h2>Scholarships Match Your Profile</h2>
-      <p>Based on your answers, here are the scholarships you're most likely to qualify for.</p>
-    </div>
-
-    <div style="margin-bottom:24px;">
-      <h3 style="margin-bottom:16px;">✅ Your Matching Scholarships</h3>
-      ${matched.map((s, i) => `
-      <div class="result-card fade-in" style="transition-delay:${i * 0.08}s;">
-        <div style="font-size:1.8rem;width:50px;height:50px;border-radius:14px;background:${s.orgColor}22;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${s.orgEmoji}</div>
-        <div style="flex:1;">
-          <div style="font-weight:700;margin-bottom:4px;">${s.title}</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">${s.organization}</div>
-          <div style="font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">${s.amountDisplay}</div>
+    <!-- ─── PAGE HERO ─── -->
+    <section class="page-hero pt-12 pb-2 px-gutter-lg">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+        <div class="announcement-pill inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full glass-card border border-secondary/40 text-secondary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+          <span class="font-label text-label-sm uppercase tracking-wider">Eligibility Checker</span>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;">
-          <span class="match-score">~${Math.min(matchPct + Math.floor(Math.random() * 15), 98)}% match</span>
-          <button class="btn btn-primary btn-sm" onclick="applyScholarship('${s.id}')">Apply →</button>
-        </div>
-      </div>`).join('')}
-    </div>
-
-    <div style="text-align:center;padding:28px;background:white;border-radius:var(--radius-md);border:1px solid var(--border-light);">
-      <p style="margin-bottom:16px;">Want to explore even more options?</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="scholarships.html" class="btn btn-primary">Browse All Scholarships</a>
-        <button class="btn btn-outline" onclick="restartQuiz()">Retake Quiz</button>
+        <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+          Find Your Matching Scholarships
+        </h1>
+        <p class="text-body-lg text-on-surface-variant max-w-2xl text-balance">
+          Answer 8 simple questions and get a personalized list of scholarships you qualify for.
+        </p>
       </div>
-    </div>`;
+    </section>
 
-  initScrollAnimations();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    <!-- ─── QUIZ CONTAINER ─── -->
+    <section class="px-gutter-lg" id="quizSection">
+      <div class="max-w-3xl mx-auto">
 
-function restartQuiz() {
-  currentQ = 0;
-  answers = {};
-  document.getElementById('resultsSection').style.display = 'none';
-  document.getElementById('quizBody').style.display = 'block';
-  renderQuestion(0);
-}
+        <!-- Quiz Body -->
+        <div id="quizBody" class="glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
 
-// Init
-renderQuestion(0);
-</script>
-</body>
-</html>
+          <!-- Comet-Trail Progress Bar -->
+          <div id="quizProgress" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-label text-label-sm">
+              <span class="text-on-surface-variant">
+                Question <span id="stepCounter" class="font-mono text-tertiary">1</span> of 8
+              </span>
+              <span id="progressPercent" class="font-mono text-secondary">13% complete</span>
+            </div>
+            <div class="comet-track">
+              <div id="progressFill" class="comet-fill" style="width: 13%;"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Question Card -->
+          <div id="questionCard" class="flex flex-col gap-gutter-md min-h-[280px]">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Quiz Navigation -->
+          <div class="flex items-center justify-between pt-gutter-md border-t border-on-surface/10">
+            <button id="prevBtn" type="button" onclick="prevQuestion()" class="hidden items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-on-surface/20 text-on-surface font-label text-label-lg hover:border-secondary/60 transition-colors">
+              <span class="material-symbols-outlined text-title-md">arrow_back</span>
+              <span>Previous</span>
+            </button>
+            <button id="nextBtn" type="button" onclick="nextQuestion()" class="ml-auto inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(124,92,255,0.5)] hover:shadow-[0_0_32px_rgba(124,92,255,0.75)] transition-shadow">
+              <span>Next</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Section (Revealed on Completion with Star Burst) -->
+        <div id="resultsSection" class="hidden relative flex-col gap-gutter-lg">
+          <div id="starBurstAnchor" class="glass-card rounded-xl p-gutter-xl text-center relative overflow-hidden border border-tertiary/40">
+            <div class="inline-flex items-center justify-center mb-gutter-md">
+              <span class="celestial-emblem emblem-gold w-14 h-14 text-tertiary">
+                <span class="material-symbols-outlined text-headline-md">auto_awesome</span>
+              </span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
+              Your Personalized Matches
+            </h2>
+            <p id="resultsSummary" class="text-body-md text-on-surface-variant max-w-xl mx-auto mb-gutter-lg">
+              Based on your profile, here are the scholarships you qualify for right now.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <button type="button" onclick="resetQuiz()" class="px-gutter-lg py-gutter-sm rounded-full border border-on-surface/20 text-on-surface font-label text-label-lg hover:border-secondary/60 transition-colors">
+                Retake Quiz
+              </button>
+              <a href="scholarships.html" class="px-gutter-xl py-gutter-sm rounded-full bg-tertiary text-on-tertiary font-label text-label-lg shadow-[0_0_24px_rgba(255,200,87,0.45)] hover:shadow-[0_0_32px_rgba(255,200,87,0.7)] transition-shadow">
+                Browse All Scholarships
+              </a>
+            </div>
+          </div>
+
+          <div id="matchedCardsGrid" class="grid md:grid-cols-2 gap-gutter-lg">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER (Shared App Shell) ─── -->
+  <footer class="relative z-10 border-t border-on-surface/10 bg-surface-container-low/80 backdrop-blur-xl pt-12 pb-24 px-gutter-lg">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl mb-10">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface">
+          <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+            <span class="material-symbols-outlined">school</span>
+          </span>
+          <span>ScholarBridge</span>
+        </a>
+        <p class="text-body-sm text-on-surface-variant">
+          Empowering students from all backgrounds to access education funding and achieve their academic dreams.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Scholarships</h3>
+        <a href="scholarships.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Browse All</a>
+        <a href="scholarships.html?cat=merit" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Merit-Based</a>
+        <a href="scholarships.html?cat=women" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">For Girls</a>
+        <a href="scholarships.html?cat=reserved" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">SC/ST/OBC</a>
+        <a href="scholarships.html?cat=science" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Science</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Platform</h3>
+        <a href="eligibility.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Check Eligibility</a>
+        <a href="dashboard.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Applications</a>
+        <a href="profile.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Profile</a>
+        <a href="faq.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Get Help</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Community</h3>
+        <a href="index.html#how-it-works" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a>
+        <a href="index.html#testimonials" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Success Stories</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Support</a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-gutter-lg border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+      <p class="text-balance">© 2026 ScholarBridge. Empowering students across India.</p>
+      <p>Every student has a star to reach</p>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING CHATBOT (Preserved IDs) ─── -->
+  <button id="scholarChatLauncher" type="button" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_28px_rgba(124,92,255,0.6)] flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open ScholarBridge Assistant">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <div id="scholarChatbot" class="hidden fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-xl glass-card overflow-hidden">
+    <div class="px-gutter-md py-gutter-sm bg-surface-container-high/80 border-b border-on-surface/10 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+        <span class="font-title text-title-md text-on-surface">ScholarBridge Guide</span>
+      </div>
+      <button id="chatCloseBtn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chatMessages" class="p-gutter-md h-64 overflow-y-auto flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+      <div class="p-gutter-sm rounded-md bg-surface-container/70 border border-on-surface/10">
+        Ask me about eligibility, deadlines, or documents needed for any scholarship.
+      </div>
+    </div>
+    <div class="p-gutter-sm border-t border-on-surface/10 flex items-center gap-gutter-xs">
+      <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 bg-surface-container-low/80 border border-on-surface/15 rounded-full px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+      <button id="chatSendBtn" type="button" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Send message">
+        <span class="material-symbols-outlined text-title-md">send</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── QUIZ LOGIC + CELESTIAL COMETS + SCROLL EFFECTS ─── -->
+  <script>
+    const questions = [
+      {
+        id: 'level',
+        icon: 'school',
+        title: 'What is your current education level?',
+        sub: 'Select the level at which you are currently studying.',
+        options: [
+          { icon: 'domain', label: 'School (Class 8–12)', value: 'school' },
+          { icon: 'school', label: 'Undergraduate (UG)', value: 'undergraduate' },
+          { icon: 'menu_book', label: 'Postgraduate (PG)', value: 'postgraduate' },
+          { icon: 'science', label: 'PhD / Research', value: 'phd' }
+        ]
+      },
+      {
+        id: 'gender',
+        icon: 'person',
+        title: 'What is your gender?',
+        sub: 'Some scholarships are specifically for women students.',
+        options: [
+          { icon: 'boy', label: 'Male', value: 'male' },
+          { icon: 'girl', label: 'Female', value: 'female' },
+          { icon: 'diversity_3', label: 'Other / Prefer not to say', value: 'other' }
+        ],
+        cols: 3
+      },
+      {
+        id: 'category',
+        icon: 'assignment_ind',
+        title: 'What is your caste / reservation category?',
+        sub: 'Many scholarships are reserved for specific categories.',
+        options: [
+          { icon: 'badge', label: 'General / EWS', value: 'general' },
+          { icon: 'groups', label: 'OBC', value: 'obc' },
+          { icon: 'verified_user', label: 'SC (Scheduled Caste)', value: 'sc' },
+          { icon: 'forest', label: 'ST (Scheduled Tribe)', value: 'st' }
+        ],
+        cols: 2
+      },
+      {
+        id: 'income',
+        icon: 'payments',
+        title: "What is your family's annual income?",
+        sub: 'Most need-based scholarships have income limits.',
+        options: [
+          { icon: 'currency_rupee', label: 'Below ₹1 LPA', value: 'below_1' },
+          { icon: 'currency_rupee', label: '₹1 – 2.5 LPA', value: '1_25' },
+          { icon: 'currency_rupee', label: '₹2.5 – 6 LPA', value: '25_6' },
+          { icon: 'currency_rupee', label: 'Above ₹6 LPA', value: 'above_6' }
+        ],
+        cols: 2
+      },
+      {
+        id: 'percentage',
+        icon: 'analytics',
+        title: 'What was your last exam percentage / CGPA?',
+        sub: 'Merit-based scholarships require a minimum percentage.',
+        options: [
+          { icon: 'star', label: 'Above 90%', value: 'above_90' },
+          { icon: 'grade', label: '80% – 90%', value: '80_90' },
+          { icon: 'auto_awesome', label: '70% – 80%', value: '70_80' },
+          { icon: 'trending_up', label: 'Below 70%', value: 'below_70' }
+        ],
+        cols: 2
+      },
+      {
+        id: 'stream',
+        icon: 'track_changes',
+        title: 'Which stream / field are you studying?',
+        sub: 'Some scholarships target specific academic disciplines.',
+        options: [
+          { icon: 'science', label: 'Science / Technology', value: 'science' },
+          { icon: 'engineering', label: 'Engineering / Tech (B.Tech)', value: 'engineering' },
+          { icon: 'medical_services', label: 'Medical / Health Sciences', value: 'medical' },
+          { icon: 'monitoring', label: 'Commerce / Management', value: 'commerce' },
+          { icon: 'history_edu', label: 'Arts / Humanities', value: 'arts' },
+          { icon: 'gavel', label: 'Law', value: 'law' }
+        ]
+      },
+      {
+        id: 'state',
+        icon: 'map',
+        title: 'Which region are you from?',
+        sub: 'Regional scholarships are available for specific states.',
+        options: [
+          { icon: 'landscape', label: 'North-East India', value: 'northeast' },
+          { icon: 'terrain', label: 'J&K / Ladakh / Himachal', value: 'north' },
+          { icon: 'agriculture', label: 'Central India (MP, CG, UP)', value: 'central' },
+          { icon: 'waves', label: 'South India', value: 'south' },
+          { icon: 'location_city', label: 'West India', value: 'west' },
+          { icon: 'eco', label: 'East India', value: 'east' }
+        ]
+      },
+      {
+        id: 'disability',
+        icon: 'accessible',
+        title: 'Do you have any disability?',
+        sub: 'Special scholarships exist for differently-abled students.',
+        options: [
+          { icon: 'check_circle', label: 'Yes, I have a disability certificate', value: 'yes' },
+          { icon: 'cancel', label: 'No', value: 'no' }
+        ],
+        cols: 2
+      }
+    ];
+
+    const SCHOLARSHIPS_DATA = [
+      { id: 'sch001', title: 'National Merit Scholarship', org: 'Government of India', amount: '₹75,000/year', level: 'postgraduate', category: 'merit', deadline: 'Oct 31, 2026' },
+      { id: 'sch002', title: 'Pre-Matric Scholarship for SC/ST Students', org: 'Ministry of Social Justice', amount: '₹25,000/year', level: 'school', category: 'reserved', deadline: 'Sep 30, 2026' },
+      { id: 'sch003', title: 'Inspire Scholarship for Higher Education', org: 'Dept. of Science & Technology', amount: '₹60,000/year', level: 'undergraduate', category: 'science', deadline: 'Nov 15, 2026' },
+      { id: 'sch004', title: 'Pragati Scholarship for Girls', org: 'AICTE India', amount: '₹30,000/year', level: 'undergraduate', category: 'women', deadline: 'Oct 15, 2026' },
+      { id: 'sch005', title: 'Begum Hazrat Mahal National Scholarship for Girls', org: 'Maulana Azad Education Foundation', amount: '₹12,000/year', level: 'school', category: 'women', deadline: 'Oct 10, 2026' },
+      { id: 'sch006', title: 'Tata Trusts Medical & Healthcare Scholarship', org: 'Sir Ratan Tata Trusts', amount: '₹1,20,000/year', level: 'postgraduate', category: 'science', deadline: 'Oct 25, 2026' },
+      { id: 'sch007', title: 'Reliance Foundation Undergraduate Scholarship', org: 'Reliance Foundation', amount: '₹2,00,000 grant', level: 'undergraduate', category: 'merit', deadline: 'Nov 20, 2026' },
+      { id: 'sch008', title: 'Infosys Foundation STEM Stars Scholarship', org: 'Infosys Foundation', amount: '₹1,00,000/year', level: 'undergraduate', category: 'women', deadline: 'Nov 25, 2026' },
+      { id: 'sch009', title: 'Ishan Uday Scholarship for NE Students', org: 'University Grants Commission', amount: '₹54,000/year', level: 'undergraduate', category: 'regional', deadline: 'Nov 30, 2026' }
+    ];
+
+    let currentQ = 0;
+    let answers = {};
+
+    function showToastMsg(msg) {
+      if (typeof showToast === 'function') { showToast(msg, 'warning'); return; }
+      const container = document.querySelector('.toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'glass-card px-gutter-md py-gutter-sm rounded-md border border-tertiary/50 text-tertiary text-body-sm font-label';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function renderQuestion(index) {
+      const q = questions[index];
+      const card = document.getElementById('questionCard');
+      if (!card || !q) return;
+
+      const gridCols = q.cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+      card.innerHTML = `
+        <div class="flex items-start gap-gutter-md">
+          <span class="celestial-emblem emblem-cyan w-12 h-12 text-secondary shrink-0">
+            <span class="material-symbols-outlined">${q.icon}</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">${q.title}</h2>
+            <p class="text-body-md text-on-surface-variant mt-1">${q.sub}</p>
+          </div>
+        </div>
+        <div class="grid ${gridCols} gap-gutter-md mt-gutter-sm">
+          ${q.options.map(opt => `
+            <button type="button" class="option-btn ${answers[q.id] === opt.value ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}', this)">
+              <span class="material-symbols-outlined text-title-lg text-secondary">${opt.icon}</span>
+              <span class="font-body text-body-md">${opt.label}</span>
+              <span class="opt-check">${answers[q.id] === opt.value ? '✓' : ''}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const step = index + 1;
+      const pct = Math.round((step / questions.length) * 100);
+      document.getElementById('stepCounter').textContent = step;
+      document.getElementById('progressPercent').textContent = `${pct}% complete`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      if (prevBtn) {
+        prevBtn.classList.toggle('hidden', index === 0);
+        prevBtn.classList.toggle('inline-flex', index > 0);
+      }
+      if (nextBtn) {
+        nextBtn.querySelector('span').textContent = index === questions.length - 1 ? 'Get Results' : 'Next';
+      }
+    }
+
+    function selectOption(qId, val, btn) {
+      answers[qId] = val;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.option-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.querySelector('.opt-check').textContent = '';
+      });
+      btn.classList.add('selected');
+      btn.querySelector('.opt-check').textContent = '✓';
+
+      if (currentQ < questions.length - 1) {
+        setTimeout(() => nextQuestion(), 420);
+      }
+    }
+
+    function nextQuestion() {
+      if (!answers[questions[currentQ].id]) {
+        showToastMsg('Please select an option to continue');
+        return;
+      }
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        renderQuestion(currentQ);
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion(currentQ);
+      }
+    }
+
+    function triggerStarBurst() {
+      const anchor = document.getElementById('starBurstAnchor');
+      if (!anchor || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#FFC857', '#22D3EE', '#7C5CFF', '#FFF3D1'];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('span');
+        p.className = 'star-burst-particle';
+        const angle = (Math.PI * 2 * i) / 22;
+        const dist = 60 + Math.random() * 110;
+        p.style.left = '50%';
+        p.style.top = '32%';
+        p.style.background = colors[i % colors.length];
+        p.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        anchor.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quizBody').classList.add('hidden');
+      const resultsEl = document.getElementById('resultsSection');
+      resultsEl.classList.remove('hidden');
+      resultsEl.classList.add('flex');
+
+      const matched = SCHOLARSHIPS_DATA.filter(s => {
+        if (answers.level && s.level !== answers.level && answers.level !== 'phd') return false;
+        if (s.category === 'women' && answers.gender !== 'female') return false;
+        if (s.category === 'regional' && answers.state !== 'northeast') return false;
+        return true;
+      });
+      const list = matched.length > 0 ? matched : SCHOLARSHIPS_DATA.slice(0, 4);
+
+      document.getElementById('resultsSummary').textContent = `We found ${list.length} scholarship${list.length > 1 ? 's' : ''} aligned with your education level and profile.`;
+      document.getElementById('matchedCardsGrid').innerHTML = list.map(s => `
+        <article class="glass-card rounded-lg p-gutter-lg flex flex-col gap-gutter-sm border border-on-surface/15 hover:border-secondary/50 transition-colors">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-lg text-on-surface">${s.title}</h3>
+              <p class="text-body-sm text-on-surface-variant">${s.org}</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary/15 text-secondary font-label text-label-sm shrink-0">${s.category}</span>
+          </div>
+          <div class="font-mono text-title-lg text-tertiary">${s.amount}</div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-on-surface/10 text-body-sm text-on-surface-variant">
+            <span>Deadline: ${s.deadline}</span>
+            <a href="scholarships.html" class="font-label text-label-sm text-secondary hover:underline">View &amp; Apply →</a>
+          </div>
+        </article>
+      `).join('');
+
+      triggerStarBurst();
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      answers = {};
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('flex');
+      document.getElementById('quizBody').classList.remove('hidden');
+      renderQuestion(0);
+    }
+
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderQuestion(0);
+
+        // Mobile nav toggle
+        document.getElementById('navMobileBtn')?.addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
+
+        // Language dropdown toggle
+        const langBtn = document.getElementById('langDropdownBtn');
+        const langMenu = document.getElementById('langDropdownMenu');
+        langBtn?.addEventListener('click', () => {
+          const open = !langMenu.classList.contains('hidden');
+          langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!open));
+        });
+
+        // Chatbot toggle
+        const chatLauncher = document.getElementById('scholarChatLauncher');
+        const chatWindow = document.getElementById('scholarChatbot');
+        const chatClose = document.getElementById('chatCloseBtn');
+        chatLauncher?.addEventListener('click', () => chatWindow?.classList.toggle('hidden'));
+        chatClose?.addEventListener('click', () => chatWindow?.classList.add('hidden'));
+
+        // Cursor glow
+        const glow = document.getElementById('cursorGlow');
+        if (glow && !reducedMotion && !isMobile) {
+          window.addEventListener('pointermove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }, { passive: true });
+        }
+
+        // Scroll Comet Progress Bar
+        const scrollCometFill = document.getElementById('scrollCometFill');
+        function updateScrollProgress() {
+          if (!scrollCometFill) return;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          scrollCometFill.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        if (!reducedMotion && window.gsap) {
+          gsap.from('#quizBody', { y: 18, scale: 0.985, duration: 0.55, ease: 'power3.out' });
+        }
+      });
+
+      // Canvas 3-Layer Starfield Parallax + Scroll-Warp Streaks + Frequent Golden Comets
+      const canvas = document.getElementById('celestialCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [], comets = [], sparks = [], animId = null;
+        let starAlpha = reducedMotion ? 1 : 0;
+        let currentScrollY = window.scrollY || 0;
+        let lastScrollY = currentScrollY;
+        let scrollVelocity = 0;
+
+        window.addEventListener('scroll', () => {
+          currentScrollY = window.scrollY || 0;
+          const delta = currentScrollY - lastScrollY;
+          scrollVelocity = Math.max(-28, Math.min(28, scrollVelocity + delta * 0.35));
+          lastScrollY = currentScrollY;
+        }, { passive: true });
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = isMobile ? 75 : 170;
+          stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (i % 3 === 0) ? 1.7 : (i % 2 === 0 ? 1.1 : 0.7),
+            layer: (i % 3) + 1,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function spawnComet(fromTop) {
+          const startX = fromTop ? Math.random() * w * 0.85 : Math.random() * w * 0.55;
+          const startY = fromTop ? -25 : Math.random() * h * 0.25 - 20;
+          comets.push({
+            x: startX,
+            y: startY,
+            vx: Math.random() * 3.0 + 3.6,
+            vy: Math.random() * 2.4 + 3.0,
+            tail: Math.random() * 14 + 22,
+            life: 1
+          });
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          if (starAlpha < 1) starAlpha = Math.min(1, starAlpha + 0.025);
+          scrollVelocity *= 0.88;
+
+          const now = Date.now() * 0.0015;
+          for (const s of stars) {
+            const twinkle = 0.55 + 0.45 * Math.sin(now + s.phase);
+            const parallaxY = ((s.y - currentScrollY * s.layer * 0.12) % h + h) % h;
+            const color = s.layer === 3
+              ? `rgba(255, 200, 87, ${0.75 * twinkle * starAlpha})`
+              : `rgba(240, 239, 255, ${0.65 * twinkle * starAlpha})`;
+
+            if (!reducedMotion && Math.abs(scrollVelocity) > 1.2) {
+              const streak = scrollVelocity * s.layer * 0.9;
+              ctx.strokeStyle = color;
+              ctx.lineWidth = s.r * 1.1;
+              ctx.beginPath();
+              ctx.moveTo(s.x, parallaxY);
+              ctx.lineTo(s.x, parallaxY + streak);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, parallaxY, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reducedMotion) {
+            for (let i = comets.length - 1; i >= 0; i--) {
+              const c = comets[i];
+              c.x += c.vx;
+              c.y += c.vy;
+              c.life -= 0.0055;
+
+              if (Math.random() < 0.45 && sparks.length < (isMobile ? 40 : 90)) {
+                sparks.push({
+                  x: c.x,
+                  y: c.y,
+                  vx: (Math.random() - 0.5) * 1.4 - c.vx * 0.15,
+                  vy: (Math.random() - 0.5) * 1.4 - c.vy * 0.15,
+                  life: 0.9,
+                  r: Math.random() * 1.4 + 0.7
+                });
+              }
+
+              const tx = c.x - c.vx * c.tail;
+              const ty = c.y - c.vy * c.tail;
+              const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+              grad.addColorStop(0, `rgba(255, 243, 209, ${c.life})`);
+              grad.addColorStop(0.25, `rgba(255, 200, 87, ${c.life * 0.85})`);
+              grad.addColorStop(0.6, `rgba(34, 211, 238, ${c.life * 0.45})`);
+              grad.addColorStop(1, 'rgba(124, 92, 255, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.moveTo(c.x, c.y);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+
+              ctx.fillStyle = `rgba(255, 243, 209, ${c.life})`;
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (c.life <= 0 || c.x > w + 140 || c.y > h + 140) {
+                comets.splice(i, 1);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.03;
+              ctx.fillStyle = `rgba(255, 200, 87, ${Math.max(0, p.life)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              if (p.life <= 0) sparks.splice(i, 1);
+            }
+          }
+
+          if (!reducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (!reducedMotion) {
+          const burst = isMobile ? 3 : 6;
+          for (let i = 0; i < burst; i++) {
+            setTimeout(() => { if (!document.hidden) spawnComet(i % 2 === 0); }, i * 240);
+          }
+          setInterval(() => {
+            if (!document.hidden) spawnComet(true);
+          }, isMobile ? 1400 : 850);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !animId) draw();
+            else if (document.hidden && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+        }
+        draw();
+      }
+    })();
+  </script>
+
+
+</body></html>

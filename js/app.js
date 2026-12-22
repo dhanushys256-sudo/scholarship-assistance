@@ -182,6 +182,31 @@ function initScrollAnimations() {
   });
 }
 
+/* â”€â”€â”€ Small UI feedback enhancements â”€â”€â”€ */
+function initUiRefresh() {
+  if (!document.querySelector('.scroll-progress')) {
+    const progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progress);
+
+    const updateProgress = () => {
+      const available = document.documentElement.scrollHeight - window.innerHeight;
+      const value = available > 0 ? window.scrollY / available : 0;
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  document.querySelectorAll('.btn').forEach(button => {
+    button.addEventListener('pointerdown', () => button.classList.add('is-pressed'));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(eventName => {
+      button.addEventListener(eventName, () => button.classList.remove('is-pressed'));
+    });
+  });
+}
+
 /* ─── Page Loader ─── */
 function initPageLoader() {
   const loader = document.querySelector('.page-loader');
@@ -501,107 +526,214 @@ window.viewScholarship = (id) => {
 
 window.applyScholarship = (id) => {
   const scholarship = AppState.scholarships.find(item => item.id === id) || null;
+  if (!scholarship) {
+    showToast('Scholarship not found', 'error');
+    return;
+  }
+
   const externalUrl = getScholarshipApplyUrl(scholarship);
-
-  if (scholarship) {
-    showRedirectModal(scholarship.title, externalUrl);
-    return;
-  }
-
-  if (!AppState.currentUser && !AppState.isDemo) {
-    showToast('Please login to apply for scholarships', 'warning');
-    setTimeout(() => window.location.href = 'login.html', 1500);
-    return;
-  }
-
-  const check = canApplyForScholarship(id);
-  if (!check.allowed) {
-    if (check.reason === 'already_applied') {
-      showToast('⚠️ You have already applied for this scholarship! Check your Dashboard.', 'info', 4000);
-      return;
-    }
-    if (check.reason === 'limit_reached') {
-      showToast(`⚠️ Application limit reached! You can apply for up to ${MAX_SCHOLARSHIP_APPLICATIONS} scholarships only (${check.count}/${check.max} used). Check your Dashboard.`, 'warning', 5000);
-      return;
-    }
-  }
-
-  localStorage.setItem('applyScholarshipId', id);
-  window.location.href = 'apply.html';
+  showRedirectModal(scholarship.title, externalUrl);
 };
 
+window.openOfficialPortal = (id) => {
+  const scholarship = AppState.scholarships.find(item => item.id === id) || null;
+  showRedirectModal(scholarship ? scholarship.title : 'Official Portal', getScholarshipApplyUrl(scholarship));
+};
+
+/* ─── Auth Helpers ─── */
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
+}
+
+function showAuthError(elId, message) {
+  const el = document.getElementById(elId);
+  if (el) {
+    el.textContent = message;
+    el.style.display = 'block';
+  }
+}
+
+function clearAuthError(elId) {
+  const el = document.getElementById(elId);
+  if (el) {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+}
+
 /* ─── Auth: Login ─── */
-function handleLogin(e) {
+async function handleLogin(e) {
   e.preventDefault();
-  const email    = document.getElementById('loginEmail').value;
-  const password = document.getElementById('loginPassword').value;
+  clearAuthError('loginError');
+
+  const email    = (document.getElementById('loginEmail')?.value || '').trim();
+  const password = document.getElementById('loginPassword')?.value || '';
+  const remember = document.getElementById('rememberMe')?.checked;
   const btn      = document.getElementById('loginBtn');
+
+  if (!isValidEmail(email)) {
+    showAuthError('loginError', 'Please enter a valid email address.');
+    return;
+  }
+  if (!password) {
+    showAuthError('loginError', 'Please enter your password.');
+    return;
+  }
 
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;"></span> Signing in...';
 
   if (AppState.isDemo || !AppState.firebaseReady || typeof auth === 'undefined') {
     setTimeout(() => {
-      AppState.currentUser = AppState.mockUser;
-      localStorage.setItem('demoUser', JSON.stringify(AppState.mockUser));
-      showToast('Welcome back, ' + AppState.mockUser.name + '! 👋', 'success');
-      setTimeout(() => window.location.href = 'dashboard.html', 1200);
-    }, 1500);
+      let registered = [];
+      try { registered = JSON.parse(localStorage.getItem('scholarbridge_registered_users') || '[]'); } catch (err) {}
+      const matched = registered.find(u => (u.email || '').toLowerCase() === email.toLowerCase());
+      if (matched && matched.password && matched.password !== password) {
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In →';
+        showAuthError('loginError', 'Incorrect password. Please try again.');
+        return;
+      }
+      const user = matched ? { ...matched } : { ...AppState.mockUser, email };
+      delete user.password;
+      AppState.currentUser = user;
+      localStorage.setItem('demoUser', JSON.stringify(user));
+      showToast('Welcome back, ' + (user.name || 'Student') + '! 👋', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 900);
+    }, 600);
     return;
   }
 
-  auth.signInWithEmailAndPassword(email, password)
-    .then(uc => {
-      AppState.currentUser = uc.user;
-      showToast('Welcome back!', 'success');
-      setTimeout(() => window.location.href = 'dashboard.html', 800);
-    })
-    .catch(err => {
-      btn.disabled = false;
-      btn.innerHTML = 'Sign In';
-      document.getElementById('loginError').textContent = getAuthError(err.code);
-      document.getElementById('loginError').style.display = 'block';
-    });
+  try {
+    const persistence = remember
+      ? firebase.auth.Auth.Persistence.LOCAL
+      : firebase.auth.Auth.Persistence.SESSION;
+    await auth.setPersistence(persistence);
+    const uc = await auth.signInWithEmailAndPassword(email, password);
+    AppState.currentUser = uc.user;
+    showToast('Welcome back!', 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 700);
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In →';
+    showAuthError('loginError', getAuthError(err.code));
+  }
 }
 
+window.handleForgotPassword = async () => {
+  clearAuthError('loginError');
+  const email = (document.getElementById('loginEmail')?.value || '').trim();
+  if (!isValidEmail(email)) {
+    showAuthError('loginError', 'Enter your registered email address first, then click Forgot password.');
+    document.getElementById('loginEmail')?.focus();
+    return;
+  }
+  if (AppState.isDemo || !AppState.firebaseReady || typeof auth === 'undefined') {
+    showToast(`Demo Mode: Password reset instructions would be sent to ${email} once Firebase is connected.`, 'info', 4500);
+    return;
+  }
+  try {
+    await auth.sendPasswordResetEmail(email);
+    showToast(`Password reset email sent to ${email}! Check your inbox.`, 'success', 4500);
+  } catch (err) {
+    showAuthError('loginError', getAuthError(err.code));
+  }
+};
+
 /* ─── Auth: Register ─── */
-function handleRegister(e) {
+async function handleRegister(e) {
   e.preventDefault();
-  const name     = document.getElementById('regName').value;
-  const email    = document.getElementById('regEmail').value;
-  const password = document.getElementById('regPassword').value;
+  clearAuthError('regError');
+
+  const name     = (document.getElementById('regName')?.value || '').trim();
+  const phone    = (document.getElementById('regPhone')?.value || '').trim();
+  const email    = (document.getElementById('regEmail')?.value || '').trim();
+  const dob      = document.getElementById('regDob')?.value || '';
+  const gender   = document.getElementById('regGender')?.value || '';
+  const category = document.getElementById('regCategory')?.value || '';
+  const level    = document.getElementById('regLevel')?.value || '';
+  const password = document.getElementById('regPassword')?.value || '';
+  const terms    = document.getElementById('agreeTerms');
   const btn      = document.getElementById('regBtn');
+
+  if (name.length < 2) {
+    showAuthError('regError', 'Please enter your full name.');
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    showAuthError('regError', 'Please enter a valid 10-digit mobile number.');
+    return;
+  }
+  if (!isValidEmail(email)) {
+    showAuthError('regError', 'Please enter a valid email address.');
+    return;
+  }
+  if (!dob || !gender || !category || !level) {
+    showAuthError('regError', 'Please complete all required profile fields.');
+    return;
+  }
+  if (password.length < 6) {
+    showAuthError('regError', 'Password must be at least 6 characters.');
+    return;
+  }
+  if (terms && !terms.checked) {
+    showAuthError('regError', 'Please agree to the Terms of Use and Privacy Policy.');
+    return;
+  }
 
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;"></span> Creating Account...';
 
+  const profileData = {
+    name,
+    phone,
+    email,
+    dob,
+    gender,
+    category,
+    level,
+    profileComplete: 75
+  };
+
   if (AppState.isDemo || !AppState.firebaseReady || typeof auth === 'undefined' || typeof db === 'undefined') {
     setTimeout(() => {
-      const user = { ...AppState.mockUser, name, email };
+      let registered = [];
+      try { registered = JSON.parse(localStorage.getItem('scholarbridge_registered_users') || '[]'); } catch (err) {}
+      if (registered.some(u => (u.email || '').toLowerCase() === email.toLowerCase())) {
+        btn.disabled = false;
+        btn.innerHTML = 'Create My Account 🎓';
+        showAuthError('regError', 'An account with this email already exists.');
+        return;
+      }
+      const user = { ...AppState.mockUser, ...profileData, uid: 'local_' + Date.now(), applications: [] };
+      registered.push({ ...user, password });
+      localStorage.setItem('scholarbridge_registered_users', JSON.stringify(registered));
       AppState.currentUser = user;
       localStorage.setItem('demoUser', JSON.stringify(user));
       showToast('Account created! Welcome, ' + name + '! 🎉', 'success');
-      setTimeout(() => window.location.href = 'dashboard.html', 1200);
-    }, 1800);
+      setTimeout(() => window.location.href = 'dashboard.html', 900);
+    }, 600);
     return;
   }
 
-  auth.createUserWithEmailAndPassword(email, password)
-    .then(uc => uc.user.updateProfile({ displayName: name }).then(() => {
-      return db.collection('users').doc(uc.user.uid).set({
-        name, email, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-    }))
-    .then(() => {
-      showToast('Account created! Welcome! 🎉', 'success');
-      setTimeout(() => window.location.href = 'dashboard.html', 800);
-    })
-    .catch(err => {
-      btn.disabled = false;
-      btn.innerHTML = 'Create Account';
-      document.getElementById('regError').textContent = getAuthError(err.code);
-      document.getElementById('regError').style.display = 'block';
+  try {
+    const uc = await auth.createUserWithEmailAndPassword(email, password);
+    await uc.user.updateProfile({ displayName: name });
+    await db.collection('users').doc(uc.user.uid).set({
+      ...profileData,
+      uid: uc.user.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
+    AppState.currentUser = uc.user;
+    AppState.userProfile = { ...profileData, uid: uc.user.uid };
+    showToast('Account created! Welcome! 🎉', 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 700);
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Create My Account 🎓';
+    showAuthError('regError', getAuthError(err.code));
+  }
 }
 
 /* ─── Logout ─── */
@@ -627,18 +759,63 @@ function getAuthError(code) {
 }
 
 /* ─── Session Check ─── */
+function getActiveUserProfile() {
+  if (AppState.userProfile) return AppState.userProfile;
+  if (AppState.currentUser) {
+    return {
+      uid: AppState.currentUser.uid || 'demo_user_001',
+      name: AppState.currentUser.displayName || AppState.currentUser.name || 'Student',
+      email: AppState.currentUser.email || '',
+      phone: AppState.currentUser.phone || '',
+      dob: AppState.currentUser.dob || '',
+      gender: AppState.currentUser.gender || '',
+      category: AppState.currentUser.category || '',
+      level: AppState.currentUser.level || ''
+    };
+  }
+  return AppState.mockUser;
+}
+window.getActiveUserProfile = getActiveUserProfile;
+
 function checkSession() {
   const saved = localStorage.getItem('demoUser');
   if (saved) {
-    try { AppState.currentUser = JSON.parse(saved); } catch (e) {}
+    try {
+      AppState.currentUser = JSON.parse(saved);
+      AppState.userProfile = AppState.currentUser;
+    } catch (e) {}
   }
-  if (!AppState.isDemo && typeof auth !== 'undefined') {
-    auth.onAuthStateChanged(user => {
+
+  const protectedPages = ['dashboard.html', 'apply.html', 'profile.html'];
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+
+  if (!AppState.isDemo && AppState.firebaseReady && typeof auth !== 'undefined') {
+    auth.onAuthStateChanged(async user => {
       AppState.currentUser = user;
+      if (user && typeof db !== 'undefined') {
+        try {
+          const doc = await db.collection('users').doc(user.uid).get();
+          AppState.userProfile = doc.exists
+            ? { uid: user.uid, ...doc.data() }
+            : { uid: user.uid, name: user.displayName || 'Student', email: user.email || '' };
+        } catch (err) {
+          console.warn('Could not load user profile:', err);
+          AppState.userProfile = { uid: user.uid, name: user.displayName || 'Student', email: user.email || '' };
+        }
+      } else {
+        AppState.userProfile = null;
+        if (protectedPages.includes(currentPath)) {
+          showToast('Please sign in to continue', 'warning');
+          setTimeout(() => window.location.href = 'login.html', 900);
+        }
+      }
       updateNavForUser(user);
+      window.dispatchEvent(new CustomEvent('scholarbridge:user-ready', { detail: { user, profile: AppState.userProfile } }));
     });
+  } else {
+    updateNavForUser(AppState.currentUser);
+    window.dispatchEvent(new CustomEvent('scholarbridge:user-ready', { detail: { user: AppState.currentUser, profile: getActiveUserProfile() } }));
   }
-  updateNavForUser(AppState.currentUser);
 }
 
 function updateNavForUser(user) {
@@ -684,10 +861,24 @@ function handleFileSelected(zone, file) {
     showToast(`File too large. Maximum size is ${maxMB}MB`, 'error');
     return;
   }
-  zone.innerHTML = `
-    <div class="upload-icon">📎</div>
-    <p><span>${file.name}</span></p>
-    <p style="font-size:0.75rem;color:var(--text-muted);">${(file.size / 1024).toFixed(1)} KB — <a href="#" style="color:var(--primary);" onclick="this.closest('.file-upload').click()">Change</a></p>`;
+  zone._selectedFile = file;
+  if (zone.id) {
+    window.selectedApplicationFiles = window.selectedApplicationFiles || {};
+    window.selectedApplicationFiles[zone.id] = file;
+  }
+  const input = zone.querySelector('input[type="file"]');
+  zone.querySelectorAll('.upload-icon, p').forEach(el => el.remove());
+  const icon = document.createElement('div');
+  icon.className = 'upload-icon';
+  icon.textContent = '📎';
+  const nameP = document.createElement('p');
+  nameP.innerHTML = `<span>${file.name}</span>`;
+  const metaP = document.createElement('p');
+  metaP.style.cssText = 'font-size:0.75rem;color:var(--text-muted);';
+  metaP.innerHTML = `${(file.size / 1024).toFixed(1)} KB — <a href="#" style="color:var(--primary);" onclick="event.preventDefault();this.closest('.file-upload').querySelector('input[type=file]')?.click()">Change</a>`;
+  zone.insertBefore(metaP, input || null);
+  zone.insertBefore(nameP, metaP);
+  zone.insertBefore(icon, nameP);
   showToast(`"${file.name}" selected`, 'success');
 }
 
@@ -1466,6 +1657,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPageLoader();
   initNavbar();
   initScrollAnimations();
+  initUiRefresh();
   initFAQ();
   initPasswordToggles();
   initFileUpload();
@@ -1475,8 +1667,5 @@ document.addEventListener('DOMContentLoaded', () => {
   // Attach form handlers
   const loginForm = document.getElementById('loginForm');
   if (loginForm) loginForm.addEventListener('submit', handleLogin);
-
-  const regForm = document.getElementById('registerForm');
-  if (regForm) regForm.addEventListener('submit', handleRegister);
 });
 

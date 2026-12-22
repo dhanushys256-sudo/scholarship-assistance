@@ -1,282 +1,792 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register — ScholarBridge</title>
-  <meta name="description" content="Create your free ScholarBridge account and start applying for scholarships today." />
-  <link rel="stylesheet" href="css/style.css" />
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — ScholarBridge</title>
+  <meta name="description" content="Create a free ScholarBridge student account in 2 minutes and unlock access to 200+ scholarships.">
+
+  <!-- Tailwind + Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy-sky': '#060818',
+        'violet': '#7C5CFF',
+        'cyan': '#22D3EE',
+        'warm-gold': '#FFC857',
+        'surface': '#060818',
+        'on-surface': '#F0EFFF',
+        'surface-container-low': '#0D1026',
+        'surface-container': '#181A2B',
+        'surface-container-high': '#2D2F41',
+        'on-surface-variant': '#C4C5DC',
+        'primary': '#7C5CFF',
+        'on-primary': '#060818',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'secondary-container': '#004E5A',
+        'on-secondary-container': '#D4F7FF',
+        'tertiary': '#FFC857',
+        'on-tertiary': '#261900',
+        'tertiary-container': '#5D4200',
+        'on-tertiary-container': '#FFEFD6',
+        'outline': '#74768A',
+        'outline-variant': '#2D2F41',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FFC857',
+        'on-warning': '#261900',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'comet-sweep': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'comet-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'comet-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts: Schibsted Grotesk, Commissioner, Spline Sans Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
-    body { background: var(--surface-2); }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
 
-    .auth-page {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
+    #celestialCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #cursorGlow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.16) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .auth-left {
-      background: var(--gradient-dark);
-      display: flex; flex-direction: column;
+    .glass-card {
+      background: rgba(24, 26, 43, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 239, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(6, 8, 24, 0.55);
+    }
+
+    .celestial-emblem {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      padding: 60px 56px;
-      position: relative; overflow: hidden;
+      border-radius: 14px;
+      background: radial-gradient(circle at 28% 25%, rgba(124, 92, 255, 0.38), rgba(13, 16, 38, 0.96) 72%);
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
     }
-    .auth-left::before {
-      content: ''; position: absolute;
-      width: 400px; height: 400px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,184,0,0.2) 0%, transparent 70%);
-      bottom: -100px; left: -80px;
+    .celestial-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7C5CFF, #22D3EE, #FFC857, #7C5CFF);
+      animation: orbitSpin 5s linear infinite;
+      z-index: -2;
     }
-    .auth-left .logo { display: flex; align-items: center; gap: 10px; color: white; font-weight: 800; font-size: 1.4rem; margin-bottom: 48px; position: relative; z-index: 1; }
-    .auth-left .logo .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
-    .auth-left-content { position: relative; z-index: 1; }
-    .auth-left-content h2 { color: white; font-size: 1.9rem; margin-bottom: 14px; }
-    .auth-left-content p { color: rgba(255,255,255,0.65); margin-bottom: 32px; }
-
-    .progress-steps { display: flex; flex-direction: column; gap: 14px; }
-    .progress-step {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      transition: var(--transition);
+    .celestial-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 30% 25%, rgba(124, 92, 255, 0.32), rgba(6, 8, 24, 0.94) 75%);
+      z-index: -1;
     }
-    .progress-step.active { background: rgba(255,107,0,0.18); border-color: rgba(255,107,0,0.4); }
-    .progress-step .step-indicator {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      border: 1.5px solid rgba(255,255,255,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.6);
-      flex-shrink: 0;
+    .celestial-emblem.emblem-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
-    .progress-step.active .step-indicator { background: var(--gradient); border-color: var(--primary); color: white; box-shadow: 0 4px 14px rgba(255,107,0,0.4); }
-    .progress-step h5 { color: white; font-size: 0.88rem; margin-bottom: 2px; }
-    .progress-step p  { color: rgba(255,255,255,0.5); font-size: 0.75rem; }
-
-    /* Right */
-    .auth-right {
-      display: flex; align-items: flex-start; justify-content: center;
-      padding: 40px 56px;
-      overflow-y: auto;
+    .celestial-emblem.emblem-cyan::after {
+      background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .celestial-emblem.emblem-gold {
+      box-shadow: 0 0 22px rgba(255, 200, 87, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-gold::after {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 200, 87, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
     }
 
-    .auth-form-wrap { width: 100%; max-width: 460px; padding: 20px 0; }
-    .auth-form-wrap .form-title { font-size: 1.8rem; margin-bottom: 6px; }
-    .auth-form-wrap .form-subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-    .strength-bar { margin-top: 8px; }
-    .strength-segments { display: flex; gap: 4px; margin-bottom: 4px; }
-    .strength-seg { flex: 1; height: 4px; border-radius: 2px; background: var(--border-light); transition: background 0.3s; }
-    .strength-label { font-size: 0.75rem; color: var(--text-muted); }
-
-    @media (max-width: 768px) {
-      .auth-page { grid-template-columns: 1fr; }
-      .auth-left { display: none; }
-      .auth-right { padding: 40px 24px; min-height: 100vh; }
-      .form-row { grid-template-columns: 1fr; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #cursorGlow { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<div class="page-loader" id="pageLoader">
-  <div class="loader-logo text-gradient">🎓 ScholarBridge</div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-</div>
-<div class="toast-container"></div>
+  <!-- 3-Layer Starfield & Golden Comets Canvas -->
+  <canvas id="celestialCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
 
-<div class="auth-page">
-  <!-- Left -->
-  <div class="auth-left">
-    <a href="index.html" class="logo">
-      <div class="logo-icon">🎓</div> ScholarBridge
-    </a>
-    <div class="auth-left-content">
-      <h2>Start Your Scholarship Journey Today</h2>
-      <p>Create a free account in 2 minutes and unlock access to 200+ scholarships worth crores.</p>
-      <div class="progress-steps">
-        <div class="progress-step active">
-          <div class="step-indicator">1</div>
-          <div>
-            <h5>Create Account</h5>
-            <p>Basic info — takes 2 minutes</p>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm"></div>
+
+  <!-- ─── NAVBAR (Shared App Shell) ─── -->
+  <header class="sticky top-0 z-40 border-b border-on-surface/10 bg-surface/80 backdrop-blur-xl">
+    <nav class="navbar max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md" id="navbar">
+      <a href="index.html" class="navbar-logo inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface shrink-0">
+        <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+          <span class="material-symbols-outlined">school</span>
+        </span>
+        <span>Scholar<span class="text-primary">Bridge</span></span>
+      </a>
+
+      <ul class="navbar-links hidden lg:flex items-center gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+        <li><a href="index.html" class="hover:text-on-surface transition-colors">Home</a></li>
+        <li><a href="scholarships.html" class="hover:text-on-surface transition-colors">Scholarships</a></li>
+        <li><a href="eligibility.html" class="hover:text-on-surface transition-colors">Check Eligibility</a></li>
+        <li><a href="faq.html" class="hover:text-on-surface transition-colors">FAQ</a></li>
+        <li><a href="contact.html" class="hover:text-on-surface transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="navbar-actions hidden md:flex items-center gap-gutter-sm">
+        <div class="lang-switcher relative" id="langSwitcher">
+          <button type="button" class="lang-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container/70 border border-on-surface/15 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" id="langDropdownBtn" aria-label="Select Language" aria-expanded="false">
+            <span class="material-symbols-outlined text-body-md text-secondary">language</span>
+            <span class="lang-text">English</span>
+            <span class="material-symbols-outlined text-body-md">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden absolute right-0 mt-2 w-52 rounded-md glass-card p-gutter-sm z-50" id="langDropdownMenu" role="menu">
+            <div class="font-label text-label-sm text-on-surface-variant px-gutter-sm py-gutter-xs">Select Language</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm bg-primary/20 text-on-surface font-body text-body-sm" data-lang="en">English</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="hi">हिन्दी (Hindi)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="ta">தமிழ் (Tamil)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="te">తెలుగు (Telugu)</button>
+            </div>
           </div>
         </div>
-        <div class="progress-step">
-          <div class="step-indicator">2</div>
+
+        <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-surface-container/70 border border-on-surface/15 text-tertiary flex items-center justify-center hover:border-tertiary/50 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span class="material-symbols-outlined text-title-md">dark_mode</span>
+        </button>
+
+        <a href="login.html" id="navLoginBtn" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface-variant hover:text-on-surface font-label text-label-sm">Login</a>
+        <a href="register.html" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shadow-[0_0_18px_rgba(124,92,255,0.55)]">Get Started</a>
+      </div>
+
+      <button class="nav-mobile-btn md:hidden w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface" id="navMobileBtn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden border-t border-on-surface/10 bg-surface-container-low/95 backdrop-blur-xl px-gutter-lg py-gutter-md flex-col gap-gutter-sm" id="mobileMenu">
+      <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Home</a>
+      <a href="scholarships.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Scholarships</a>
+      <a href="eligibility.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Check Eligibility</a>
+      <a href="faq.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">FAQ</a>
+      <a href="contact.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Contact</a>
+      <a href="login.html" class="py-gutter-xs font-label text-label-lg text-secondary">Login</a>
+    </div>
+  </header>
+
+  <!-- Glowing Comet Scroll-Progress Beam -->
+  <div id="scrollCometBar" class="fixed top-16 left-0 right-0 z-40 h-1 pointer-events-none bg-on-surface/5" aria-hidden="true">
+    <div id="scrollCometFill" class="relative h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.75)]">
+      <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_14px_4px_rgba(255,200,87,0.9)]"></span>
+    </div>
+  </div>
+
+  <!-- ─── MAIN SPLIT-SCREEN REGISTRATION SECTION ─── -->
+  <main class="relative z-10 max-w-6xl mx-auto px-gutter-lg py-12 lg:py-16 grid lg:grid-cols-12 gap-gutter-xl items-start">
+
+    <!-- Left 4-Step Journey Panel -->
+    <section class="auth-reveal lg:col-span-5 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+      <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-secondary/15 border border-secondary/35 text-secondary font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md">rocket_launch</span>
+        <span>Free Student Registration</span>
+      </div>
+
+      <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface leading-tight">
+        Start Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-on-surface to-tertiary">Scholarship Journey</span> Today
+      </h1>
+
+      <p class="text-body-lg text-on-surface-variant">
+        Create a free account in 2 minutes and unlock access to 200+ scholarships worth crores.
+      </p>
+
+      <!-- 4-Step Roadmap -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <div class="glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-tertiary/60 text-tertiary font-mono text-label-lg flex items-center justify-center shrink-0">1</span>
           <div>
-            <h5>Complete Your Profile</h5>
-            <p>Academic & personal details</p>
+            <h2 class="font-title text-title-md text-on-surface">Create Account</h2>
+            <p class="text-body-sm text-on-surface-variant">Set up your student credentials in seconds.</p>
           </div>
         </div>
-        <div class="progress-step">
-          <div class="step-indicator">3</div>
+
+        <div class="glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-secondary/60 text-secondary font-mono text-label-lg flex items-center justify-center shrink-0">2</span>
           <div>
-            <h5>Check Eligibility</h5>
-            <p>Get matched scholarships</p>
+            <h2 class="font-title text-title-md text-on-surface">Complete Your Profile</h2>
+            <p class="text-body-sm text-on-surface-variant">Add academic marks, category, and family income.</p>
           </div>
         </div>
-        <div class="progress-step">
-          <div class="step-indicator">4</div>
+
+        <div class="glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-primary/60 text-on-primary-container font-mono text-label-lg flex items-center justify-center shrink-0">3</span>
           <div>
-            <h5>Apply & Track</h5>
-            <p>Submit and monitor in real-time</p>
+            <h2 class="font-title text-title-md text-on-surface">Check Eligibility</h2>
+            <p class="text-body-sm text-on-surface-variant">Get instant matches with verified Central &amp; State schemes.</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-surface-container-low border-2 border-success/60 text-success font-mono text-label-lg flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Apply &amp; Track</h2>
+            <p class="text-body-sm text-on-surface-variant">Submit up to 5 applications and monitor DBT status.</p>
           </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Right -->
-  <div class="auth-right">
-    <div class="auth-form-wrap">
-      <h2 class="form-title">Create Account</h2>
-      <p class="form-subtitle">Join 12,000+ students already benefiting from ScholarBridge</p>
+    <!-- Right Registration Glass Card -->
+    <section class="auth-reveal lg:col-span-7">
+      <div class="glass-card rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Create Account</h2>
+          <p class="text-body-sm text-on-surface-variant mt-1">Join 12,000+ students already benefiting from ScholarBridge</p>
+        </div>
 
-      <div id="regError" class="error-msg" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#B91C1C;border-radius:var(--radius-sm);padding:12px 16px;font-size:0.85rem;margin-bottom:16px;display:none;"></div>
-
-      <form id="registerForm" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="regName">Full Name <span class="required">*</span></label>
-            <div class="input-group">
-              <span class="input-icon">👤</span>
-              <input type="text" class="form-control" id="regName" placeholder="Ravi Kumar" required autocomplete="name" />
+        <form id="registerForm" class="flex flex-col gap-gutter-md">
+          <div class="grid sm:grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="regName" class="block font-label text-label-sm text-on-surface mb-1">Full Name <span class="text-tertiary">*</span></label>
+              <input id="regName" type="text" required placeholder="Ravi Kumar" class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="regPhone" class="block font-label text-label-sm text-on-surface mb-1">Phone Number <span class="text-tertiary">*</span></label>
+              <input id="regPhone" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="regPhone">Phone Number <span class="required">*</span></label>
-            <div class="input-group">
-              <span class="input-icon">📱</span>
-              <input type="tel" class="form-control" id="regPhone" placeholder="9876543210" required autocomplete="tel" maxlength="10" />
+
+          <div>
+            <label for="regEmail" class="block font-label text-label-sm text-on-surface mb-1">Email Address <span class="text-tertiary">*</span></label>
+            <input id="regEmail" type="email" required placeholder="ravi.kumar@example.com" class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="regDob" class="block font-label text-label-sm text-on-surface mb-1">Date of Birth <span class="text-tertiary">*</span></label>
+              <input id="regDob" type="date" required class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="regGender" class="block font-label text-label-sm text-on-surface mb-1">Gender <span class="text-tertiary">*</span></label>
+              <select id="regGender" required class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
             </div>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label class="form-label" for="regEmail">Email Address <span class="required">*</span></label>
-          <div class="input-group">
-            <span class="input-icon">📧</span>
-            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="regDob">Date of Birth <span class="required">*</span></label>
-            <input type="date" class="form-control" id="regDob" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="regGender">Gender <span class="required">*</span></label>
-            <select class="form-control" id="regGender" required>
-              <option value="">Select gender</option>
-              <option>Male</option>
-              <option>Female</option>
-              <option>Other</option>
-              <option>Prefer not to say</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="regCategory">Category <span class="required">*</span></label>
-            <select class="form-control" id="regCategory" required>
-              <option value="">Select category</option>
-              <option>General</option>
-              <option>OBC</option>
-              <option>SC</option>
-              <option>ST</option>
-              <option>EWS</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="regLevel">Current Level <span class="required">*</span></label>
-            <select class="form-control" id="regLevel" required>
-              <option value="">Select level</option>
-              <option value="school">School (Class 8–12)</option>
-              <option value="undergraduate">Undergraduate</option>
-              <option value="postgraduate">Postgraduate</option>
-              <option value="phd">PhD / Research</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="regPassword">Password <span class="required">*</span></label>
-          <div class="input-group">
-            <span class="input-icon">🔒</span>
-            <input type="password" class="form-control" id="regPassword" placeholder="Create a strong password" required autocomplete="new-password" id="regPassword" />
-            <button type="button" class="input-toggle">👁️</button>
-          </div>
-          <div class="strength-bar" id="strengthBar">
-            <div class="strength-segments">
-              <div class="strength-seg" id="seg1"></div>
-              <div class="strength-seg" id="seg2"></div>
-              <div class="strength-seg" id="seg3"></div>
-              <div class="strength-seg" id="seg4"></div>
+          <div class="grid sm:grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="regCategory" class="block font-label text-label-sm text-on-surface mb-1">Category <span class="text-tertiary">*</span></label>
+              <select id="regCategory" required class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value>Select Category</option>
+                <option value="General">General</option>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="EWS">EWS</option>
+              </select>
             </div>
-            <span class="strength-label" id="strengthLabel">Enter password</span>
+            <div>
+              <label for="regLevel" class="block font-label text-label-sm text-on-surface mb-1">Current Level <span class="text-tertiary">*</span></label>
+              <select id="regLevel" required class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value>Select Level</option>
+                <option value="School">School (Class 8–12)</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="PhD">PhD / Research</option>
+              </select>
+            </div>
           </div>
-        </div>
 
-        <div class="form-check" style="margin-bottom:24px;">
-          <input type="checkbox" id="agreeTerms" required />
-          <label class="form-check-label" for="agreeTerms">
-            I agree to the <a href="#" style="color:var(--primary);font-weight:600;">Terms of Use</a> and 
-            <a href="#" style="color:var(--primary);font-weight:600;">Privacy Policy</a>
+          <div>
+            <label for="regPassword" class="block font-label text-label-sm text-on-surface mb-1">Password <span class="text-tertiary">*</span></label>
+            <div class="relative">
+              <input id="regPassword" type="password" required minlength="6" placeholder="Create a strong password (min 6 chars)" class="w-full rounded-lg bg-surface-container-low/80 border border-on-surface/15 px-gutter-md py-gutter-sm pr-11 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+              <button id="toggleRegPass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" aria-label="Show or hide password">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-start gap-gutter-xs text-body-sm text-on-surface-variant cursor-pointer pt-1">
+            <input id="regTerms" type="checkbox" required class="mt-0.5 rounded border-on-surface/25 bg-surface-container-low text-primary focus:ring-primary">
+            <span>I agree to the <a href="faq.html" class="text-secondary hover:underline">Terms of Use</a> and <a href="faq.html" class="text-secondary hover:underline">Privacy Policy</a></span>
           </label>
+
+          <button type="submit" class="w-full mt-1 px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(124,92,255,0.5)] hover:shadow-[0_0_32px_rgba(124,92,255,0.75)] transition-shadow flex items-center justify-center gap-gutter-xs">
+            <span>Create My Account</span>
+            <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Registration Success Banner (declarative navigation) -->
+        <div id="regSuccessBanner" class="hidden p-gutter-md rounded-lg bg-success/15 border border-success/40 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs text-body-sm text-on-surface">
+            <span class="material-symbols-outlined text-success">check_circle</span>
+            <span>Account created! Welcome to ScholarBridge.</span>
+          </div>
+          <a href="dashboard.html" class="px-gutter-md py-gutter-xs rounded-full bg-success text-on-primary font-label text-label-sm shrink-0 text-center">Go to Dashboard →</a>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full btn-lg" id="regBtn">
-          Create My Account 🎓
-        </button>
-      </form>
+        <p class="text-center text-body-sm text-on-surface-variant">
+          Already have an account?
+          <a href="login.html" class="text-secondary font-label hover:underline ml-1">Sign in →</a>
+        </p>
+      </div>
+    </section>
 
-      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:20px;">
-        Already have an account? <a href="login.html" style="color:var(--primary);font-weight:600;">Sign in →</a>
-      </p>
+  </main>
+
+  <!-- ─── FOOTER (Shared App Shell) ─── -->
+  <footer class="relative z-10 border-t border-on-surface/10 bg-surface-container-low/80 backdrop-blur-xl pt-12 pb-24 px-gutter-lg">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl mb-10">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface">
+          <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+            <span class="material-symbols-outlined">school</span>
+          </span>
+          <span>ScholarBridge</span>
+        </a>
+        <p class="text-body-sm text-on-surface-variant">
+          Empowering students from all backgrounds to access education funding and achieve their academic dreams.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Scholarships</h3>
+        <a href="scholarships.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Browse All</a>
+        <a href="scholarships.html?cat=merit" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Merit-Based</a>
+        <a href="scholarships.html?cat=women" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">For Girls</a>
+        <a href="scholarships.html?cat=reserved" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">SC/ST/OBC</a>
+        <a href="scholarships.html?cat=science" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Science</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Platform</h3>
+        <a href="eligibility.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Check Eligibility</a>
+        <a href="dashboard.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Applications</a>
+        <a href="profile.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Profile</a>
+        <a href="faq.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Get Help</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Community</h3>
+        <a href="index.html#how-it-works" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a>
+        <a href="index.html#testimonials" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Success Stories</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Support</a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-gutter-lg border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+      <p class="text-balance">© 2026 ScholarBridge. Empowering students across India.</p>
+      <p>Every student has a star to reach</p>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING CHATBOT ─── -->
+  <button id="scholarChatLauncher" type="button" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_28px_rgba(124,92,255,0.6)] flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open ScholarBridge Assistant">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <div id="scholarChatbot" class="hidden fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-xl glass-card overflow-hidden">
+    <div class="px-gutter-md py-gutter-sm bg-surface-container-high/80 border-b border-on-surface/10 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+        <span class="font-title text-title-md text-on-surface">ScholarBridge Guide</span>
+      </div>
+      <button id="chatCloseBtn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chatMessages" class="p-gutter-md h-64 overflow-y-auto flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+      <div class="p-gutter-sm rounded-md bg-surface-container/70 border border-on-surface/10">
+        Need help choosing your category or education level? Ask me here.
+      </div>
+    </div>
+    <div class="p-gutter-sm border-t border-on-surface/10 flex items-center gap-gutter-xs">
+      <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 bg-surface-container-low/80 border border-on-surface/15 rounded-full px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+      <button id="chatSendBtn" type="button" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Send message">
+        <span class="material-symbols-outlined text-title-md">send</span>
+      </button>
     </div>
   </div>
-</div>
 
-<script src="js/firebase-config.js"></script>
-<script src="js/app.js"></script>
-<script src="js/language.js"></script>
-<script>
-  // Password strength
-  const pwInput = document.getElementById('regPassword');
-  if (pwInput) {
-    pwInput.addEventListener('input', () => {
-      const val = pwInput.value;
-      const strength = [val.length >= 8, /[A-Z]/.test(val), /[0-9]/.test(val), /[^A-Za-z0-9]/.test(val)];
-      const score = strength.filter(Boolean).length;
-      const colors = ['', '#EF4444', '#F97316', '#EAB308', '#22C55E'];
-      const labels = ['', 'Weak', 'Fair', 'Good', 'Strong 💪'];
-      ['seg1','seg2','seg3','seg4'].forEach((id, i) => {
-        const el = document.getElementById(id);
-        el.style.background = i < score ? colors[score] : 'var(--border-light)';
-      });
-      document.getElementById('strengthLabel').textContent = val ? labels[score] : 'Enter password';
-      document.getElementById('strengthLabel').style.color = colors[score] || 'var(--text-muted)';
-    });
-  }
-
-  // Validate & extend register
-  document.getElementById('registerForm').addEventListener('submit', (e) => {
-    const terms = document.getElementById('agreeTerms');
-    if (!terms.checked) {
-      e.preventDefault();
-      showToast('Please agree to the Terms of Use to continue', 'warning');
-      return;
+  <!-- ─── REGISTER LOGIC + CELESTIAL COMETS + SCROLL EFFECTS ─── -->
+  <script>
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'glass-card rounded-lg px-gutter-md py-gutter-sm text-body-sm text-on-surface border border-secondary/40 shadow-lg';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
     }
-    handleRegister(e);
-  });
-</script>
-</body>
-</html>
+
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Password reveal toggle
+        const passInput = document.getElementById('regPassword');
+        const toggleBtn = document.getElementById('toggleRegPass');
+        toggleBtn?.addEventListener('click', () => {
+          const isPass = passInput.type === 'password';
+          passInput.type = isPass ? 'text' : 'password';
+          const icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+
+        // Register form submit
+        document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const profile = {
+            name: document.getElementById('regName')?.value.trim() || 'Ravi Kumar',
+            phone: document.getElementById('regPhone')?.value.trim() || '',
+            email: document.getElementById('regEmail')?.value.trim() || 'ravi.kumar@example.com',
+            dob: document.getElementById('regDob')?.value || '',
+            gender: document.getElementById('regGender')?.value || '',
+            category: document.getElementById('regCategory')?.value || '',
+            level: document.getElementById('regLevel')?.value || ''
+          };
+          localStorage.setItem('sb_user', JSON.stringify(profile));
+          showToast('Account created! Your dashboard is ready.');
+          document.getElementById('regSuccessBanner')?.classList.remove('hidden');
+        });
+
+        // Mobile nav toggle
+        document.getElementById('navMobileBtn')?.addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
+
+        // Language dropdown toggle
+        const langBtn = document.getElementById('langDropdownBtn');
+        const langMenu = document.getElementById('langDropdownMenu');
+        langBtn?.addEventListener('click', () => {
+          const open = !langMenu.classList.contains('hidden');
+          langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!open));
+        });
+
+        // Chatbot toggle
+        const chatLauncher = document.getElementById('scholarChatLauncher');
+        const chatWindow = document.getElementById('scholarChatbot');
+        const chatClose = document.getElementById('chatCloseBtn');
+        chatLauncher?.addEventListener('click', () => chatWindow?.classList.toggle('hidden'));
+        chatClose?.addEventListener('click', () => chatWindow?.classList.add('hidden'));
+
+        // Cursor glow
+        const glow = document.getElementById('cursorGlow');
+        if (glow && !reducedMotion && !isMobile) {
+          window.addEventListener('pointermove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }, { passive: true });
+        }
+
+        // Scroll Comet Progress Bar
+        const scrollCometFill = document.getElementById('scrollCometFill');
+        function updateScrollProgress() {
+          if (!scrollCometFill) return;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          scrollCometFill.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        // GSAP ScrollTrigger Choreography
+        if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.utils.toArray('.auth-reveal').forEach((card) => {
+            gsap.from(card, {
+              y: 22,
+              scale: 0.985,
+              duration: 0.55,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+            });
+          });
+        }
+      });
+
+      // Canvas 3-Layer Starfield Parallax + Scroll-Warp Streaks + Golden Comets
+      const canvas = document.getElementById('celestialCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [], comets = [], sparks = [], animId = null;
+        let starAlpha = reducedMotion ? 1 : 0;
+        let currentScrollY = window.scrollY || 0;
+        let lastScrollY = currentScrollY;
+        let scrollVelocity = 0;
+        let lastMilestone = 0;
+
+        window.addEventListener('scroll', () => {
+          currentScrollY = window.scrollY || 0;
+          const delta = currentScrollY - lastScrollY;
+          scrollVelocity = Math.max(-28, Math.min(28, scrollVelocity + delta * 0.35));
+          lastScrollY = currentScrollY;
+
+          const milestone = Math.floor(currentScrollY / 650);
+          if (!reducedMotion && milestone > lastMilestone) {
+            lastMilestone = milestone;
+            if (!document.hidden) spawnComet(true);
+          }
+        }, { passive: true });
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = isMobile ? 75 : 170;
+          stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (i % 3 === 0) ? 1.7 : (i % 2 === 0 ? 1.1 : 0.7),
+            layer: (i % 3) + 1,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function spawnComet(fromTop) {
+          const startX = fromTop ? Math.random() * w * 0.85 : Math.random() * w * 0.55;
+          const startY = fromTop ? -25 : Math.random() * h * 0.25 - 20;
+          comets.push({
+            x: startX,
+            y: startY,
+            vx: Math.random() * 3.0 + 3.6,
+            vy: Math.random() * 2.4 + 3.0,
+            tail: Math.random() * 14 + 22,
+            life: 1
+          });
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          if (starAlpha < 1) starAlpha = Math.min(1, starAlpha + 0.025);
+          scrollVelocity *= 0.88;
+
+          const now = Date.now() * 0.0015;
+          for (const s of stars) {
+            const twinkle = 0.55 + 0.45 * Math.sin(now + s.phase);
+            const parallaxY = ((s.y - currentScrollY * s.layer * 0.12) % h + h) % h;
+            const color = s.layer === 3
+              ? `rgba(255, 200, 87, ${0.75 * twinkle * starAlpha})`
+              : `rgba(240, 239, 255, ${0.65 * twinkle * starAlpha})`;
+
+            if (!reducedMotion && Math.abs(scrollVelocity) > 1.2) {
+              const streak = scrollVelocity * s.layer * 0.9;
+              ctx.strokeStyle = color;
+              ctx.lineWidth = s.r * 1.1;
+              ctx.beginPath();
+              ctx.moveTo(s.x, parallaxY);
+              ctx.lineTo(s.x, parallaxY + streak);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, parallaxY, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reducedMotion) {
+            for (let i = comets.length - 1; i >= 0; i--) {
+              const c = comets[i];
+              c.x += c.vx;
+              c.y += c.vy;
+              c.life -= 0.0055;
+
+              if (Math.random() < 0.45 && sparks.length < (isMobile ? 40 : 90)) {
+                sparks.push({
+                  x: c.x,
+                  y: c.y,
+                  vx: (Math.random() - 0.5) * 1.4 - c.vx * 0.15,
+                  vy: (Math.random() - 0.5) * 1.4 - c.vy * 0.15,
+                  life: 0.9,
+                  r: Math.random() * 1.4 + 0.7
+                });
+              }
+
+              const tx = c.x - c.vx * c.tail;
+              const ty = c.y - c.vy * c.tail;
+              const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+              grad.addColorStop(0, `rgba(255, 243, 209, ${c.life})`);
+              grad.addColorStop(0.25, `rgba(255, 200, 87, ${c.life * 0.85})`);
+              grad.addColorStop(0.6, `rgba(34, 211, 238, ${c.life * 0.45})`);
+              grad.addColorStop(1, 'rgba(124, 92, 255, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.moveTo(c.x, c.y);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+
+              ctx.fillStyle = `rgba(255, 243, 209, ${c.life})`;
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (c.life <= 0 || c.x > w + 140 || c.y > h + 140) {
+                comets.splice(i, 1);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.03;
+              ctx.fillStyle = `rgba(255, 200, 87, ${Math.max(0, p.life)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              if (p.life <= 0) sparks.splice(i, 1);
+            }
+          }
+
+          if (!reducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (!reducedMotion) {
+          const burst = isMobile ? 3 : 6;
+          for (let i = 0; i < burst; i++) {
+            setTimeout(() => { if (!document.hidden) spawnComet(i % 2 === 0); }, i * 240);
+          }
+          setInterval(() => {
+            if (!document.hidden) spawnComet(true);
+          }, isMobile ? 1400 : 850);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !animId) draw();
+            else if (document.hidden && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+        }
+        draw();
+      }
+    })();
+  </script>
+
+
+</body></html>

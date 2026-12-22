@@ -1,1649 +1,1246 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — ScholarBridge</title>
+  <meta name="description" content="Track your scholarship applications, 5-application quota, upcoming deadlines, and personalized matches on ScholarBridge.">
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Dashboard — ScholarBridge</title>
-  <meta name="description"
-    content="Track your scholarship applications, manage your profile, and discover new opportunities." />
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- Tailwind + Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy-sky': '#060818',
+        'violet': '#7C5CFF',
+        'cyan': '#22D3EE',
+        'warm-gold': '#FFC857',
+        'surface': '#060818',
+        'on-surface': '#F0EFFF',
+        'surface-container-low': '#0D1026',
+        'surface-container': '#181A2B',
+        'surface-container-high': '#2D2F41',
+        'on-surface-variant': '#C4C5DC',
+        'primary': '#7C5CFF',
+        'on-primary': '#060818',
+        'primary-container': '#31009A',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#001F25',
+        'secondary-container': '#004E5A',
+        'on-secondary-container': '#D4F7FF',
+        'tertiary': '#FFC857',
+        'on-tertiary': '#261900',
+        'tertiary-container': '#5D4200',
+        'on-tertiary-container': '#FFEFD6',
+        'outline': '#74768A',
+        'outline-variant': '#2D2F41',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#FFC857',
+        'on-warning': '#261900',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '450ms',
+        'comet-sweep': '1400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'comet-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'comet-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts: Schibsted Grotesk, Commissioner, Spline Sans Mono, Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
-    body {
-      background: var(--surface-2);
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Celestial Canvas & Cursor Glow */
+    #celestialCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #cursorGlow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.16) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 72%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .dash-page {
-      padding: calc(var(--nav-height) + 28px) 0 60px;
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(24, 26, 43, 0.64);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 239, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(6, 8, 24, 0.55);
     }
 
-    .dash-layout {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 24px;
-      align-items: start;
+    /* Sidebar Nav Item */
+    .dash-nav-btn {
+      transition: all 0.18s ease-out;
+    }
+    .dash-nav-btn.active {
+      background: linear-gradient(90deg, rgba(124, 92, 255, 0.28), rgba(34, 211, 238, 0.12));
+      border-color: rgba(34, 211, 238, 0.5);
+      color: #F0EFFF;
     }
 
-    /* Profile Completion Banner */
-    .profile-banner {
-      background: linear-gradient(135deg, #1A1A2E, #0F3460);
-      border-radius: var(--radius-md);
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 24px;
-      color: white;
-    }
-
-    .profile-banner .banner-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
-    }
-
-    .profile-banner h4 {
-      color: white;
-      margin-bottom: 4px;
-      font-size: 1rem;
-    }
-
-    .profile-banner p {
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
-
-    .profile-banner .btn {
-      margin-left: auto;
-      flex-shrink: 0;
-    }
-
-    /* Quick Stats */
-    .dash-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .dash-stat {
-      background: white;
-      border-radius: var(--radius-md);
-      padding: 20px;
-      border: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: var(--transition);
-    }
-
-    .dash-stat:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .dash-stat .stat-icon-sm {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--gradient-soft);
-      display: flex;
+    /* Luminous Rotating Orbital Celestial Emblems */
+    .celestial-emblem {
+      position: relative;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .dash-stat .stat-val {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .dash-stat .stat-lbl {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Application Status */
-    .app-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .dot-pending {
-      background: var(--gold);
-    }
-
-    .dot-review {
-      background: #3B82F6;
-    }
-
-    .dot-approved {
-      background: #22C55E;
-    }
-
-    .dot-rejected {
-      background: var(--accent);
-    }
-
-    .app-card {
-      background: white;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 12px;
-      transition: var(--transition);
-    }
-
-    .app-card:hover {
-      box-shadow: var(--shadow-sm);
-    }
-
-    .app-card .app-emoji {
-      font-size: 1.6rem;
-      width: 50px;
-      height: 50px;
       border-radius: 14px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      background: radial-gradient(circle at 28% 25%, rgba(124, 92, 255, 0.38), rgba(13, 16, 38, 0.96) 72%);
+      box-shadow: 0 0 22px rgba(124, 92, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease;
+    }
+    .celestial-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, #7C5CFF, #22D3EE, #FFC857, #7C5CFF);
+      animation: orbitSpin 5s linear infinite;
+      z-index: -2;
+    }
+    .celestial-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 12.5px;
+      background: radial-gradient(circle at 30% 25%, rgba(124, 92, 255, 0.32), rgba(6, 8, 24, 0.94) 75%);
+      z-index: -1;
+    }
+    .celestial-emblem.emblem-cyan {
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-cyan::after {
+      background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    .celestial-emblem.emblem-gold {
+      box-shadow: 0 0 22px rgba(255, 200, 87, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .celestial-emblem.emblem-gold::after {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 200, 87, 0.32), rgba(6, 8, 24, 0.94) 75%);
+    }
+    a:hover > .celestial-emblem {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55), 0 0 14px rgba(255, 200, 87, 0.35);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
     }
 
-    .app-card .app-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 3px;
-    }
-
-    .app-card .app-org {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .app-card .app-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .app-card .app-actions {
-      margin-left: auto;
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    /* Recommended */
-    .recommended-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    /* Notification */
-    .notif-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .notif-item:last-child {
-      border-bottom: none;
-    }
-
-    .notif-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-
-    .notif-dot.read {
-      background: var(--border-light);
-    }
-
-    .notif-text {
-      font-size: 0.85rem;
-    }
-
-    .notif-time {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    @media (max-width: 1024px) {
-      .dash-layout {
-        grid-template-columns: 1fr;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
-
-      .dash-stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .dash-stats {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .recommended-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .app-card {
-        flex-wrap: wrap;
-      }
-
-      .app-card .app-actions {
-        margin-left: 0;
-      }
+      #cursorGlow { display: none; }
     }
   </style>
 </head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body>
+  <!-- 3-Layer Starfield & Golden Comets Canvas -->
+  <canvas id="celestialCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
 
-  <div class="page-loader" id="pageLoader">
-    <div class="loader-logo text-gradient">🎓 ScholarBridge</div>
-    <div class="loader-bar">
-      <div class="loader-bar-fill"></div>
-    </div>
-  </div>
-  <div class="toast-container"></div>
+  <!-- Toast Container (preserved for existing JS) -->
+  <div class="toast-container fixed bottom-6 right-6 z-50 flex flex-col gap-gutter-sm"></div>
 
-  <!-- Navbar -->
-  <nav class="navbar scrolled" id="navbar">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo">
-        <div class="logo-icon">🎓</div>Scholar<span>Bridge</span>
+  <!-- ─── NAVBAR (Shared App Shell) ─── -->
+  <header class="sticky top-0 z-40 border-b border-on-surface/10 bg-surface/80 backdrop-blur-xl">
+    <nav class="navbar max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md" id="navbar">
+      <a href="index.html" class="navbar-logo inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface shrink-0">
+        <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+          <span class="material-symbols-outlined">school</span>
+        </span>
+        <span>Scholar<span class="text-primary">Bridge</span></span>
       </a>
-      <ul class="navbar-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="scholarships.html">Scholarships</a></li>
-        <li><a href="eligibility.html">Eligibility</a></li>
-        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+
+      <ul class="navbar-links hidden lg:flex items-center gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+        <li><a href="index.html" class="hover:text-on-surface transition-colors duration-state-change">Home</a></li>
+        <li><a href="scholarships.html" class="hover:text-on-surface transition-colors duration-state-change">Scholarships</a></li>
+        <li><a href="eligibility.html" class="hover:text-on-surface transition-colors duration-state-change">Check Eligibility</a></li>
+        <li><a href="faq.html" class="hover:text-on-surface transition-colors duration-state-change">FAQ</a></li>
+        <li><a href="contact.html" class="hover:text-on-surface transition-colors duration-state-change">Contact</a></li>
       </ul>
-      <div class="navbar-actions">
-        <a href="profile.html" class="btn btn-ghost btn-sm">👤 Profile</a>
-        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+
+      <div class="navbar-actions hidden md:flex items-center gap-gutter-sm">
+        <div class="lang-switcher relative" id="langSwitcher">
+          <button type="button" class="lang-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container/70 border border-on-surface/15 text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" id="langDropdownBtn" aria-label="Select Language" aria-expanded="false">
+            <span class="material-symbols-outlined text-body-md text-secondary">language</span>
+            <span class="lang-text">English</span>
+            <span class="material-symbols-outlined text-body-md">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden absolute right-0 mt-2 w-52 rounded-md glass-card p-gutter-sm z-50" id="langDropdownMenu" role="menu">
+            <div class="font-label text-label-sm text-on-surface-variant px-gutter-sm py-gutter-xs">Select Language</div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm bg-primary/20 text-on-surface font-body text-body-sm" data-lang="en">English</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="hi">हिन्दी (Hindi)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="ta">தமிழ் (Tamil)</button>
+              <button type="button" class="lang-dropdown-item text-left px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-high text-on-surface-variant font-body text-body-sm" data-lang="te">తెలుగు (Telugu)</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="w-9 h-9 rounded-full bg-surface-container/70 border border-on-surface/15 text-tertiary flex items-center justify-center hover:border-tertiary/50 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <span class="material-symbols-outlined text-title-md">dark_mode</span>
+        </button>
+
+        <a href="profile.html" id="navDashBtn" class="px-gutter-md py-gutter-xs rounded-full border border-secondary/50 text-secondary font-label text-label-sm">My Profile</a>
+        <button id="navLogoutBtn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface-variant font-label text-label-sm hover:text-on-surface" onclick="if(typeof logout===&#39;function&#39;)logout()">Logout</button>
       </div>
-      <button class="nav-mobile-btn" id="navMobileBtn">☰</button>
+
+      <button class="nav-mobile-btn md:hidden w-10 h-10 rounded-full glass-card flex items-center justify-center text-on-surface" id="navMobileBtn" aria-label="Toggle menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu hidden md:hidden border-t border-on-surface/10 bg-surface-container-low/95 backdrop-blur-xl px-gutter-lg py-gutter-md flex-col gap-gutter-sm" id="mobileMenu">
+      <a href="index.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Home</a>
+      <a href="scholarships.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Scholarships</a>
+      <a href="eligibility.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Check Eligibility</a>
+      <a href="faq.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">FAQ</a>
+      <a href="contact.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Contact</a>
+      <a href="dashboard.html" class="py-gutter-xs font-label text-label-lg text-secondary">Dashboard</a>
     </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">🏠 Home</a>
-    <a href="scholarships.html">🏅 Scholarships</a>
-    <a href="eligibility.html">✅ Eligibility</a>
-    <a href="profile.html">👤 Profile</a>
-    <button class="btn btn-ghost btn-sm" onclick="logout()" style="text-align:left;">🚪 Logout</button>
-  </div>
+  </header>
 
-  <div class="dash-page">
-    <div class="container">
-      <div class="dash-layout">
-
-        <!-- Sidebar -->
-        <div>
-          <div class="dash-sidebar">
-            <!-- Student ID Box -->
-            <div class="student-id-box">
-              <div>
-                <div class="student-id-label">Student ID</div>
-                <div class="student-id-val" id="studentIdVal">12310656</div>
-              </div>
-              <button class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:0.78rem;" onclick="copyStudentId()"
-                title="Copy Student ID">📋 Copy</button>
-            </div>
-
-            <div class="user-info">
-              <div class="avatar" id="dashAvatar">R</div>
-              <div class="user-name" id="dashName">Ravi Kumar</div>
-              <div class="user-email" id="dashEmail">ravi@example.com</div>
-            </div>
-            <nav>
-              <button class="dash-nav-btn active" onclick="switchDashTab('overview', this)">
-                <i>👤</i> My Profile & Overview
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('otr', this)">
-                <i>🛡️</i> OTR Verify
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('wallet', this)">
-                <i>👝</i> My Document Wallet
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('loan', this)">
-                <i>💳</i> Education Loan <span class="dash-badge-new">New</span>
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('favorites', this)">
-                <i>🤍</i> My Favorites <span class="badge badge-gold" id="sidebarFavBadge"
-                  style="margin-left:auto;font-size:0.7rem;padding:2px 6px;">2</span>
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('stream', this)">
-                <i>🧭</i> My Stream Selector <span class="dash-badge-new">AI</span>
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('assessment', this)">
-                <i>📊</i> My Assessment <span class="badge badge-gold"
-                  style="margin-left:auto;font-size:0.7rem;padding:2px 6px;">94%</span>
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('awards', this)">
-                <i>🏆</i> Awards & Achievements
-              </button>
-              <button class="dash-nav-btn" onclick="switchDashTab('grievances', this)">
-                <i>⚖️</i> My Grievances
-              </button>
-              <a href="eligibility.html" class="dash-nav-btn">
-                <i>⇄</i> Matched Scholarships
-              </a>
-              <a href="scholarships.html" class="dash-nav-btn">
-                <i>🏅</i> Browse Scholarships
-              </a>
-              <a href="contact.html" class="dash-nav-btn">
-                <i>🎧</i> Support & Helpline
-              </a>
-              <button class="dash-nav-btn" onclick="logout()" style="color:var(--accent) !important;margin-top:10px;">
-                <i>↪️</i> Log Out
-              </button>
-            </nav>
-          </div>
-
-          <!-- Upcoming Deadlines -->
-          <div class="card" style="margin-top:16px;padding:20px;">
-            <h4 style="font-size:0.9rem;margin-bottom:14px;">⏰ Upcoming Deadlines</h4>
-            <div id="deadlineList"></div>
-          </div>
-        </div>
-
-        <!-- Main Content -->
-        <div>
-          <!-- TAB 1: OVERVIEW -->
-          <div id="dash-tab-overview" class="dash-tab-pane">
-            <!-- Greeting -->
-            <div style="margin-bottom:20px;">
-              <h2 id="dashGreeting">Good Evening, Ravi! 👋</h2>
-              <p>Here's your scholarship activity overview.</p>
-            </div>
-
-            <!-- Profile Completion Banner -->
-            <div class="profile-banner">
-              <div class="banner-icon">📋</div>
-              <div>
-                <h4>Your profile is 80% complete</h4>
-                <p>Complete your profile to unlock more scholarship matches and improve your chances.</p>
-                <div class="progress-bar" style="width:200px;">
-                  <div class="progress-fill" style="width:80%;"></div>
-                </div>
-              </div>
-              <a href="profile.html" class="btn btn-white btn-sm">Complete Now</a>
-            </div>
-
-            <!-- Stats -->
-            <div class="dash-stats">
-              <div class="dash-stat fade-in">
-                <div class="stat-icon-sm">📤</div>
-                <div>
-                  <div class="stat-val" id="statApplied">3 / 5</div>
-                  <div class="stat-lbl">Applications (Max 5)</div>
-                </div>
-              </div>
-              <div class="dash-stat fade-in" style="transition-delay:0.1s;">
-                <div class="stat-icon-sm">✅</div>
-                <div>
-                  <div class="stat-val" style="color:#22C55E;" id="statApproved">1</div>
-                  <div class="stat-lbl">Approved</div>
-                </div>
-              </div>
-              <div class="dash-stat fade-in" style="transition-delay:0.2s;">
-                <div class="stat-icon-sm">🔄</div>
-                <div>
-                  <div class="stat-val" style="color:#3B82F6;" id="statReview">1</div>
-                  <div class="stat-lbl">Under Review</div>
-                </div>
-              </div>
-              <div class="dash-stat fade-in" style="transition-delay:0.3s;">
-                <div class="stat-icon-sm">🏅</div>
-                <div>
-                  <div class="stat-val" id="statSaved">2</div>
-                  <div class="stat-lbl">Bookmarked</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- My Applications -->
-            <div class="card" style="padding:24px;margin-bottom:24px;">
-              <div
-                style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <h3 style="font-size:1.1rem;margin:0;">📋 My Applications</h3>
-                  <span class="badge badge-gold" id="dashQuotaBadge">3/5 Applied</span>
-                </div>
-                <div id="applyMoreBtnWrap">
-                  <a href="scholarships.html" class="btn btn-outline btn-sm">+ Apply More</a>
-                </div>
-              </div>
-
-              <!-- Application Quota Progress Bar -->
-              <div
-                style="background:var(--surface-2);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:20px;border:1px solid var(--border-light);">
-                <div
-                  style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-                  <span>🎯 Application Quota: <span style="font-weight:400;color:var(--text-muted);">You can apply for
-                      up to 5 scholarships only</span></span>
-                  <span id="quotaProgressCount" style="color:var(--primary);">3 of 5 Used</span>
-                </div>
-                <div class="progress-bar"
-                  style="height:8px;background:var(--surface-3);border-radius:10px;overflow:hidden;margin-bottom:8px;">
-                  <div class="progress-fill" id="quotaProgressBar"
-                    style="width:60%;background:var(--gradient);transition:width 0.6s ease;"></div>
-                </div>
-                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);">
-                  <span id="quotaSlotsStatus"><strong>2 slots</strong> remaining for application</span>
-                  <span>Maximum Allowed: 5</span>
-                </div>
-              </div>
-
-              <div id="applicationsList"></div>
-            </div>
-
-            <!-- Recommended Scholarships -->
-            <div style="margin-bottom:24px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-                <h3 style="font-size:1.1rem;">🌟 Recommended for You</h3>
-                <a href="scholarships.html" class="btn btn-ghost btn-sm">View All →</a>
-              </div>
-              <div id="recommendedQuotaNotice" style="display:none;margin-bottom:14px;">
-                <div class="alert alert-info" style="font-size:0.84rem;">
-                  ℹ️ You have reached the maximum application limit of <strong>5 scholarships</strong>. You can review
-                  your existing applications above or explore more opportunities for future cycles.
-                </div>
-              </div>
-              <div class="recommended-grid" id="recommendedGrid"></div>
-            </div>
-
-            <!-- Notifications -->
-            <div class="card" style="padding:24px;">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-                <h3 style="font-size:1.1rem;">🔔 Notifications</h3>
-                <span class="badge badge-orange">3 new</span>
-              </div>
-              <div id="notifList"></div>
-            </div>
-          </div>
-
-          <!-- TAB 2: OTR VERIFY -->
-          <div id="dash-tab-otr" class="dash-tab-pane" style="display:none;">
-            <div class="otr-hero">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
-                <div>
-                  <span class="otr-status-badge">✅ OTR VERIFIED & ACTIVE</span>
-                  <h2 style="color:white;margin:12px 0 6px;">One-Time Registration (OTR) Portal</h2>
-                  <p style="color:rgba(255,255,255,0.8);font-size:0.88rem;max-width:540px;">
-                    Your National OTR identity is verified by UIDAI Aadhaar e-KYC and linked to the Central Scholarship
-                    Registry.
-                  </p>
-                </div>
-                <button class="btn btn-white btn-sm" onclick="openOtrModal()">📄 View OTR Slip</button>
-              </div>
-            </div>
-
-            <div class="otr-grid">
-              <div class="otr-item">
-                <div class="otr-item-icon">🆔</div>
-                <div>
-                  <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">OTR
-                    Reference ID</div>
-                  <div style="font-weight:800;font-size:1.05rem;color:var(--primary);margin-top:2px;">OTR-2026-12310656
-                  </div>
-                  <div style="font-size:0.75rem;color:#22c55e;margin-top:4px;">● Valid for all State & Central Portals
-                  </div>
-                </div>
-              </div>
-
-              <div class="otr-item">
-                <div class="otr-item-icon">💳</div>
-                <div>
-                  <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">
-                    Aadhaar e-KYC</div>
-                  <div style="font-weight:800;font-size:1.05rem;margin-top:2px;">XXXXXXXX4821</div>
-                  <div style="font-size:0.75rem;color:#22c55e;margin-top:4px;">✓ Biometric & Face Authenticated</div>
-                </div>
-              </div>
-
-              <div class="otr-item">
-                <div class="otr-item-icon">📱</div>
-                <div>
-                  <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">
-                    Registered Mobile</div>
-                  <div style="font-weight:800;font-size:1.05rem;margin-top:2px;">+91 98765 43210</div>
-                  <div style="font-size:0.75rem;color:#22c55e;margin-top:4px;">✓ OTP Verified on 14 Jan 2026</div>
-                </div>
-              </div>
-
-              <div class="otr-item">
-                <div class="otr-item-icon">🏦</div>
-                <div>
-                  <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">
-                    Aadhaar DBT Status</div>
-                  <div style="font-weight:800;font-size:1.05rem;margin-top:2px;">Active (SBI Bank)</div>
-                  <div style="font-size:0.75rem;color:#22c55e;margin-top:4px;">✓ Direct Benefit Transfer Enabled</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="card" style="padding:24px;margin-bottom:24px;">
-              <h4 style="font-size:1rem;margin-bottom:16px;">🏛️ Institutional Verification Timeline</h4>
-              <div style="display:flex;flex-direction:column;gap:14px;">
-                <div
-                  style="display:flex;align-items:center;gap:14px;background:var(--surface-2);padding:14px;border-radius:var(--radius-sm);">
-                  <div style="font-size:1.5rem;">🏫</div>
-                  <div style="flex:1;">
-                    <div style="font-weight:700;font-size:0.9rem;">Government Engineering College, Nagpur</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">AISHE Code: C-12894 • Principal Nodal
-                      Verification Officer Approved</div>
-                  </div>
-                  <span class="badge badge-green">Institute Verified ✓</span>
-                </div>
-                <div
-                  style="display:flex;align-items:center;gap:14px;background:var(--surface-2);padding:14px;border-radius:var(--radius-sm);">
-                  <div style="font-size:1.5rem;">🔒</div>
-                  <div style="flex:1;">
-                    <div style="font-weight:700;font-size:0.9rem;">DigiLocker Ecosystem Verification</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Marksheets & Domicile synced directly from
-                      National Academic Depository (NAD)</div>
-                  </div>
-                  <span class="badge badge-green">Sync Active ✓</span>
-                </div>
-              </div>
-
-              <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="openOtrModal()">Download OTR Certificate</button>
-                <button class="btn btn-outline btn-sm"
-                  onclick="showToast('Biometric status verified and up to date!','success')">Refresh e-KYC
-                  Status</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 3: DOCUMENT WALLET -->
-          <div id="dash-tab-wallet" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">👝 My Document Wallet</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">DigiLocker-integrated digital vault for
-                  instant scholarship document verification.</p>
-              </div>
-              <div style="display:flex;gap:10px;">
-                <button class="btn btn-outline btn-sm" onclick="syncDigiLocker()">🔄 Sync DigiLocker</button>
-                <button class="btn btn-primary btn-sm" onclick="openUploadDocModal()">+ Upload Document</button>
-              </div>
-            </div>
-
-            <div class="wallet-grid" id="walletDocsGrid"></div>
-          </div>
-
-          <!-- TAB 4: EDUCATION LOAN -->
-          <div id="dash-tab-loan" class="dash-tab-pane" style="display:none;">
-            <div class="loan-hero">
-              <span class="badge"
-                style="background:rgba(255,255,255,0.2);color:white;margin-bottom:10px;font-size:0.75rem;">NEW
-                GOVERNMENT SCHEME</span>
-              <h2 style="color:white;margin:6px 0 8px;">Education Loan & Subsidy Portal 💳</h2>
-              <p style="color:rgba(255,255,255,0.85);font-size:0.9rem;max-width:560px;">
-                Apply for government subsidized, low-interest student loans through the Central Sector Interest Subsidy
-                (CSIS) & Vidya Lakshmi initiative.
-              </p>
-            </div>
-
-            <!-- Interactive Loan EMI Calculator -->
-            <div class="loan-calc-card">
-              <div
-                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
-                <div>
-                  <h4 style="font-size:1.05rem;margin:0 0 4px;">📊 Interactive Student EMI Calculator</h4>
-                  <p style="margin:0;font-size:0.8rem;color:var(--text-muted);">Adjust amount and tenure to calculate
-                    your exact monthly EMI & subsidy savings.</p>
-                </div>
-                <span class="badge badge-gold" style="font-size:0.78rem;">0% Interest During College (CSIS)</span>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center;">
-                <div>
-                  <!-- Amount Slider -->
-                  <div class="calc-slider-group">
-                    <div class="calc-slider-header">
-                      <span>Loan Amount Required</span>
-                      <span class="calc-val-badge" id="loanAmountVal">₹5,00,000</span>
-                    </div>
-                    <input type="range" class="form-control" id="loanAmountRange" min="50000" max="2000000" step="25000"
-                      value="500000" oninput="updateLoanCalculator()" style="padding:0;" />
-                    <div
-                      style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:4px;">
-                      <span>₹50,000</span>
-                      <span>₹10 Lakhs</span>
-                      <span>₹20 Lakhs</span>
-                    </div>
-                  </div>
-
-                  <!-- Tenure Slider -->
-                  <div class="calc-slider-group">
-                    <div class="calc-slider-header">
-                      <span>Repayment Tenure</span>
-                      <span class="calc-val-badge" id="loanTenureVal">5 Years</span>
-                    </div>
-                    <input type="range" class="form-control" id="loanTenureRange" min="1" max="15" step="1" value="5"
-                      oninput="updateLoanCalculator()" style="padding:0;" />
-                    <div
-                      style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:4px;">
-                      <span>1 Year</span>
-                      <span>7 Years</span>
-                      <span>15 Years</span>
-                    </div>
-                  </div>
-
-                  <!-- Interest Rate Slider -->
-                  <div class="calc-slider-group" style="margin-bottom:0;">
-                    <div class="calc-slider-header">
-                      <span>Interest Rate (Annual)</span>
-                      <span class="calc-val-badge" id="loanRateVal">8.50%</span>
-                    </div>
-                    <input type="range" class="form-control" id="loanRateRange" min="7" max="14" step="0.25" value="8.5"
-                      oninput="updateLoanCalculator()" style="padding:0;" />
-                    <div
-                      style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:4px;">
-                      <span>7.0%</span>
-                      <span>10.5%</span>
-                      <span>14.0%</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Result Card -->
-                <div class="calc-result-box">
-                  <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">
-                    Estimated Monthly EMI</div>
-                  <div class="calc-emi-num" id="calcEmiDisplay">₹10,258</div>
-                  <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;" id="calcTotalPayment">Total
-                    Payment: ₹6,15,480</div>
-                  <div
-                    style="background:#22c55e22;color:#16a34a;font-size:0.75rem;padding:6px 10px;border-radius:var(--radius-sm);font-weight:700;margin-top:12px;">
-                    🎁 Moratorium Subsidy: Up to ₹85,000 saved!
-                  </div>
-                  <button class="btn btn-primary btn-sm btn-full" style="margin-top:14px;"
-                    onclick="openLoanApplyModal()">Apply for Pre-Approval</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Featured Loan Schemes -->
-            <h4 style="font-size:1rem;margin-bottom:16px;">🏛️ Government & Public Sector Education Loan Schemes</h4>
-            <div class="loan-schemes-grid">
-              <div class="loan-scheme-card">
-                <div style="font-size:2rem;margin-bottom:10px;">🏛️</div>
-                <h5 style="margin-bottom:6px;">Vidya Lakshmi Central Scheme</h5>
-                <div style="color:var(--primary);font-weight:800;margin-bottom:10px;">Up to ₹7.5 Lakhs Collateral-Free
-                </div>
-                <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">
-                  Central government initiative with 100% interest subsidy during study period for families with income
-                  below ₹4.5 LPA.
-                </p>
-                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">
-                  • 0.5% girl student concession<br>
-                  • No margin money needed up to ₹4L
-                </div>
-                <button class="btn btn-outline btn-sm btn-full"
-                  onclick="openLoanApplyModal('Vidya Lakshmi Scheme')">Apply via Portal</button>
-              </div>
-
-              <div class="loan-scheme-card">
-                <div style="font-size:2rem;margin-bottom:10px;">🏦</div>
-                <h5 style="margin-bottom:6px;">SBI Scholar Loan Scheme</h5>
-                <div style="color:var(--primary);font-weight:800;margin-bottom:10px;">Interest starting at 8.15% p.a.
-                </div>
-                <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">
-                  Special scheme for students secured admission to premier institutions (IITs, NITs, IIMs, Central
-                  Universities).
-                </p>
-                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">
-                  • Repayment up to 15 years<br>
-                  • Zero processing charges
-                </div>
-                <button class="btn btn-outline btn-sm btn-full" onclick="openLoanApplyModal('SBI Scholar Loan')">Apply
-                  via Portal</button>
-              </div>
-
-              <div class="loan-scheme-card">
-                <div style="font-size:2rem;margin-bottom:10px;">🛡️</div>
-                <h5 style="margin-bottom:6px;">Canara Bank Vidya Sagar</h5>
-                <div style="color:var(--primary);font-weight:800;margin-bottom:10px;">Quick Digital Sanction</div>
-                <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">
-                  Covers tuition fees, hostel accommodation, laptop/computer, and exam costs with fast-track processing.
-                </p>
-                <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">
-                  • 1 year post-course moratorium<br>
-                  • Flexible repayment options
-                </div>
-                <button class="btn btn-outline btn-sm btn-full"
-                  onclick="openLoanApplyModal('Canara Bank Vidya Sagar')">Apply via Portal</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 5: MY FAVORITES -->
-          <div id="dash-tab-favorites" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">🤍 My Favorite Scholarships</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Bookmarked scholarship opportunities for
-                  easy review and quick application.</p>
-              </div>
-              <a href="scholarships.html" class="btn btn-primary btn-sm">+ Browse More</a>
-            </div>
-
-            <div id="favoritesListGrid" class="sch-grid"></div>
-          </div>
-
-          <!-- TAB 6: MY STREAM SELECTOR -->
-          <div id="dash-tab-stream" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">🧭 My Stream & Career Pathway Selector</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">AI-driven guidance aligning your
-                  aptitude, academic strengths, and passions with target degrees and high-yield scholarships.</p>
-              </div>
-              <button class="btn btn-primary btn-sm" onclick="exportStreamRoadmap()">🖨️ Export Roadmap PDF</button>
-            </div>
-
-            <!-- Stream Hero -->
-            <div class="stream-hero">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <span class="badge" style="background:rgba(255,255,255,0.2);color:white;font-size:0.75rem;">AI MATCH
-                  ENGINE ACTIVE</span>
-                <span style="font-size:0.8rem;opacity:0.9;">Confidence: 96% Match</span>
-              </div>
-              <h3 style="color:white;margin-bottom:8px;font-size:1.3rem;" id="streamHeroTitle">Recommended Track: STEM,
-                AI & Engineering 💻</h3>
-              <p style="font-size:0.86rem;opacity:0.9;max-width:680px;line-height:1.5;margin-bottom:0;"
-                id="streamHeroDesc">
-                Based on your 87.4% marks in Class 12, Computer Science degree enrollment, and mathematical strengths,
-                this track offers the highest density of competitive merit grants and CSR funding.
-              </p>
-            </div>
-
-            <!-- Career Clusters -->
-            <h4 style="font-size:1rem;margin-bottom:14px;">Select Career Stream Cluster</h4>
-            <div class="stream-cluster-grid" id="streamClustersGrid"></div>
-
-            <!-- Active Roadmap Box -->
-            <div class="stream-roadmap-box" id="streamRoadmapBox">
-              <!-- Rendered via JS -->
-            </div>
-
-            <!-- Interactive Diagnostic Matcher -->
-            <div class="card"
-              style="padding:24px;border:1px solid var(--border-light);background:var(--surface-2);margin-bottom:24px;">
-              <h4 style="font-size:0.98rem;margin-bottom:6px;">🎯 Quick Interest Alignment Diagnostic</h4>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:18px;">Fine-tune your recommendations by
-                picking your primary subject interest and preferred working environment.</p>
-
-              <div
-                style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;margin-bottom:18px;">
-                <div>
-                  <label class="form-label">Favorite Subject Area</label>
-                  <select class="form-control form-control-sm" id="diagSubject" onchange="runStreamDiagnostic()">
-                    <option value="stem">Computer Science & Mathematics</option>
-                    <option value="medical">Biology & Clinical Healthcare</option>
-                    <option value="science">Fundamental Physics & Astronomy</option>
-                    <option value="commerce">Accounting, Markets & FinTech</option>
-                    <option value="humanities">Law, Political Thought & Governance</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="form-label">Ideal Work Environment</label>
-                  <select class="form-control form-control-sm" id="diagEnv" onchange="runStreamDiagnostic()">
-                    <option value="tech">High-Tech Labs & Software Systems</option>
-                    <option value="hospital">Hospitals, Clinics & Diagnostic Centers</option>
-                    <option value="research">University Research & Think Tanks</option>
-                    <option value="corporate">Financial Institutions & Consulting</option>
-                    <option value="public">Courts, Public Administration & NGOs</option>
-                  </select>
-                </div>
-              </div>
-              <button class="btn btn-outline btn-sm" onclick="runStreamDiagnostic()">⚡ Recalculate Stream Fit</button>
-              <div id="diagResult" style="margin-top:14px;"></div>
-            </div>
-          </div>
-
-          <!-- TAB 7: MY ASSESSMENT -->
-          <div id="dash-tab-assessment" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">📊 My Scholarship Readiness & Benchmark Assessment</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Official assessment evaluating academic
-                  standing, quota eligibility, and maximum accessible financial aid.</p>
-              </div>
-              <a href="eligibility.html" class="btn btn-primary btn-sm">Take Comprehensive Test →</a>
-            </div>
-
-            <!-- Assessment Hero -->
-            <div class="assessment-hero">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-                <div>
-                  <span class="badge"
-                    style="background:rgba(255,255,255,0.2);color:white;margin-bottom:8px;font-size:0.75rem;">TIER 1
-                    SCHOLAR PROFILE</span>
-                  <h3 style="color:white;margin-bottom:6px;font-size:1.35rem;">Overall Readiness Score: 94 / 100</h3>
-                  <p style="font-size:0.86rem;opacity:0.9;margin:0;max-width:540px;">
-                    Grade: <strong>A+ (Outstanding Candidate)</strong>. Your academic consistency (87.4%) and OBC quota
-                    status qualify you for 11 Central, State, and Corporate scholarships.
-                  </p>
-                </div>
-                <div style="text-align:right;">
-                  <div style="font-size:2.8rem;font-weight:900;color:#34d399;line-height:1;">A+</div>
-                  <span style="font-size:0.78rem;opacity:0.85;">Top 6% in Domicile Region</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Metric Cards -->
-            <div class="assessment-grid">
-              <div class="assessment-metric-card">
-                <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">READINESS SCORE</div>
-                <div class="metric-gauge-num" id="assessScoreNum">94%</div>
-                <span class="badge badge-green" style="font-size:0.72rem;">Excellent Fit</span>
-              </div>
-              <div class="assessment-metric-card">
-                <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">MAX GRANT VALUE</div>
-                <div class="metric-gauge-num" style="color:var(--primary);" id="assessGrantNum">₹3.45L</div>
-                <span class="badge badge-gold" style="font-size:0.72rem;">Annual Potential</span>
-              </div>
-              <div class="assessment-metric-card">
-                <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">MATCHED SCHEMES</div>
-                <div class="metric-gauge-num" style="color:#2563eb;" id="assessSchemesNum">11</div>
-                <span class="badge" style="background:#2563eb22;color:#2563eb;font-size:0.72rem;">Schemes Active</span>
-              </div>
-              <div class="assessment-metric-card">
-                <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">VERIFICATION HEALTH</div>
-                <div class="metric-gauge-num" style="color:#059669;">100%</div>
-                <span class="badge badge-green" style="font-size:0.72rem;">6/6 Docs Verified</span>
-              </div>
-            </div>
-
-            <!-- Benchmark Simulation Tool -->
-            <div class="benchmark-box">
-              <div
-                style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
-                <h4 style="font-size:1rem;margin:0;">🎛️ Live Benchmark Simulator</h4>
-                <span style="font-size:0.78rem;color:var(--text-muted);">Adjust parameters to forecast qualification
-                  changes</span>
-              </div>
-
-              <div
-                style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:20px;margin-bottom:20px;">
-                <div>
-                  <div
-                    style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:6px;">
-                    <span>Academic Percentage</span>
-                    <span style="color:var(--primary);" id="simMarksVal">87.4%</span>
-                  </div>
-                  <input type="range" class="form-control" id="simMarksRange" min="50" max="100" step="0.5" value="87.4"
-                    oninput="updateAssessmentSim()" />
-                </div>
-
-                <div>
-                  <div
-                    style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:6px;">
-                    <span>Annual Family Income</span>
-                    <span style="color:var(--primary);" id="simIncomeVal">₹2,50,000</span>
-                  </div>
-                  <input type="range" class="form-control" id="simIncomeRange" min="50000" max="1200000" step="25000"
-                    value="250000" oninput="updateAssessmentSim()" />
-                </div>
-
-                <div>
-                  <label class="form-label" style="font-size:0.82rem;">Category Reservation</label>
-                  <select class="form-control form-control-sm" id="simCategorySelect" onchange="updateAssessmentSim()">
-                    <option value="OBC" selected>OBC (Other Backward Classes)</option>
-                    <option value="SC">SC (Scheduled Caste)</option>
-                    <option value="ST">ST (Scheduled Tribe)</option>
-                    <option value="EWS">EWS (Economically Weaker Section)</option>
-                    <option value="General">General / Open</option>
-                  </select>
-                </div>
-              </div>
-
-              <div
-                style="background:var(--surface-2);border-radius:var(--radius-sm);padding:16px 20px;border:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-                <div>
-                  <span style="font-size:0.84rem;font-weight:700;display:block;">Forecasted Grant Potential: <span
-                      id="simForecastAmount" style="color:var(--primary);font-size:1.1rem;">₹3,45,000 /
-                      year</span></span>
-                  <span style="font-size:0.75rem;color:var(--text-muted);" id="simForecastDetail">11 Eligible Schemes
-                    unlocked including Central Merit, ONGC & Reliance Foundation</span>
-                </div>
-                <button class="btn btn-outline btn-sm"
-                  onclick="showToast('Benchmark forecast saved to your profile! 📈','success',2500)">Save
-                  Benchmark</button>
-              </div>
-            </div>
-
-            <!-- Action Improvement Roadmap -->
-            <div class="card" style="padding:24px;border:1px solid var(--border-light);">
-              <h4 style="font-size:0.98rem;margin-bottom:14px;">🎯 Actionable Roadmap to Maximize Scholarship Value</h4>
-
-              <div class="action-roadmap-item">
-                <div class="action-status-icon" style="background:#22c55e22;color:#22c55e;">✓</div>
-                <div style="flex:1;">
-                  <div style="font-size:0.88rem;font-weight:700;margin-bottom:2px;">One-Time Registration (OTR)
-                    Attestation</div>
-                  <div style="font-size:0.78rem;color:var(--text-muted);">Verified with National Scholarship Portal
-                    (OTR-2026-12310656) and Aadhaar UIDAI e-KYC.</div>
-                </div>
-                <span class="badge badge-green">Completed</span>
-              </div>
-
-              <div class="action-roadmap-item">
-                <div class="action-status-icon" style="background:#22c55e22;color:#22c55e;">✓</div>
-                <div style="flex:1;">
-                  <div style="font-size:0.88rem;font-weight:700;margin-bottom:2px;">Direct Benefit Transfer (DBT)
-                    Account Seeding</div>
-                  <div style="font-size:0.78rem;color:var(--text-muted);">State Bank of India account linked with NPCI
-                    mapper for instant automated disbursement.</div>
-                </div>
-                <span class="badge badge-green">Verified</span>
-              </div>
-
-              <div class="action-roadmap-item">
-                <div class="action-status-icon" style="background:rgba(255,107,0,0.15);color:var(--primary);">⏳</div>
-                <div style="flex:1;">
-                  <div style="font-size:0.88rem;font-weight:700;margin-bottom:2px;">Utilize Remaining Application Quota
-                    (2 Slots Left)</div>
-                  <div style="font-size:0.78rem;color:var(--text-muted);">You have applied for 3 of 5 allowed
-                    scholarships. Submit applications for high-grant schemes before deadlines.</div>
-                </div>
-                <a href="scholarships.html" class="btn btn-outline btn-sm"
-                  style="font-size:0.75rem;padding:3px 10px;">Apply Now →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 8: AWARDS & ACHIEVEMENTS -->
-          <div id="dash-tab-awards" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">🏆 Awards, Honors & Digital Credentials</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Your verified academic milestones,
-                  national percentiles, and extracurricular certificates.</p>
-              </div>
-              <div style="display:flex;gap:10px;">
-                <button class="btn btn-primary btn-sm" onclick="openAddAwardModal()">+ Add Achievement</button>
-                <button class="btn btn-outline btn-sm" onclick="downloadScholarshipCV()">📄 Download Scholar CV</button>
-              </div>
-            </div>
-
-            <!-- Awards Hero -->
-            <div class="awards-hero">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-                <div>
-                  <span class="badge"
-                    style="background:rgba(255,255,255,0.2);color:white;font-size:0.75rem;margin-bottom:8px;">VERIFIABLE
-                    DIGITAL PORTFOLIO</span>
-                  <h3 style="color:white;margin-bottom:6px;font-size:1.3rem;">Official Scholar Credential Vault</h3>
-                  <p style="font-size:0.84rem;opacity:0.9;margin:0;max-width:540px;">
-                    Credentials in this vault are cryptographically anchored to your Student ID
-                    (<strong>12310656</strong>) and accepted by international & government scholarship review
-                    committees.
-                  </p>
-                </div>
-                <div
-                  style="background:rgba(255,255,255,0.15);padding:14px 18px;border-radius:var(--radius-sm);text-align:center;">
-                  <div style="font-size:1.8rem;font-weight:900;color:white;" id="awardsCountBadge">4</div>
-                  <div style="font-size:0.75rem;color:white;opacity:0.9;">Verified Honors</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Awards Grid -->
-            <div class="awards-grid" id="awardsListGrid"></div>
-
-            <!-- Digital Portfolio Banner -->
-            <div class="card"
-              style="padding:22px;border:1px solid var(--border-light);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
-              <div style="display:flex;align-items:center;gap:14px;">
-                <div style="font-size:2.4rem;">📜</div>
-                <div>
-                  <h5 style="margin-bottom:3px;font-size:0.95rem;">Verified Scholarship CV & Honors Portfolio</h5>
-                  <p style="font-size:0.78rem;color:var(--text-muted);margin:0;">Includes academic percentiles, OTR
-                    status, verified certificates, and scholarship references.</p>
-                </div>
-              </div>
-              <button class="btn btn-outline btn-sm" onclick="downloadScholarshipCV()">📥 Download PDF Summary</button>
-            </div>
-          </div>
-
-          <!-- TAB 9: MY GRIEVANCES & HELPDESK -->
-          <div id="dash-tab-grievances" class="dash-tab-pane" style="display:none;">
-            <div
-              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
-              <div>
-                <h2 style="margin:0 0 4px;">⚖️ Central Grievance Redressal & Helpdesk</h2>
-                <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">Track formal appeals, DBT disbursement
-                  delays, and institutional verification issues under government SLA guarantees.</p>
-              </div>
-              <button class="btn btn-primary btn-sm" onclick="openLodgeGrievanceModal()">+ Lodge New Grievance</button>
-            </div>
-
-            <!-- Grievance Hero -->
-            <div class="grievance-hero">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-                <div>
-                  <span class="badge"
-                    style="background:rgba(255,255,255,0.2);color:white;font-size:0.75rem;margin-bottom:8px;">OFFICIAL
-                    ESCALATION DESK</span>
-                  <h3 style="color:white;margin-bottom:6px;font-size:1.3rem;">National Scholarship Portal Grievance Wing
-                  </h3>
-                  <p style="font-size:0.84rem;opacity:0.9;margin:0;max-width:540px;">
-                    Guaranteed response within <strong>5 working days</strong> by State and Central Nodal Officers. All
-                    queries are monitored by the Department of Higher Education.
-                  </p>
-                </div>
-                <div
-                  style="background:rgba(255,255,255,0.12);padding:14px 20px;border-radius:var(--radius-sm);text-align:center;">
-                  <div style="font-size:1.6rem;font-weight:800;color:#38bdf8;">1 Active</div>
-                  <div style="font-size:0.75rem;color:white;opacity:0.9;">Grievance Ticket</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Grievance Tickets List -->
-            <div id="grievanceTicketsList"></div>
-
-            <!-- Helpline Box -->
-            <div class="card"
-              style="padding:22px;border:1px solid var(--border-light);background:var(--surface-2);margin-top:20px;">
-              <h4 style="font-size:0.95rem;margin-bottom:8px;">🎧 Direct Emergency Escalation Contacts</h4>
-              <div
-                style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;font-size:0.82rem;">
-                <div>
-                  <strong>📞 Central Toll-Free Helpline:</strong><br>
-                  <span style="color:var(--primary);font-weight:700;">1800-118-005</span> (Mon–Sat, 9AM–6PM)
-                </div>
-                <div>
-                  <strong>✉️ Grievance Email Support:</strong><br>
-                  <span style="color:var(--primary);font-weight:700;">grievance.scholarship@gov.in</span>
-                </div>
-                <div>
-                  <strong>🏛️ State Nodal Office (Maharashtra):</strong><br>
-                  <span>Higher Education Directorate, Pune (AISHE Helpdesk)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <!-- Glowing Comet Scroll-Progress Beam -->
+  <div id="scrollCometBar" class="fixed top-16 left-0 right-0 z-40 h-1 pointer-events-none bg-on-surface/5" aria-hidden="true">
+    <div id="scrollCometFill" class="relative h-full w-0 bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.75)]">
+      <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-tertiary shadow-[0_0_14px_4px_rgba(255,200,87,0.9)]"></span>
     </div>
   </div>
 
-  <!-- OTR Certificate Modal -->
-  <div class="receipt-modal-backdrop" id="otrModal">
-    <div class="receipt-card" style="max-width:560px;">
-      <div class="receipt-header">
-        <div style="font-size:1.8rem;margin-bottom:4px;">🛡️ National Scholarship Portal</div>
-        <h3 style="font-size:1.15rem;margin-bottom:4px;">Official One-Time Registration (OTR) Slip</h3>
-        <p style="font-size:0.75rem;color:var(--text-muted);margin:0;">Government of India • Central e-KYC Verification
-          Wing</p>
-      </div>
+  <main class="relative z-10 max-w-6xl mx-auto px-gutter-lg pt-8 pb-16 grid lg:grid-cols-[290px_1fr] gap-gutter-xl items-start">
 
-      <div class="receipt-row">
-        <span class="receipt-label">Student ID</span>
-        <span class="receipt-value" style="font-weight:800;color:var(--primary);">12310656</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">OTR Number</span>
-        <span class="receipt-value" style="font-weight:800;color:#22c55e;">OTR-2026-12310656</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">Applicant Name</span>
-        <span class="receipt-value">Ravi Kumar</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">Aadhaar Linked</span>
-        <span class="receipt-value">XXXXXXXX4821 (e-KYC Verified)</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">Registration Date</span>
-        <span class="receipt-value">January 14, 2026</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">Institution Verified</span>
-        <span class="receipt-value">Govt Engineering College (AISHE: C-12894)</span>
-      </div>
-      <div class="receipt-row">
-        <span class="receipt-label">DBT Seeding</span>
-        <span class="receipt-value" style="color:#22c55e;">Enabled (State Bank of India)</span>
-      </div>
+    <!-- ─── LEFT SIDEBAR ─── -->
+    <aside class="flex flex-col gap-gutter-lg min-w-0">
 
-      <div
-        style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border-light);">
-        <div>
-          <div class="receipt-stamp">UIDAI VERIFIED</div>
-          <div style="font-size:0.68rem;color:var(--text-muted);margin-top:6px;">Digitally attested by NSP e-Governance
-            Authority</div>
-        </div>
-        <div style="text-align:center;">
-          <div style="font-size:2.2rem;">🏛️</div>
-          <div style="font-size:0.68rem;color:var(--text-muted);">Official Seal</div>
-        </div>
-      </div>
-
-      <div class="receipt-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:24px;">
-        <button class="btn btn-outline btn-sm" onclick="closeOtrModal()">Close</button>
-        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Upload Document Modal -->
-  <div class="modal-backdrop" id="uploadDocModal">
-    <div class="modal" style="max-width:500px;width:92%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3 style="font-size:1.15rem;margin:0;">📤 Upload to Document Wallet</h3>
-        <button class="modal-close" onclick="closeUploadDocModal()">✕</button>
-      </div>
-      <form id="docUploadForm" onsubmit="handleDocUpload(event)">
-        <div class="form-group" style="margin-bottom:14px;">
-          <label class="form-label">Document Type <span class="required">*</span></label>
-          <select class="form-control" id="uploadDocType" required>
-            <option value="Class 10 Marksheet">Class 10 Marksheet</option>
-            <option value="Class 12 Marksheet">Class 12 Marksheet</option>
-            <option value="Aadhaar Card">Aadhaar Card (Both sides)</option>
-            <option value="Income Certificate">Income Certificate (Current FY)</option>
-            <option value="Caste Certificate">Caste / Category Certificate</option>
-            <option value="College Bonafide">College Bonafide / Fee Receipt</option>
-            <option value="Bank Passbook">Bank Passbook Copy</option>
-          </select>
+      <!-- Student Identity Card -->
+      <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between text-body-sm bg-surface-container-low/75 border border-on-surface/10 rounded-md px-gutter-md py-gutter-xs">
+          <span class="text-on-surface-variant">Student ID</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="studentIdVal" class="font-mono text-tertiary">12310656</span>
+            <button type="button" onclick="copyStudentId()" class="text-secondary hover:text-on-surface" aria-label="Copy Student ID">
+              <span class="material-symbols-outlined text-body-md">content_copy</span>
+            </button>
+          </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:14px;">
-          <label class="form-label">Issuing Authority</label>
-          <input type="text" class="form-control" id="uploadDocAuth" placeholder="e.g. State Board, Tahsildar Office"
-            required value="State Board" />
+        <div class="flex items-center gap-gutter-md">
+          <div id="dashAvatar" class="w-12 h-12 rounded-full bg-surface-container-low border-2 border-tertiary/60 shadow-[0_0_20px_rgba(255,200,87,0.35)] flex items-center justify-center text-title-lg font-headline text-tertiary shrink-0">R</div>
+          <div class="min-w-0">
+            <div id="dashName" class="font-title text-title-md text-on-surface truncate">Ravi Kumar</div>
+            <div id="dashEmail" class="text-body-sm text-on-surface-variant truncate">ravi.kumar@example.com</div>
+          </div>
         </div>
 
-        <div class="file-upload" id="walletFileDrop" style="margin-bottom:18px;">
-          <div class="upload-icon">📁</div>
-          <p><span>Click or drag file here</span> (PDF, JPG, PNG)</p>
-          <p style="font-size:0.75rem;color:var(--text-muted);">Max file size: 5MB</p>
-          <input type="file" id="walletFileInput" style="display:none;" />
-        </div>
-
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="closeUploadDocModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">Save Document</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Loan Pre-Approval Modal -->
-  <div class="modal-backdrop" id="loanApplyModal">
-    <div class="modal" style="max-width:520px;width:92%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3 style="font-size:1.15rem;margin:0;">💳 Education Loan Pre-Approval</h3>
-        <button class="modal-close" onclick="closeLoanApplyModal()">✕</button>
+        <!-- Dashboard Navigation -->
+        <nav class="flex flex-col gap-gutter-xs pt-gutter-xs" aria-label="Dashboard sections">
+          <button type="button" class="dash-nav-btn active w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;overview&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-secondary">person</span>
+            <span>My Profile &amp; Overview</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;otr&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-success">verified_user</span>
+            <span>OTR Verify</span>
+            <span class="ml-auto px-gutter-xs rounded-full bg-success/15 text-success font-mono text-label-sm">Verified</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;wallet&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-secondary">folder_shared</span>
+            <span>My Document Wallet</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;loan&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-tertiary">calculate</span>
+            <span>Loan EMI Calculator</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;favorites&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-tertiary">favorite</span>
+            <span>My Favorites</span>
+            <span id="sidebarFavBadge" class="ml-auto px-gutter-xs rounded-full bg-tertiary/20 text-tertiary font-mono text-label-sm">2</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;assessment&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-secondary">analytics</span>
+            <span>My Assessment</span>
+            <span class="ml-auto font-mono text-label-sm text-success">94%</span>
+          </button>
+          <button type="button" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm" onclick="switchDashTab(&#39;grievances&#39;, this)">
+            <span class="material-symbols-outlined text-title-md text-on-primary-container">forum</span>
+            <span>Grievance Tracker</span>
+            <span id="sidebarGrvBadge" class="ml-auto px-gutter-xs rounded-full bg-primary/20 text-on-primary-container font-mono text-label-sm">1</span>
+          </button>
+          <a href="scholarships.html" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary">workspace_premium</span>
+            <span>Browse Scholarships</span>
+          </a>
+          <a href="contact.html" class="dash-nav-btn w-full px-gutter-md py-gutter-xs rounded-md border border-transparent text-left font-label text-label-sm text-on-surface-variant hover:text-on-surface flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-secondary">support_agent</span>
+            <span>Support &amp; Helpline</span>
+          </a>
+        </nav>
       </div>
-      <form id="loanApplyForm" onsubmit="handleLoanApply(event)">
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Selected Scheme</label>
-          <input type="text" class="form-control" id="loanSchemeName" readonly value="Vidya Lakshmi Scheme" />
-        </div>
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Required Loan Amount (₹)</label>
-          <input type="number" class="form-control" id="loanApplyAmount" required value="500000" />
-        </div>
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Annual Family Income (₹)</label>
-          <input type="number" class="form-control" id="loanApplyIncome" required value="250000" />
-        </div>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label class="form-label">Course / Degree</label>
-          <input type="text" class="form-control" id="loanApplyCourse" required value="B.Tech Computer Science" />
-        </div>
-        <div class="alert alert-info" style="font-size:0.78rem;margin-bottom:16px;">
-          ℹ️ Under CSIS guidelines, families with annual income ≤ ₹4.5 Lakhs qualify for <strong>100% government
-            interest subsidy</strong> during the course period.
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="closeLoanApplyModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">Submit Pre-Approval</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Add Award / Achievement Modal -->
-  <div class="modal-backdrop" id="addAwardModal">
-    <div class="modal" style="max-width:520px;width:92%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3 style="font-size:1.15rem;margin:0;">🏆 Add New Achievement / Honor</h3>
-        <button class="modal-close" onclick="closeAddAwardModal()">✕</button>
+      <!-- Upcoming Deadlines -->
+      <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs font-title text-title-md text-on-surface">
+          <span class="material-symbols-outlined text-tertiary">schedule</span>
+          <span>Upcoming Deadlines</span>
+        </div>
+        <div id="deadlineList" class="flex flex-col gap-gutter-xs text-body-sm">
+          <div class="p-gutter-sm rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <div class="text-on-surface truncate">Pre-Matric Scholarship for SC/ST</div>
+              <div class="text-on-surface-variant">Sep 30, 2026</div>
+            </div>
+            <span class="font-mono text-tertiary shrink-0">6d</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <div class="text-on-surface truncate">Begum Hazrat Mahal National</div>
+              <div class="text-on-surface-variant">Oct 10, 2026</div>
+            </div>
+            <span class="font-mono text-secondary shrink-0">16d</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <div class="text-on-surface truncate">Pragati Scholarship for Girls</div>
+              <div class="text-on-surface-variant">Oct 15, 2026</div>
+            </div>
+            <span class="font-mono text-secondary shrink-0">21d</span>
+          </div>
+        </div>
       </div>
-      <form id="awardForm" onsubmit="handleAddAward(event)">
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Honor / Award Title <span class="required">*</span></label>
-          <input type="text" class="form-control" id="awardTitle" required
-            placeholder="e.g. State Level Mathematics Olympiad 1st Rank" />
+
+    </aside>
+
+    <!-- ─── MAIN DASHBOARD CONTENT ─── -->
+    <div class="flex flex-col gap-gutter-xl min-w-0">
+
+      <!-- Overview Tab -->
+      <div id="dash-tab-overview" class="flex flex-col gap-gutter-xl">
+
+        <!-- Greeting + Profile Completion -->
+        <section class="dash-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h1 id="dashGreeting" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Good Afternoon, Ravi!
+              </h1>
+              <p class="text-body-md text-on-surface-variant mt-1">Here&#39;s your scholarship activity overview.</p>
+            </div>
+            <a href="scholarships.html" class="self-start px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm shadow-[0_0_20px_rgba(124,92,255,0.45)] hover:shadow-[0_0_28px_rgba(124,92,255,0.7)] transition-shadow">
+              + Apply More
+            </a>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-secondary/10 border border-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <div class="font-title text-title-md text-on-surface">Your profile is 80% complete</div>
+              <div class="text-body-sm text-on-surface-variant">Complete your profile to unlock more scholarship matches and improve your chances.</div>
+            </div>
+            <a href="profile.html" class="self-start sm:self-center px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm shrink-0">
+              Complete Now
+            </a>
+          </div>
+        </section>
+
+        <!-- 4 KPI Stat Cards -->
+        <section class="dash-reveal grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary">send</span>
+            <div id="statApplied" class="font-mono text-headline-md text-on-surface">3 / 5</div>
+            <div class="text-body-sm text-on-surface-variant">Applications (Max 5)</div>
+          </div>
+          <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-success">check_circle</span>
+            <div id="statApproved" class="font-mono text-headline-md text-success">1</div>
+            <div class="text-body-sm text-on-surface-variant">Approved</div>
+          </div>
+          <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-tertiary">hourglass_top</span>
+            <div id="statReview" class="font-mono text-headline-md text-tertiary">2</div>
+            <div class="text-body-sm text-on-surface-variant">Under Review</div>
+          </div>
+          <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-on-primary-container">bookmark</span>
+            <div id="statSaved" class="font-mono text-headline-md text-on-primary-container">2</div>
+            <div class="text-body-sm text-on-surface-variant">Bookmarked</div>
+          </div>
+        </section>
+
+        <!-- My Applications + 5-Application Quota -->
+        <section class="dash-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+                <span class="material-symbols-outlined">assignment</span>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">My Applications</h2>
+            </div>
+            <span id="dashQuotaBadge" class="px-gutter-md py-gutter-xs rounded-full bg-tertiary/15 border border-tertiary/40 text-tertiary font-mono text-label-sm">3/5 Applied</span>
+          </div>
+
+          <!-- Quota Progress Bar -->
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm">
+              <span class="font-label text-on-surface">Application Quota: You can apply for up to 5 scholarships only</span>
+              <span id="quotaProgressCount" class="font-mono text-tertiary">3 of 5 Used</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-on-surface/10 overflow-hidden">
+              <div id="quotaProgressBar" class="h-full rounded-full bg-gradient-to-r from-primary via-secondary to-tertiary shadow-[0_0_12px_rgba(34,211,238,0.65)]" style="width: 60%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+              <span id="quotaSlotsStatus">2 slots remaining for application</span>
+              <span>Maximum Allowed: 5</span>
+            </div>
+          </div>
+
+          <!-- Applications List -->
+          <div id="applicationsList" class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="celestial-emblem emblem-gold w-11 h-11 text-tertiary shrink-0">
+                  <span class="material-symbols-outlined">account_balance</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">National Merit Scholarship</h3>
+                  <p class="text-body-sm text-on-surface-variant">Government of India • Applied: 2026-08-10</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary/15 text-secondary font-label text-label-sm">Under Review</span>
+                <a href="scholarships.html" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60">View</a>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="celestial-emblem emblem-cyan w-11 h-11 text-secondary shrink-0">
+                  <span class="material-symbols-outlined">science</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Inspire Scholarship for Higher Education</h3>
+                  <p class="text-body-sm text-on-surface-variant">Dept. of Science &amp; Technology • Applied: 2026-07-22</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success/15 text-success font-label text-label-sm">Approved ✓</span>
+                <a href="scholarships.html" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60">View</a>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="celestial-emblem w-11 h-11 text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined">engineering</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Pragati Scholarship for Girls</h3>
+                  <p class="text-body-sm text-on-surface-variant">AICTE India • Applied: 2026-09-01</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary/15 text-tertiary font-label text-label-sm">Pending</span>
+                <a href="scholarships.html" class="px-gutter-md py-gutter-xs rounded-full border border-on-surface/20 text-on-surface font-label text-label-sm hover:border-secondary/60">View</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recommended for You -->
+        <section class="dash-reveal flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Recommended for You</h2>
+            <a href="scholarships.html" class="font-label text-label-sm text-secondary hover:underline">View All →</a>
+          </div>
+
+          <div id="recommendedGrid" class="grid sm:grid-cols-2 gap-gutter-md">
+            <article class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="celestial-emblem emblem-gold w-10 h-10 text-tertiary shrink-0">
+                  <span class="material-symbols-outlined">balance</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Pre-Matric Scholarship for SC/ST Students</h3>
+                  <p class="text-body-sm text-on-surface-variant">Ministry of Social Justice</p>
+                </div>
+              </div>
+              <div class="font-mono text-title-lg text-tertiary">₹25,000/year</div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-on-surface/10 text-body-sm text-on-surface-variant">
+                <span>Sep 30, 2026 • 280 seats left</span>
+                <a href="scholarships.html" class="font-label text-secondary hover:underline">Apply →</a>
+              </div>
+            </article>
+
+            <article class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+                  <span class="material-symbols-outlined">military_tech</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">PM Scholarship for Central Armed Police Forces</h3>
+                  <p class="text-body-sm text-on-surface-variant">Ministry of Home Affairs</p>
+                </div>
+              </div>
+              <div class="font-mono text-title-lg text-tertiary">₹36,000/year</div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-on-surface/10 text-body-sm text-on-surface-variant">
+                <span>Dec 1, 2026 • 1020 seats left</span>
+                <a href="scholarships.html" class="font-label text-secondary hover:underline">Apply →</a>
+              </div>
+            </article>
+
+            <article class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="celestial-emblem w-10 h-10 text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined">landscape</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Ishan Uday Scholarship for NE Students</h3>
+                  <p class="text-body-sm text-on-surface-variant">University Grants Commission</p>
+                </div>
+              </div>
+              <div class="font-mono text-title-lg text-tertiary">₹54,000/year</div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-on-surface/10 text-body-sm text-on-surface-variant">
+                <span>Nov 30, 2026 • 6800 seats left</span>
+                <a href="scholarships.html" class="font-label text-secondary hover:underline">Apply →</a>
+              </div>
+            </article>
+
+            <article class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+                  <span class="material-symbols-outlined">local_hospital</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Tata Trusts Medical &amp; Healthcare Scholarship</h3>
+                  <p class="text-body-sm text-on-surface-variant">Sir Ratan Tata Trusts</p>
+                </div>
+              </div>
+              <div class="font-mono text-title-lg text-tertiary">₹1,20,000/year</div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-on-surface/10 text-body-sm text-on-surface-variant">
+                <span>Oct 25, 2026 • 560 seats left</span>
+                <a href="scholarships.html" class="font-label text-secondary hover:underline">Apply →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="dash-reveal glass-card rounded-xl p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs font-headline text-headline-md text-on-surface">
+              <span class="material-symbols-outlined text-tertiary">notifications</span>
+              <h2>Notifications</h2>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary/20 text-on-primary-container font-label text-label-sm">3 new</span>
+          </div>
+          <div id="notifList" class="flex flex-col gap-gutter-xs text-body-sm">
+            <div class="p-gutter-md rounded-md bg-surface-container-low/75 border border-success/30 flex items-center justify-between gap-gutter-sm">
+              <span class="text-on-surface">Your INSPIRE Scholarship application was Approved!</span>
+              <span class="text-on-surface-variant shrink-0">2 hours ago</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+              <span class="text-on-surface">National Merit Scholarship deadline in 30 days. Don&#39;t forget to apply!</span>
+              <span class="text-on-surface-variant shrink-0">1 day ago</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+              <span class="text-on-surface">Pragati Scholarship status updated to Under Review.</span>
+              <span class="text-on-surface-variant shrink-0">3 days ago</span>
+            </div>
+            <div class="p-gutter-md rounded-md bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between gap-gutter-sm">
+              <span class="text-on-surface">New scholarship added: PM CARES Scholarship — check eligibility.</span>
+              <span class="text-on-surface-variant shrink-0">1 week ago</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Document Wallet Tab -->
+      <div id="dash-tab-wallet" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <h2 class="font-headline text-headline-md text-on-surface">My Document Wallet</h2>
+        <p class="text-body-md text-on-surface-variant">Store verified PDF/JPG/PNG copies of your marksheets, Aadhaar, and income certificates (max 5MB).</p>
+        <div id="walletDocsGrid" class="grid sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between">
+            <div>
+              <div class="font-title text-title-md text-on-surface">Class 12 Marksheet</div>
+              <div class="text-body-sm text-success">Verified • CBSE</div>
+            </div>
+            <span class="material-symbols-outlined text-success">verified</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex items-center justify-between">
+            <div>
+              <div class="font-title text-title-md text-on-surface">Income Certificate (Current FY)</div>
+              <div class="text-body-sm text-secondary">Uploaded • Tehsildar</div>
+            </div>
+            <span class="material-symbols-outlined text-secondary">description</span>
+          </div>
         </div>
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Issuing Authority / Organization <span class="required">*</span></label>
-          <input type="text" class="form-control" id="awardOrg" required
-            placeholder="e.g. Science Olympiad Foundation / State Board" />
+      </div>
+
+      <!-- Favorites Tab -->
+      <div id="dash-tab-favorites" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <h2 class="font-headline text-headline-md text-on-surface">My Favorites</h2>
+        <div id="favoritesListGrid" class="grid sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="font-title text-title-md text-on-surface">PM Scholarship for Central Armed Police Forces</div>
+            <div class="font-mono text-tertiary mt-1">₹36,000/year</div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="font-title text-title-md text-on-surface">National Merit Scholarship</div>
+            <div class="font-mono text-tertiary mt-1">₹75,000/year</div>
+          </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      </div>
+
+      <!-- Assessment Tab -->
+      <div id="dash-tab-assessment" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <h2 class="font-headline text-headline-md text-on-surface">My Assessment</h2>
+        <div class="grid sm:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">Match Score</div>
+            <div id="assessScoreNum" class="font-mono text-headline-md text-success">94%</div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">Estimated Grant</div>
+            <div id="assessGrantNum" class="font-mono text-headline-md text-tertiary">₹1,35,000</div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">Eligible Schemes</div>
+            <div id="assessSchemesNum" class="font-mono text-headline-md text-secondary">9</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTR Verify Tab -->
+      <div id="dash-tab-otr" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="celestial-emblem emblem-cyan w-10 h-10 text-secondary shrink-0">
+              <span class="material-symbols-outlined">verified_user</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">NSP OTR &amp; Aadhaar e-KYC Verify</h2>
+              <p class="text-body-sm text-on-surface-variant">Verify your One-Time Registration (OTR) and DBT bank seeding status.</p>
+            </div>
+          </div>
+          <span id="otrStatusPill" class="px-gutter-md py-gutter-xs rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">OTR Active</span>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">OTR Reference ID</div>
+            <div id="otrRefValue" class="font-mono text-title-md text-tertiary mt-1">NSP-2026-KA-88412</div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">Aadhaar FaceAuth</div>
+            <div class="font-label text-title-md text-success mt-1">Completed</div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div class="text-body-sm text-on-surface-variant">NPCI / DBT Mapper</div>
+            <div class="font-label text-title-md text-secondary mt-1">Bank Linked</div>
+          </div>
+        </div>
+
+        <form id="otrVerifyForm" class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row gap-gutter-sm items-end">
+          <div class="flex-1 w-full">
+            <label for="otrInput" class="block font-label text-label-sm text-on-surface mb-1">Re-verify OTR Number or Aadhaar Last 4 Digits</label>
+            <input id="otrInput" type="text" value="NSP-2026-KA-88412" class="font-mono w-full rounded-lg bg-surface-container/80 border border-on-surface/15 px-gutter-md py-gutter-xs text-body-md text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="submit" class="px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">Verify Now</button>
+        </form>
+        <p id="otrVerifyMsg" class="text-body-sm text-success hidden">OTR number verified against National Scholarship Portal records.</p>
+      </div>
+
+      <!-- Education Loan EMI Calculator Tab -->
+      <div id="dash-tab-loan" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="celestial-emblem emblem-gold w-10 h-10 text-tertiary shrink-0">
+              <span class="material-symbols-outlined">calculate</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Education Loan EMI Calculator</h2>
+              <p class="text-body-sm text-on-surface-variant">Estimate monthly repayments alongside Central Sector Interest Subsidy (CSIS).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-gutter-lg items-start">
+          <div class="flex flex-col gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10">
+            <div>
+              <div class="flex justify-between text-body-sm mb-1">
+                <label for="loanAmountRange" class="font-label text-on-surface">Loan Amount</label>
+                <span id="loanAmountLabel" class="font-mono text-tertiary">₹5,00,000</span>
+              </div>
+              <input id="loanAmountRange" type="range" min="100000" max="2500000" step="50000" value="500000" class="w-full accent-primary">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-body-sm mb-1">
+                <label for="loanTenureRange" class="font-label text-on-surface">Repayment Tenure (Years)</label>
+                <span id="loanTenureLabel" class="font-mono text-secondary">7 Years</span>
+              </div>
+              <input id="loanTenureRange" type="range" min="1" max="15" step="1" value="7" class="w-full accent-secondary">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-body-sm mb-1">
+                <label for="loanRateRange" class="font-label text-on-surface">Interest Rate (% p.a.)</label>
+                <span id="loanRateLabel" class="font-mono text-on-primary-container">9.5%</span>
+              </div>
+              <input id="loanRateRange" type="range" min="6" max="14" step="0.25" value="9.5" class="w-full accent-tertiary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="p-gutter-lg rounded-lg bg-surface-container-low/80 border border-secondary/30 flex flex-col gap-gutter-xs">
+              <div class="text-body-sm text-on-surface-variant">Estimated Monthly EMI</div>
+              <div id="calcEmiDisplay" class="font-mono text-display-sm text-tertiary">₹8,172</div>
+              <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-gutter-xs border-t border-on-surface/10">
+                <span>Total Payment (Principal + Interest)</span>
+                <span id="calcTotalPayment" class="font-mono text-on-surface">₹6,86,448</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-secondary/10 border border-secondary/30 text-body-sm text-on-surface-variant flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary shrink-0">info</span>
+              <div>
+                <span class="font-label text-on-surface">CSIS Interest Subsidy:</span> Students with annual family income under ₹4.5 Lakh qualify for full interest subsidy during the course + 1 year moratorium.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grievance Tracker Tab -->
+      <div id="dash-tab-grievances" class="hidden flex-col gap-gutter-lg glass-card rounded-xl p-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="celestial-emblem w-10 h-10 text-on-primary-container shrink-0">
+            <span class="material-symbols-outlined">forum</span>
+          </span>
           <div>
-            <label class="form-label">Year Awarded</label>
-            <input type="number" class="form-control" id="awardYear" required value="2025" min="2018" max="2027" />
+            <h2 class="font-headline text-headline-md text-on-surface">Grievance &amp; Ticket Tracker</h2>
+            <p class="text-body-sm text-on-surface-variant">Raise payment, verification, or portal issues and track resolution status.</p>
           </div>
+        </div>
+
+        <form id="grievanceForm" class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 grid sm:grid-cols-2 gap-gutter-md">
           <div>
-            <label class="form-label">Category</label>
-            <select class="form-control" id="awardCategory">
-              <option value="Academic Merit">Academic Merit</option>
-              <option value="Science & Research">Science & Research</option>
-              <option value="Innovation & Tech">Innovation & Tech</option>
-              <option value="Sports & Athletics">Sports & Athletics</option>
-              <option value="Leadership & Social">Leadership & Social</option>
+            <label for="grvCategory" class="block font-label text-label-sm text-on-surface mb-1">Issue Category</label>
+            <select id="grvCategory" class="w-full rounded-lg bg-surface-container/80 border border-on-surface/15 px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="DBT Payment Delay">DBT Payment Delay</option>
+              <option value="Institute Verification">Institute Verification Pending</option>
+              <option value="Document Rejection">Document Rejection Query</option>
+              <option value="OTR / Portal Error">OTR / Portal Error</option>
             </select>
           </div>
-        </div>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label class="form-label">Credential / Certificate ID (Optional)</label>
-          <input type="text" class="form-control" id="awardHash" placeholder="e.g. CERT-2025-SOF-889" />
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="closeAddAwardModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">Save Credential</button>
-        </div>
-      </form>
-    </div>
-  </div>
+          <div>
+            <label for="grvScheme" class="block font-label text-label-sm text-on-surface mb-1">Scheme Name</label>
+            <input id="grvScheme" type="text" required placeholder="e.g. National Merit Scholarship" class="w-full rounded-lg bg-surface-container/80 border border-on-surface/15 px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="grvSubject" class="block font-label text-label-sm text-on-surface mb-1">Subject</label>
+            <input id="grvSubject" type="text" required placeholder="Brief summary of the issue" class="w-full rounded-lg bg-surface-container/80 border border-on-surface/15 px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="grvDetails" class="block font-label text-label-sm text-on-surface mb-1">Details</label>
+            <textarea id="grvDetails" rows="2" required placeholder="Include application ID or bank reference..." class="w-full rounded-lg bg-surface-container/80 border border-on-surface/15 px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Submit Grievance</button>
+          </div>
+        </form>
 
-  <!-- Lodge Grievance Modal -->
-  <div class="modal-backdrop" id="lodgeGrievanceModal">
-    <div class="modal" style="max-width:540px;width:92%;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3 style="font-size:1.15rem;margin:0;">⚖️ Lodge Grievance / Redressal Appeal</h3>
-        <button class="modal-close" onclick="closeLodgeGrievanceModal()">✕</button>
+        <div id="grievanceTicketsList" class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-mono text-label-sm text-tertiary">#GRV-2026-409</span>
+                <span class="font-title text-title-md text-on-surface">Institute Bonafide Verification Delay</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant">National Merit Scholarship • Submitted Aug 18, 2026</p>
+            </div>
+            <span class="self-start sm:self-center px-gutter-sm py-gutter-xs rounded-full bg-secondary/15 text-secondary font-label text-label-sm">In Progress</span>
+          </div>
+        </div>
       </div>
-      <form id="grievanceForm" onsubmit="handleLodgeGrievance(event)">
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Grievance Category <span class="required">*</span></label>
-          <select class="form-control" id="grvCategory" required>
-            <option value="DBT & Payment Delay">DBT Direct Bank Transfer Delay</option>
-            <option value="Institutional Verification">College Nodal Officer Verification Issue</option>
-            <option value="Document Discrepancy">Document Rejection Appeal</option>
-            <option value="Merit List Appeal">Merit Cutoff & Ranking Inquiry</option>
-            <option value="Technical Glitch">Portal / OTR Technical Error</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Concerned Scheme / Application</label>
-          <input type="text" class="form-control" id="grvScheme" required
-            value="Inspire Scholarship for Higher Education" />
-        </div>
-        <div class="form-group" style="margin-bottom:12px;">
-          <label class="form-label">Grievance Subject <span class="required">*</span></label>
-          <input type="text" class="form-control" id="grvSubject" required
-            placeholder="Brief description of the problem" />
-        </div>
-        <div class="form-group" style="margin-bottom:16px;">
-          <label class="form-label">Detailed Complaint & Context <span class="required">*</span></label>
-          <textarea class="form-control" id="grvDetails" rows="3" required
-            placeholder="Provide details, bank transaction dates, or specific errors..."></textarea>
-        </div>
-        <div class="alert alert-info" style="font-size:0.78rem;margin-bottom:16px;">
-          ⏱️ Under NSP Public Grievance Charter, you will receive an official acknowledgment and response from the Nodal
-          Officer within <strong>5 working days</strong>.
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="closeLodgeGrievanceModal()">Cancel</button>
-          <button type="submit" class="btn btn-primary btn-sm">Submit Grievance</button>
-        </div>
-      </form>
+
+    </div>
+
+  </main>
+
+  <!-- ─── FOOTER (Shared App Shell) ─── -->
+  <footer class="relative z-10 border-t border-on-surface/10 bg-surface-container-low/80 backdrop-blur-xl pt-12 pb-24 px-gutter-lg">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl mb-10">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-on-surface">
+          <span class="celestial-emblem emblem-gold w-9 h-9 text-tertiary">
+            <span class="material-symbols-outlined">school</span>
+          </span>
+          <span>ScholarBridge</span>
+        </a>
+        <p class="text-body-sm text-on-surface-variant">
+          Empowering students from all backgrounds to access education funding and achieve their academic dreams.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Scholarships</h3>
+        <a href="scholarships.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Browse All</a>
+        <a href="scholarships.html?cat=merit" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Merit-Based</a>
+        <a href="scholarships.html?cat=women" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">For Girls</a>
+        <a href="scholarships.html?cat=reserved" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">SC/ST/OBC</a>
+        <a href="scholarships.html?cat=science" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Science</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Platform</h3>
+        <a href="eligibility.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Check Eligibility</a>
+        <a href="dashboard.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Applications</a>
+        <a href="profile.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">My Profile</a>
+        <a href="faq.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">FAQ</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Get Help</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface mb-gutter-xs">Community</h3>
+        <a href="index.html#how-it-works" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a>
+        <a href="index.html#testimonials" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Success Stories</a>
+        <a href="contact.html" class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors">Support</a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-gutter-lg border-t border-on-surface/10 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+      <p class="text-balance">© 2026 ScholarBridge. Empowering students across India.</p>
+      <p>Every student has a star to reach</p>
+    </div>
+  </footer>
+
+  <!-- ─── FLOATING CHATBOT (Preserved IDs) ─── -->
+  <button id="scholarChatLauncher" type="button" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_0_28px_rgba(124,92,255,0.6)] flex items-center justify-center hover:scale-105 transition-transform" aria-label="Open ScholarBridge Assistant">
+    <span class="material-symbols-outlined">chat</span>
+  </button>
+
+  <div id="scholarChatbot" class="hidden fixed bottom-24 right-6 z-50 w-80 sm:w-96 rounded-xl glass-card overflow-hidden">
+    <div class="px-gutter-md py-gutter-sm bg-surface-container-high/80 border-b border-on-surface/10 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+        <span class="font-title text-title-md text-on-surface">ScholarBridge Guide</span>
+      </div>
+      <button id="chatCloseBtn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close chat">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="chatMessages" class="p-gutter-md h-64 overflow-y-auto flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant">
+      <div class="p-gutter-sm rounded-md bg-surface-container/70 border border-on-surface/10">
+        Ask me about eligibility, deadlines, or documents needed for any scholarship.
+      </div>
+    </div>
+    <div class="p-gutter-sm border-t border-on-surface/10 flex items-center gap-gutter-xs">
+      <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 bg-surface-container-low/80 border border-on-surface/15 rounded-full px-gutter-md py-gutter-xs text-body-sm text-on-surface focus:outline-none focus:border-secondary focus-visible:ring-2 focus-visible:ring-primary">
+      <button id="chatSendBtn" type="button" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Send message">
+        <span class="material-symbols-outlined text-title-md">send</span>
+      </button>
     </div>
   </div>
 
-  <script src="js/firebase-config.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/language.js"></script>
-  <script src="js/chatbot.js"></script>
+  <!-- ─── DASHBOARD LOGIC + CELESTIAL COMETS + SCROLL EFFECTS ─── -->
   <script>
-    // Tab Switching Handler
-    window.switchDashTab = (tabName, btnEl) => {
-      document.querySelectorAll('.dash-tab-pane').forEach(p => p.style.display = 'none');
-      const target = document.getElementById(`dash-tab-${tabName}`);
-      if (target) target.style.display = 'block';
+    function copyStudentId() {
+      const id = document.getElementById('studentIdVal')?.textContent || '12310656';
+      if (navigator.clipboard) navigator.clipboard.writeText(id).catch(() => {});
+    }
 
-      document.querySelectorAll('.dash-nav-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-
-      if (tabName === 'wallet') renderWalletDocs();
-      if (tabName === 'loan') updateLoanCalculator();
-      if (tabName === 'favorites') renderFavoritesTab();
-      if (tabName === 'stream') renderStreamTab();
-      if (tabName === 'assessment') renderAssessmentTab();
-      if (tabName === 'awards') renderAwardsTab();
-      if (tabName === 'grievances') renderGrievanceTab();
-
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-    };
-
-    // Copy Student ID
-    window.copyStudentId = () => {
-      const id = document.getElementById('studentIdVal').textContent.trim();
-      navigator.clipboard.writeText(id).then(() => {
-        showToast(`Student ID (${id}) copied to clipboard! 📋`, 'success', 2500);
+    function switchDashTab(tab, btn) {
+      ['overview', 'otr', 'wallet', 'loan', 'favorites', 'assessment', 'grievances'].forEach(t => {
+        const el = document.getElementById(`dash-tab-${t}`);
+        if (el) {
+          el.classList.toggle('hidden', t !== tab);
+          el.classList.toggle('flex', t === tab);
+        }
       });
-    };
+      document.querySelectorAll('.dash-nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
 
-    // OTR Modal Controls
-    window.openOtrModal = () => {
-      const modal = document.getElementById('otrModal');
-      if (modal) modal.classList.add('open');
-    };
-    window.closeOtrModal = () => {
-      const modal = document.getElementById('otrModal');
-      if (modal) modal.classList.remove('open');
-    };
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = window.innerWidth < 768;
 
-    // Document Wallet Functions
-    window.renderWalletDocs = () => {
-      const grid = document.getElementById('walletDocsGrid');
-      if (!grid) return;
-      const docs = getWalletDocuments();
+      document.addEventListener('DOMContentLoaded', () => {
+        // OTR Verify Form
+        document.getElementById('otrVerifyForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('otrInput')?.value.trim();
+          if (val) {
+            const refEl = document.getElementById('otrRefValue');
+            if (refEl) refEl.textContent = val;
+            document.getElementById('otrVerifyMsg')?.classList.remove('hidden');
+          }
+        });
 
-      grid.innerHTML = docs.map(d => `
-    <div class="doc-card fade-in">
-      <div class="doc-card-top">
-        <div class="doc-card-icon">${d.icon || '📄'}</div>
-        <span class="badge ${d.status === 'verified' ? 'badge-green' : 'badge-gold'}">
-          ${d.status === 'verified' ? '✓ Verified' : '⏳ Pending'}
-        </span>
-      </div>
-      <h5 style="font-size:0.92rem;margin-bottom:4px;line-height:1.3;">${d.title}</h5>
-      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">
-        🏢 ${d.authority} • ${d.size}
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-light);padding-top:12px;margin-top:auto;">
-        <span style="font-size:0.75rem;color:var(--text-muted);">Updated: ${d.date}</span>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:0.75rem;" onclick="previewDocument('${d.title}')">View</button>
-          <button class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:0.75rem;" onclick="showToast('Downloading ${d.title}... 📥','info',2000)">Download</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-    };
+        // Education Loan EMI Calculator
+        const amtEl = document.getElementById('loanAmountRange');
+        const tenEl = document.getElementById('loanTenureRange');
+        const rateEl = document.getElementById('loanRateRange');
+        function updateLoanCalc() {
+          if (!amtEl || !tenEl || !rateEl) return;
+          const P = Number(amtEl.value);
+          const years = Number(tenEl.value);
+          const annualRate = Number(rateEl.value);
+          const r = annualRate / 12 / 100;
+          const n = years * 12;
+          const emi = r > 0 ? Math.round((P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : Math.round(P / n);
+          const total = emi * n;
+          document.getElementById('loanAmountLabel').textContent = `₹${P.toLocaleString('en-IN')}`;
+          document.getElementById('loanTenureLabel').textContent = `${years} Year${years > 1 ? 's' : ''}`;
+          document.getElementById('loanRateLabel').textContent = `${annualRate}%`;
+          document.getElementById('calcEmiDisplay').textContent = `₹${emi.toLocaleString('en-IN')}`;
+          document.getElementById('calcTotalPayment').textContent = `₹${total.toLocaleString('en-IN')}`;
+        }
+        [amtEl, tenEl, rateEl].forEach(el => el?.addEventListener('input', updateLoanCalc));
+        updateLoanCalc();
 
-    window.syncDigiLocker = () => {
-      showToast('Connecting to DigiLocker (e-Pramaan Gateway)... 🔄', 'info', 2000);
-      setTimeout(() => {
-        showToast('DigiLocker sync complete! 6 documents updated & verified ✅', 'success', 3500);
-        renderWalletDocs();
-      }, 1800);
-    };
+        // Grievance Tracker Form
+        let grvCount = 1;
+        document.getElementById('grievanceForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cat = document.getElementById('grvCategory')?.value || 'General';
+          const scheme = document.getElementById('grvScheme')?.value.trim() || 'Scholarship Scheme';
+          const subj = document.getElementById('grvSubject')?.value.trim() || 'New Grievance';
+          const list = document.getElementById('grievanceTicketsList');
+          if (list) {
+            grvCount += 1;
+            const ticketId = `#GRV-2026-${409 + grvCount}`;
+            const item = document.createElement('div');
+            item.className = 'p-gutter-md rounded-lg bg-surface-container-low/75 border border-on-surface/10 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm';
+            item.innerHTML = `<div><div class="flex items-center gap-gutter-xs"><span class="font-mono text-label-sm text-tertiary">${ticketId}</span><span class="font-title text-title-md text-on-surface"></span></div><p class="text-body-sm text-on-surface-variant"></p></div><span class="self-start sm:self-center px-gutter-sm py-gutter-xs rounded-full bg-tertiary/15 text-tertiary font-label text-label-sm">Open</span>`;
+            item.querySelector('.font-title').textContent = subj;
+            item.querySelector('p').textContent = `${scheme} • ${cat} • Just now`;
+            list.prepend(item);
+            const badge = document.getElementById('sidebarGrvBadge');
+            if (badge) badge.textContent = String(grvCount);
+            e.target.reset();
+          }
+        });
 
-    window.openUploadDocModal = () => {
-      const modal = document.getElementById('uploadDocModal');
-      if (modal) modal.classList.add('open');
-    };
-    window.closeUploadDocModal = () => {
-      const modal = document.getElementById('uploadDocModal');
-      if (modal) modal.classList.remove('open');
-    };
+        // Mobile nav toggle
+        document.getElementById('navMobileBtn')?.addEventListener('click', () => {
+          const menu = document.getElementById('mobileMenu');
+          menu?.classList.toggle('hidden');
+          menu?.classList.toggle('flex');
+        });
 
-    window.handleDocUpload = (e) => {
-      e.preventDefault();
-      const type = document.getElementById('uploadDocType').value;
-      const auth = document.getElementById('uploadDocAuth').value || 'State Authority';
-      const newDoc = {
-        id: 'doc_' + Date.now(),
-        title: type,
-        type: 'User Upload',
-        date: new Date().toISOString().split('T')[0],
-        status: 'verified',
-        authority: auth,
-        icon: type.includes('Marksheet') ? '🎓' : type.includes('Aadhaar') ? '💳' : '📄',
-        size: '1.1 MB'
-      };
-      saveWalletDocument(newDoc);
-      closeUploadDocModal();
-      showToast(`"${type}" uploaded to Document Wallet! 🎉`, 'success', 3500);
-      renderWalletDocs();
-    };
+        // Language dropdown toggle
+        const langBtn = document.getElementById('langDropdownBtn');
+        const langMenu = document.getElementById('langDropdownMenu');
+        langBtn?.addEventListener('click', () => {
+          const open = !langMenu.classList.contains('hidden');
+          langMenu.classList.toggle('hidden');
+          langBtn.setAttribute('aria-expanded', String(!open));
+        });
 
-    window.previewDocument = (name) => {
-      showToast(`Opening preview for ${name} (DigiLocker Certified) 📜`, 'info', 2500);
-    };
+        // Chatbot toggle
+        const chatLauncher = document.getElementById('scholarChatLauncher');
+        const chatWindow = document.getElementById('scholarChatbot');
+        const chatClose = document.getElementById('chatCloseBtn');
+        chatLauncher?.addEventListener('click', () => chatWindow?.classList.toggle('hidden'));
+        chatClose?.addEventListener('click', () => chatWindow?.classList.add('hidden'));
 
-    // Education Loan Calculator
-    window.updateLoanCalculator = () => {
-      const amount = Number(document.getElementById('loanAmountRange').value);
-      const tenure = Number(document.getElementById('loanTenureRange').value);
-      const rate = Number(document.getElementById('loanRateRange').value);
+        // Cursor glow
+        const glow = document.getElementById('cursorGlow');
+        if (glow && !reducedMotion && !isMobile) {
+          window.addEventListener('pointermove', (e) => {
+            glow.style.opacity = '1';
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }, { passive: true });
+        }
 
-      document.getElementById('loanAmountVal').textContent = '₹' + amount.toLocaleString('en-IN');
-      document.getElementById('loanTenureVal').textContent = `${tenure} Year${tenure > 1 ? 's' : ''}`;
-      document.getElementById('loanRateVal').textContent = `${rate.toFixed(2)}%`;
+        // Scroll Comet Progress Bar
+        const scrollCometFill = document.getElementById('scrollCometFill');
+        function updateScrollProgress() {
+          if (!scrollCometFill) return;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+          scrollCometFill.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
 
-      const calc = calculateLoanEMI(amount, rate, tenure);
-      document.getElementById('calcEmiDisplay').textContent = '₹' + calc.emi.toLocaleString('en-IN');
-      document.getElementById('calcTotalPayment').textContent = `Total Payment: ₹${calc.totalPayment.toLocaleString('en-IN')} (Interest: ₹${calc.totalInterest.toLocaleString('en-IN')})`;
-    };
+        // GSAP ScrollTrigger Choreography
+        if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.utils.toArray('.dash-reveal').forEach((card) => {
+            gsap.from(card, {
+              y: 22,
+              scale: 0.985,
+              duration: 0.55,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+            });
+          });
+        }
+      });
 
-    window.openLoanApplyModal = (schemeName) => {
-      if (schemeName) document.getElementById('loanSchemeName').value = schemeName;
-      const currentAmt = document.getElementById('loanAmountRange') ? document.getElementById('loanAmountRange').value : 500000;
-      document.getElementById('loanApplyAmount').value = currentAmt;
-      const modal = document.getElementById('loanApplyModal');
-      if (modal) modal.classList.add('open');
-    };
+      // Canvas 3-Layer Starfield Parallax + Scroll-Warp Streaks + Frequent Golden Comets
+      const canvas = document.getElementById('celestialCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, stars = [], comets = [], sparks = [], animId = null;
+        let starAlpha = reducedMotion ? 1 : 0;
+        let currentScrollY = window.scrollY || 0;
+        let lastScrollY = currentScrollY;
+        let scrollVelocity = 0;
+        let lastMilestone = 0;
 
-    window.closeLoanApplyModal = () => {
-      const modal = document.getElementById('loanApplyModal');
-      if (modal) modal.classList.remove('open');
-    };
+        window.addEventListener('scroll', () => {
+          currentScrollY = window.scrollY || 0;
+          const delta = currentScrollY - lastScrollY;
+          scrollVelocity = Math.max(-28, Math.min(28, scrollVelocity + delta * 0.35));
+          lastScrollY = currentScrollY;
 
-    window.handleLoanApply = (e) => {
-      e.preventDefault();
-      const scheme = document.getElementById('loanSchemeName').value;
-      const amt = document.getElementById('loanApplyAmount').value;
-      closeLoanApplyModal();
-      showToast(`Pre-approval request for ₹${Number(amt).toLocaleString('en-IN')} submitted under ${scheme}! Reference: #LN-2026-${Math.floor(1000 + Math.random() * 9000)} 🎉`, 'success', 5000);
-    };
+          const milestone = Math.floor(currentScrollY / 650);
+          if (!reducedMotion && milestone > lastMilestone) {
+            lastMilestone = milestone;
+            if (!document.hidden) spawnComet(true);
+          }
+        }, { passive: true });
 
-    // Favorites Tab Renderer
-    window.renderFavoritesTab = () => {
-      const grid = document.getElementById('favoritesListGrid');
-      const badge = document.getElementById('sidebarFavBadge');
-      const statSaved = document.getElementById('statSaved');
-      const favIds = getFavoriteScholarships();
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = isMobile ? 75 : 170;
+          stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: (i % 3 === 0) ? 1.7 : (i % 2 === 0 ? 1.1 : 0.7),
+            layer: (i % 3) + 1,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
 
-      if (badge) badge.textContent = favIds.length;
-      if (statSaved) statSaved.textContent = favIds.length;
+        function spawnComet(fromTop) {
+          const startX = fromTop ? Math.random() * w * 0.85 : Math.random() * w * 0.55;
+          const startY = fromTop ? -25 : Math.random() * h * 0.25 - 20;
+          comets.push({
+            x: startX,
+            y: startY,
+            vx: Math.random() * 3.0 + 3.6,
+            vy: Math.random() * 2.4 + 3.0,
+            tail: Math.random() * 14 + 22,
+            life: 1
+          });
+        }
 
-      if (!grid) return;
-      const favScholarships = AppState.scholarships.filter(s => favIds.includes(s.id));
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          if (starAlpha < 1) starAlpha = Math.min(1, starAlpha + 0.025);
+          scrollVelocity *= 0.88;
 
-      if (favScholarships.length === 0) {
-        grid.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1;">
-        <div class="empty-icon">🤍</div>
-        <h3>No Favorites Saved Yet</h3>
-        <p>Click the heart icon on any scholarship card to save it here for quick access.</p>
-        <a href="scholarships.html" class="btn btn-primary">Browse Scholarships</a>
-      </div>
-    `;
-        return;
+          const now = Date.now() * 0.0015;
+          for (const s of stars) {
+            const twinkle = 0.55 + 0.45 * Math.sin(now + s.phase);
+            const parallaxY = ((s.y - currentScrollY * s.layer * 0.12) % h + h) % h;
+            const color = s.layer === 3
+              ? `rgba(255, 200, 87, ${0.75 * twinkle * starAlpha})`
+              : `rgba(240, 239, 255, ${0.65 * twinkle * starAlpha})`;
+
+            if (!reducedMotion && Math.abs(scrollVelocity) > 1.2) {
+              const streak = scrollVelocity * s.layer * 0.9;
+              ctx.strokeStyle = color;
+              ctx.lineWidth = s.r * 1.1;
+              ctx.beginPath();
+              ctx.moveTo(s.x, parallaxY);
+              ctx.lineTo(s.x, parallaxY + streak);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(s.x, parallaxY, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reducedMotion) {
+            for (let i = comets.length - 1; i >= 0; i--) {
+              const c = comets[i];
+              c.x += c.vx;
+              c.y += c.vy;
+              c.life -= 0.0055;
+
+              if (Math.random() < 0.45 && sparks.length < (isMobile ? 40 : 90)) {
+                sparks.push({
+                  x: c.x,
+                  y: c.y,
+                  vx: (Math.random() - 0.5) * 1.4 - c.vx * 0.15,
+                  vy: (Math.random() - 0.5) * 1.4 - c.vy * 0.15,
+                  life: 0.9,
+                  r: Math.random() * 1.4 + 0.7
+                });
+              }
+
+              const tx = c.x - c.vx * c.tail;
+              const ty = c.y - c.vy * c.tail;
+              const grad = ctx.createLinearGradient(c.x, c.y, tx, ty);
+              grad.addColorStop(0, `rgba(255, 243, 209, ${c.life})`);
+              grad.addColorStop(0.25, `rgba(255, 200, 87, ${c.life * 0.85})`);
+              grad.addColorStop(0.6, `rgba(34, 211, 238, ${c.life * 0.45})`);
+              grad.addColorStop(1, 'rgba(124, 92, 255, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.moveTo(c.x, c.y);
+              ctx.lineTo(tx, ty);
+              ctx.stroke();
+
+              ctx.fillStyle = `rgba(255, 243, 209, ${c.life})`;
+              ctx.beginPath();
+              ctx.arc(c.x, c.y, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (c.life <= 0 || c.x > w + 140 || c.y > h + 140) {
+                comets.splice(i, 1);
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.life -= 0.03;
+              ctx.fillStyle = `rgba(255, 200, 87, ${Math.max(0, p.life)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+              if (p.life <= 0) sparks.splice(i, 1);
+            }
+          }
+
+          if (!reducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (!reducedMotion) {
+          const burst = isMobile ? 3 : 6;
+          for (let i = 0; i < burst; i++) {
+            setTimeout(() => { if (!document.hidden) spawnComet(i % 2 === 0); }, i * 240);
+          }
+          setInterval(() => {
+            if (!document.hidden) spawnComet(true);
+          }, isMobile ? 1400 : 850);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !animId) draw();
+            else if (document.hidden && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+        }
+        draw();
       }
-
-      grid.innerHTML = favScholarships.map(s => createScholarshipCard(s)).join('');
-      initScrollAnimations();
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const user = AppState.mockUser;
-      const userApps = getUserApplications();
-      const maxLimit = window.MAX_SCHOLARSHIP_APPLICATIONS || 5;
-
-      // Update UI with user info
-      const initial = user.name.charAt(0).toUpperCase();
-      document.getElementById('dashAvatar').textContent = initial;
-      document.getElementById('dashName').textContent = user.name;
-      document.getElementById('dashEmail').textContent = user.email;
-
-      // Greeting
-      const hour = new Date().getHours();
-      const greet = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
-      document.getElementById('dashGreeting').textContent = `${greet}, ${user.name.split(' ')[0]}! 👋`;
-
-      // Dynamic Stats
-      const approvedCount = userApps.filter(a => a.status === 'approved').length;
-      const reviewCount = userApps.filter(a => a.status === 'under_review' || a.status === 'pending').length;
-
-      document.getElementById('statApplied').textContent = `${userApps.length} / ${maxLimit}`;
-      document.getElementById('statApproved').textContent = approvedCount;
-      document.getElementById('statReview').textContent = reviewCount;
-
-      // Favorites count in stats
-      const favCount = getFavoriteScholarships().length;
-      document.getElementById('statSaved').textContent = favCount;
-      const favBadge = document.getElementById('sidebarFavBadge');
-      if (favBadge) favBadge.textContent = favCount;
-
-      // Quota bar & badge
-      const quotaPct = Math.min(100, Math.round((userApps.length / maxLimit) * 100));
-      const remainingSlots = Math.max(0, maxLimit - userApps.length);
-
-      document.getElementById('dashQuotaBadge').textContent = `${userApps.length}/${maxLimit} Applied`;
-      document.getElementById('dashQuotaBadge').className = userApps.length >= maxLimit ? 'badge badge-red' : 'badge badge-gold';
-
-      document.getElementById('quotaProgressCount').textContent = `${userApps.length} of ${maxLimit} Used`;
-      document.getElementById('quotaProgressBar').style.width = `${quotaPct}%`;
-
-      const slotsStatus = document.getElementById('quotaSlotsStatus');
-      const applyMoreWrap = document.getElementById('applyMoreBtnWrap');
-
-      if (userApps.length >= maxLimit) {
-        slotsStatus.innerHTML = '<span style="color:#ef4444;font-weight:700;">⚠️ Application limit reached (5/5). No more slots available.</span>';
-        applyMoreWrap.innerHTML = '<button class="btn btn-outline btn-sm" style="opacity:0.75;" onclick="showToast(\'Application limit reached: You can apply for up to 5 scholarships only (5/5 applied).\',\'warning\',4000);" title="Limit reached">Limit Reached (5/5)</button>';
-        const notice = document.getElementById('recommendedQuotaNotice');
-        if (notice) notice.style.display = 'block';
-      } else {
-        slotsStatus.innerHTML = `<strong>${remainingSlots} slot${remainingSlots === 1 ? '' : 's'}</strong> remaining for application`;
-        applyMoreWrap.innerHTML = '<a href="scholarships.html" class="btn btn-outline btn-sm">+ Apply More</a>';
-      }
-
-      // Applications
-      const statusMap = {
-        pending: { color: '#EAB308', label: 'Pending', dot: 'dot-pending' },
-        under_review: { color: '#3B82F6', label: 'Under Review', dot: 'dot-review' },
-        approved: { color: '#22C55E', label: 'Approved ✓', dot: 'dot-approved' },
-        rejected: { color: '#EF4444', label: 'Rejected', dot: 'dot-rejected' }
-      };
-
-      const appHTML = userApps.map(app => {
-        const sch = AppState.scholarships.find(s => s.id === app.scholarshipId) || {};
-        const st = statusMap[app.status] || statusMap.pending;
-        return `
-    <div class="app-card fade-in">
-      <div class="app-emoji">${sch.orgEmoji || '🏅'}</div>
-      <div style="flex:1;">
-        <div class="app-title">${sch.title || 'Scholarship'}</div>
-        <div class="app-org">${sch.organization || ''}</div>
-        <div class="app-meta">
-          <div class="app-status-dot ${st.dot}"></div>
-          <span style="color:${st.color};font-weight:600;">${st.label}</span>
-          <span>•</span>
-          <span>Applied: ${app.appliedDate || '2026-09-01'}</span>
-          ${app.refId ? `<span>• Ref: <strong style="color:var(--primary);">${app.refId}</strong></span>` : ''}
-        </div>
-      </div>
-      <div class="app-actions">
-        <span class="badge" style="background:${st.color}22;color:${st.color};">${st.label}</span>
-        <button class="btn btn-ghost btn-sm" onclick="viewScholarship('${app.scholarshipId}')">View</button>
-      </div>
-    </div>`;
-      }).join('');
-      document.getElementById('applicationsList').innerHTML = appHTML || '<p style="color:var(--text-muted);font-size:0.9rem;">No applications submitted yet.</p>';
-
-      // Recommended (excluding already applied)
-      const notApplied = AppState.scholarships.filter(s =>
-        !userApps.some(a => a.scholarshipId === s.id)
-      ).slice(0, 4);
-      document.getElementById('recommendedGrid').innerHTML = notApplied.map(s => createScholarshipCard(s)).join('');
-
-      // Deadlines
-      const sorted = AppState.scholarships.slice().sort((a, b) => new Date(a.deadline) - new Date(b.deadline)).slice(0, 4);
-      document.getElementById('deadlineList').innerHTML = sorted.map(s => {
-        const days = daysLeft(s.deadline);
-        const color = days < 15 ? 'var(--accent)' : days < 30 ? 'var(--gold)' : '#22C55E';
-        return `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-light);">
-      <div>
-        <div style="font-size:0.82rem;font-weight:600;">${s.title.substring(0, 30)}...</div>
-        <div style="font-size:0.75rem;color:var(--text-muted);">${s.deadlineDisplay}</div>
-      </div>
-      <span style="font-size:0.75rem;font-weight:700;color:${color};">${days}d</span>
-    </div>`;
-      }).join('');
-
-      // Notifications
-      const notifs = [
-        { text: 'Your INSPIRE Scholarship application was <strong>Approved!</strong> 🎉', time: '2 hours ago', read: false },
-        { text: 'National Merit Scholarship deadline in <strong>30 days</strong>. Don\'t forget to apply!', time: '1 day ago', read: false },
-        { text: 'Pragati Scholarship status updated to <strong>Under Review</strong>.', time: '3 days ago', read: false },
-        { text: 'New scholarship added: PM CARES Scholarship — <strong>check eligibility</strong>.', time: '1 week ago', read: true },
-      ];
-      document.getElementById('notifList').innerHTML = notifs.map(n => `
-    <div class="notif-item">
-      <div class="notif-dot ${n.read ? 'read' : ''}"></div>
-      <div>
-        <div class="notif-text">${n.text}</div>
-        <div class="notif-time">${n.time}</div>
-      </div>
-    </div>`).join('');
-
-      // Pre-render tabs
-      renderWalletDocs();
-      updateLoanCalculator();
-      renderFavoritesTab();
-      renderStreamTab();
-      renderAssessmentTab();
-      renderAwardsTab();
-      renderGrievanceTab();
-      initScrollAnimations();
-    });
+    })();
   </script>
-</body>
 
-</html>
+
+</body></html>

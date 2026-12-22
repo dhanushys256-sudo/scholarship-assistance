@@ -132,6 +132,7 @@
       .apply-steps { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="css/ui-refresh.css" />
 </head>
 <body>
 
@@ -603,9 +604,32 @@ function updateQuotaSidebar() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const schId = localStorage.getItem('applyScholarshipId') || 'sch001';
+  const urlId = new URLSearchParams(window.location.search).get('id');
+  const schId = urlId || localStorage.getItem('applyScholarshipId') || 'sch001';
+  localStorage.setItem('applyScholarshipId', schId);
   activeSchId = schId;
   const sch = AppState.scholarships.find(s => s.id === schId) || AppState.scholarships[0];
+
+  // Prefill from logged-in user profile if fields are empty
+  const profile = typeof getActiveUserProfile === 'function' ? getActiveUserProfile() : null;
+  if (profile) {
+    const parts = (profile.name || '').trim().split(/\s+/);
+    if (document.getElementById('aFirstName') && !document.getElementById('aFirstName').value && parts[0]) {
+      document.getElementById('aFirstName').value = parts[0];
+    }
+    if (document.getElementById('aLastName') && !document.getElementById('aLastName').value && parts.length > 1) {
+      document.getElementById('aLastName').value = parts.slice(1).join(' ');
+    }
+    if (document.getElementById('aEmail') && !document.getElementById('aEmail').value && profile.email) {
+      document.getElementById('aEmail').value = profile.email;
+    }
+    if (document.getElementById('aPhone') && !document.getElementById('aPhone').value && profile.phone) {
+      document.getElementById('aPhone').value = profile.phone;
+    }
+    if (document.getElementById('aDob') && !document.getElementById('aDob').value && profile.dob) {
+      document.getElementById('aDob').value = profile.dob;
+    }
+  }
 
   document.getElementById('applyPageTitle').textContent = `Apply: ${sch.title}`;
   document.getElementById('applyPageOrg').textContent = `${sch.organization} — ${sch.amountDisplay}`;
@@ -734,7 +758,7 @@ function populateReview() {
     `<div><span style="color:var(--text-muted);">${k}:</span><br><strong>${v}</strong></div>`).join('');
 }
 
-function submitApplication() {
+async function submitApplication() {
   const check = canApplyForScholarship(activeSchId);
   if (!check.allowed) {
     showToast(check.message, 'warning', 5000);
@@ -750,25 +774,79 @@ function submitApplication() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px;"></span> Submitting...';
 
-  setTimeout(() => {
+  try {
     const refId = 'APP-2026-' + Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('appRefId').textContent = '#' + refId;
+    const sch = AppState.scholarships.find(s => s.id === activeSchId) || AppState.scholarships[0];
+    const uid = (AppState.currentUser && AppState.currentUser.uid) || 'demo_user_001';
 
-    // Save application to state & localStorage
+    // Collect selected documents & upload to Firebase Storage if connected
+    const uploadedDocs = {};
+    const docZones = ['upload1', 'upload2', 'upload3', 'upload4'];
+    for (const zoneId of docZones) {
+      const zone = document.getElementById(zoneId);
+      const input = zone ? zone.querySelector('input[type="file"]') : null;
+      const file = (window.selectedApplicationFiles && window.selectedApplicationFiles[zoneId]) || (input && input.files && input.files[0]);
+      if (file) {
+        if (AppState.firebaseReady && typeof storage !== 'undefined' && AppState.currentUser) {
+          const storageRef = storage.ref(`applications/${uid}/${activeSchId}/${zoneId}_${file.name}`);
+          const snap = await storageRef.put(file);
+          uploadedDocs[zoneId] = { name: file.name, url: await snap.ref.getDownloadURL() };
+        } else {
+          uploadedDocs[zoneId] = { name: file.name, size: file.size };
+        }
+      }
+    }
+
     const newApp = {
       scholarshipId: activeSchId,
+      scholarshipTitle: sch ? sch.title : activeSchId,
+      userId: uid,
       refId: '#' + refId,
       status: 'pending',
       appliedDate: new Date().toISOString().split('T')[0],
-      statusLabel: 'Pending'
+      statusLabel: 'Pending',
+      personal: {
+        name: `${document.getElementById('aFirstName').value} ${document.getElementById('aLastName').value}`.trim(),
+        dob: document.getElementById('aDob').value,
+        gender: document.getElementById('aGender').value,
+        category: document.getElementById('aCategory').value,
+        phone: document.getElementById('aPhone').value,
+        email: document.getElementById('aEmail').value,
+        income: document.getElementById('aIncome').value,
+        state: document.getElementById('aState').value
+      },
+      academic: {
+        course: document.getElementById('aCourse').value,
+        year: document.getElementById('aYear').value,
+        college: document.getElementById('aCollege').value,
+        percent: document.getElementById('aPercent').value,
+        rollNo: document.getElementById('aRollNo').value
+      },
+      documents: uploadedDocs
     };
+
+    if (AppState.firebaseReady && typeof db !== 'undefined' && AppState.currentUser) {
+      const existing = await db.collection('applications')
+        .where('userId', '==', uid)
+        .where('scholarshipId', '==', activeSchId)
+        .limit(1)
+        .get();
+      if (!existing.empty) {
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Submit Application';
+        showToast('You have already applied for this scholarship.', 'warning', 4500);
+        return;
+      }
+      await db.collection('applications').add({
+        ...newApp,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    document.getElementById('appRefId').textContent = '#' + refId;
     saveUserApplication(newApp);
     updateQuotaSidebar();
 
-    document.querySelector('#step4 .form-body > *:not(#applySuccess)') &&
-      document.querySelectorAll('#step4 .form-body > *:not(#applySuccess)').forEach(el => el.style.display = 'none');
-
-    // Hide form body items
     document.getElementById('step4').querySelector('.form-body').innerHTML = '';
     document.getElementById('step4').querySelector('.form-body').appendChild(
       Object.assign(document.getElementById('applySuccess'), { style: 'display:block' })
@@ -778,16 +856,22 @@ function submitApplication() {
     document.getElementById('chk4').querySelector('span').textContent = '✅';
     const totalNow = getUserApplications().length;
     showToast(`Application submitted successfully! 🎉 (${totalNow}/5 scholarships applied)`, 'success', 5000);
-  }, 1800);
+  } catch (err) {
+    console.error('Application submit failed:', err);
+    btn.disabled = false;
+    btn.innerHTML = '🚀 Submit Application';
+    showToast('Failed to submit application. Please try again.', 'error');
+  }
 }
 
 function openReceiptModal() {
   const modal = document.getElementById('receiptModal');
   if (!modal) return;
-  const firstName = document.getElementById('pFirstName') ? document.getElementById('pFirstName').value.trim() : '';
-  const lastName = document.getElementById('pLastName') ? document.getElementById('pLastName').value.trim() : '';
-  const fullName = (firstName || lastName) ? `${firstName} ${lastName}` : (AppState.currentUser ? AppState.currentUser.name : 'Ravi Kumar');
-  const email = (document.getElementById('pEmail') && document.getElementById('pEmail').value.trim()) || (AppState.currentUser ? AppState.currentUser.email : 'student@example.com');
+  const firstName = document.getElementById('aFirstName') ? document.getElementById('aFirstName').value.trim() : '';
+  const lastName = document.getElementById('aLastName') ? document.getElementById('aLastName').value.trim() : '';
+  const profile = typeof getActiveUserProfile === 'function' ? getActiveUserProfile() : AppState.mockUser;
+  const fullName = (firstName || lastName) ? `${firstName} ${lastName}`.trim() : (profile ? profile.name : 'Student');
+  const email = (document.getElementById('aEmail') && document.getElementById('aEmail').value.trim()) || (profile ? profile.email : 'student@example.com');
   
   document.getElementById('receiptAppId').textContent = document.getElementById('appRefId').textContent || '#APP-2026-9812';
   document.getElementById('receiptSchTitle').textContent = document.getElementById('summaryTitle').textContent || 'National Merit Scholarship';
